@@ -829,10 +829,19 @@ Stages: `Extract Adzuna` → `Load Bronze` → `dbt run` → `dbt test`, with a 
 
 ## RAG Assistant
 
-A chat widget on the live site, powered by Google's Gemini API, routing each question to one of two paths:
+A chat assistant on the live site, powered by Google's Gemini API. Each question is routed to one of two paths, and small talk ("hi", "what can you do?") is answered instantly without an LLM call:
 
-- **Text-to-SQL** — generates and executes read-only SQL against either pipeline's gold schema, with automatic retry-on-error for occasional LLM-generated SQL typos
-- **Vector retrieval (pgvector)** — grounds answers in embedded case study content, explicitly trained to say "I don't know" rather than hallucinate
+- **Text-to-SQL** — generates and executes a single read-only SELECT against the gold schemas (read-only database user, SELECT-only guard), with automatic retry-on-error for occasional LLM-generated SQL typos
+- **Vector retrieval (pgvector)** — grounds answers in embedded career data, case studies and ADRs, plus a curated site guide (`apps/api/rag/site_guide.py`) that covers every page, slide, pipeline and the stack; explicitly trained to say "I don't know" rather than hallucinate
+
+What makes it usable as a product rather than a demo:
+
+- **Conversation memory** — the last few turns are sent along, and short follow-ups ("and in Germany?") are rewritten into standalone questions before routing
+- **Transparent answers** — data answers include a "How I got this" panel with the exact SQL and tables used; document answers list their sources with links
+- **Curated follow-up suggestions** — every suggestion maps to a question the system can really answer, so there are no dead ends
+- **Safe by default** — input length caps, per-IP rate limits (12/min, 200/day), graceful errors with retry, and answer/classifier models configurable via `GEMINI_ANSWER_MODEL` / `GEMINI_CLASSIFIER_MODEL` in `.env`
+
+Code: `apps/api/rag/` (`assistant.py` orchestrates, `chat_logic.py` holds the pure helpers covered by `tests.py`, `services.py` holds the SQL pipeline) and `apps/web/src/components/ChatWidget.jsx`.
 
 ![RAG Assistant example 1](./docs/RAG_1.png)
 ![RAG Assistant example 2](./docs/RAG_2.png)

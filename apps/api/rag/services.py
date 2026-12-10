@@ -5,6 +5,10 @@ from google import genai
 
 client = genai.Client(api_key=os.environ.get('GEMINI_API_KEY'))
 
+# Models are configurable from .env so they can be upgraded without a code change.
+CLASSIFIER_MODEL = os.environ.get('GEMINI_CLASSIFIER_MODEL', 'gemini-flash-lite-latest')
+ANSWER_MODEL = os.environ.get('GEMINI_ANSWER_MODEL', 'gemini-flash-lite-latest')
+
 
 def classify_question(question):
     """
@@ -209,6 +213,7 @@ Write a single SELECT query to answer this question: "{question}"
 Rules:
 - ONLY a SELECT statement, nothing else
 - No semicolons
+- For ranking questions (fastest, highest, most, top, best, strongest), SELECT the name AND the metric used to rank (plus the year or unit when available) and return the top 5 rows with LIMIT 5, so the answer can show the actual value and the runners-up, never just a single name
 - Use ILIKE for text matching on country_name (e.g. country_name ILIKE '%germany%') since exact names may vary
 - If the question mentions "momentum" or "lifecycle stage", you MUST query dbt_dev_gold.tool_momentum_stage - NEVER answer a momentum question using dim_github_repo.stars alone, momentum means growth-rate acceleration, not raw popularity
 - Respond with ONLY the raw SQL, no markdown formatting, no explanation
@@ -277,14 +282,16 @@ def answer_analytics_question(question, max_attempts=2):
             else:
                 return {"answer": f"I ran into an error querying the data: {last_error}", "sql": sql, "source": "analytics (error)"}
 
+    rows_preview = rows[:40]
     format_prompt = f"""Question: {question}
     SQL query used: {sql}
-    Result: {rows}
+    Result ({len(rows)} row(s); the first 40 are shown): {rows_preview}
 
     Relevant schema context (use this to catch any mismatch between what was asked and what the data actually shows):
     {SCHEMA_DESCRIPTION}
 
     Phrase a short, clear, plain-language answer to the question based on this result. If the result is empty, say the data isn't available.
+    Lead with the direct answer in the first sentence (no preamble such as "Based on the data"). When the result includes a year or date, say which one it refers to.
     If listing multiple values, use bullet points in this style: "• Label → value". Never use tables.
 
     CRITICAL HONESTY RULES:
@@ -294,7 +301,7 @@ def answer_analytics_question(question, max_attempts=2):
     - If asked to predict/estimate something for a specific individual scenario, never fabricate a number from unrelated aggregate rows - state clearly that this system doesn't generate individual predictions this way, and only point to the site's own interactive predictor tool if one is documented in the schema context above for this table.
     - If the question asks to COMPARE two things and only ONE side of the comparison has real data available (e.g. one metric doesn't exist for that specific item, but a different, genuinely available metric does), do not stop at just refusing the unavailable half - clearly state which half isn't available and why, then still answer the half that IS genuinely answerable from the schema context above, so the person gets real, useful information rather than a dead end."""
     format_response = client.models.generate_content(
-        model="gemini-flash-lite-latest",
+        model=ANSWER_MODEL,
         contents=format_prompt
     )
 

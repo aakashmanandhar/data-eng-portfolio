@@ -648,9 +648,6 @@ footer a:hover {
     grid-template-columns: 1fr;
   }
 
-  .chat-panel {
-    width: 320px;
-  }
 }
 .dual-col .explorer-note {
   margin-top: 14px;
@@ -670,149 +667,6 @@ footer a:hover {
 .chip-scroll-area::-webkit-scrollbar-thumb {
   background: var(--border);
   border-radius: 3px;
-}
-.chat-fab {
-  position: fixed;
-  bottom: 24px;
-  right: 24px;
-  width: 60px;
-  height: 60px;
-  border-radius: 50%;
-  background: linear-gradient(140deg, var(--accent1), var(--accent2));
-  color: white;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 24px;
-  box-shadow: 0 12px 34px rgba(37,99,235,.45);
-  cursor: pointer;
-  border: none;
-  z-index: 60;
-  animation: pulseGlow 2.5s ease-in-out infinite;
-}
-@keyframes pulseGlow {
-  0%, 100% { box-shadow: 0 12px 34px rgba(37,99,235,.45); }
-  50% { box-shadow: 0 12px 40px rgba(37,99,235,.7); }
-}
-.chat-hook {
-  position: fixed;
-  bottom: 96px;
-  right: 24px;
-  max-width: 240px;
-  background: var(--bg-alt);
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  padding: 14px 30px 14px 16px;
-  font-size: 13px;
-  color: var(--text);
-  box-shadow: 0 12px 30px rgba(0,0,0,.15);
-  cursor: pointer;
-  z-index: 60;
-  animation: fadeSlideIn 0.4s ease;
-}
-.chat-hook-close {
-  position: absolute;
-  top: 8px;
-  right: 10px;
-  background: none;
-  border: none;
-  color: var(--muted);
-  font-size: 13px;
-  cursor: pointer;
-}
-.chat-panel {
-  position: fixed;
-  bottom: 92px;
-  right: 24px;
-  width: 360px;
-  max-height: 520px;
-  background: var(--bg-alt);
-  border: 1px solid var(--border);
-  border-radius: 16px;
-  box-shadow: 0 20px 60px rgba(0,0,0,.15);
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-  z-index: 60;
-}
-.chat-header {
-  padding: 14px 16px;
-  border-bottom: 1px solid var(--border);
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-.chat-title { font-size: 13.5px; font-weight: 700; }
-.chat-subtitle { font-size: 11px; color: var(--muted); }
-.chat-close { background: none; border: none; color: var(--muted); font-size: 16px; cursor: pointer; }
-.chat-messages {
-  flex: 1;
-  overflow-y: auto;
-  padding: 14px 16px;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  min-height: 200px;
-  max-height: 320px;
-}
-.msg {
-  max-width: 88%;
-  padding: 9px 12px;
-  border-radius: 12px;
-  font-size: 12.5px;
-  line-height: 1.55;
-  white-space: pre-wrap;
-}
-.msg.bot { background: var(--bg); align-self: flex-start; }
-.msg.user {
-  background: linear-gradient(100deg, var(--accent1), var(--accent2));
-  color: white;
-  align-self: flex-end;
-}
-.route-tag {
-  font-size: 10px;
-  color: var(--accent1);
-  margin-bottom: 4px;
-  font-weight: 700;
-}
-.chat-examples {
-  padding: 0 16px 10px;
-  display: flex;
-  gap: 6px;
-  flex-wrap: wrap;
-}
-.chat-example {
-  font-size: 10.5px;
-  border: 1px solid var(--border);
-  background: var(--bg);
-  padding: 4px 9px;
-  border-radius: 12px;
-  cursor: pointer;
-  color: var(--text);
-}
-.chat-input-row {
-  display: flex;
-  gap: 8px;
-  padding: 12px;
-  border-top: 1px solid var(--border);
-}
-.chat-input-row input {
-  flex: 1;
-  background: var(--bg);
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  padding: 9px 12px;
-  font-size: 12.5px;
-  color: var(--text);
-}
-.chat-send {
-  background: linear-gradient(100deg, var(--accent1), var(--accent2));
-  color: white;
-  border: none;
-  border-radius: 8px;
-  padding: 9px 14px;
-  font-size: 12.5px;
-  cursor: pointer;
 }
 .now-card {
   background: var(--bg-alt);
@@ -882,28 +736,6 @@ footer a:hover {
   .now-card { margin-top: 12px; }
 }
 
-.msg-markdown p {
-  margin: 0 0 8px;
-}
-.msg-markdown p:last-child {
-  margin-bottom: 0;
-}
-.msg-markdown ul, .msg-markdown ol {
-  margin: 4px 0 8px;
-  padding-left: 18px;
-}
-.msg-markdown li {
-  margin-bottom: 4px;
-}
-.msg-markdown strong {
-  font-weight: 700;
-}
-.msg-markdown code {
-  background: rgba(0,0,0,0.06);
-  padding: 1px 5px;
-  border-radius: 4px;
-  font-size: 11.5px;
-}
 .theme-toggle {
   background: var(--bg-alt);
   border: 1px solid var(--border);
@@ -1191,27 +1023,6 @@ footer a:hover {
   footer {
     padding: 24px 16px;
     font-size: 11.5px;
-  }
-  .chat-fab {
-    bottom: 16px;
-    right: 16px;
-    width: 50px;
-    height: 50px;
-    font-size: 20px;
-  }
-  .chat-panel {
-    position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    width: 100%;
-    max-height: 100%;
-    border-radius: 0;
-    z-index: 100;
-  }
-  .chat-messages {
-    max-height: none;
   }
 }
 
