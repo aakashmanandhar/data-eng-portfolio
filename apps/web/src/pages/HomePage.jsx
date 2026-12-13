@@ -314,6 +314,11 @@ function HomePage() {
                 </div>
               </div>
             )}
+            <Link to="/analytics" className="hx-vis">
+              <span className="hx-vis-ic"><Globe2 size={18} /></span>
+              <span className="hx-vis-t"><b>Visitor analytics</b><i>Live globe, audience stats and an AI forecast</i></span>
+              <HxArrow size={16} aria-hidden="true" />
+            </Link>
           </aside>
         </div>
       </header>
