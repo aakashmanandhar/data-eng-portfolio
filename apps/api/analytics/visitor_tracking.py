@@ -9,6 +9,7 @@ Aggregates : `build_analytics()` turns the raw rows into the numbers the /analyt
 Model      : a small regression (trend + weekday seasonality) with an 80 % interval and a hold-out back-test, so the page
              can say how far to trust it instead of just drawing a line.
 """
+import math
 import hashlib
 import re
 from collections import Counter, defaultdict
@@ -229,7 +230,7 @@ def build_analytics(now=None):
 
     rows = list(VisitorSession.objects.filter(created_at__gte=horizon_start).values(
         'session_id', 'visitor_hash', 'created_at', 'last_seen', 'country', 'city', 'device',
-        'referrer', 'landing_path', 'pages', 'is_returning'))
+        'referrer', 'landing_path', 'last_path', 'pages', 'is_returning'))
     for r in rows:
         r['created_at'] = r['created_at'].astimezone(dt_tz.utc)
         r['last_seen'] = r['last_seen'].astimezone(dt_tz.utc)
@@ -277,8 +278,8 @@ def build_analytics(now=None):
     located = sum(c['sessions'] for c in by_cc.values())
     countries = []
     for code, c in sorted(by_cc.items(), key=lambda kv: -kv[1]['sessions'])[:60]:
-        name, lat, lng = COUNTRIES[code]
-        countries.append({'code': code, 'name': name, 'lat': lat, 'lng': lng, 'sessions': c['sessions'],
+        name, lat, lng, continent = COUNTRIES[code]
+        countries.append({'code': code, 'name': name, 'continent': continent, 'lat': lat, 'lng': lng, 'sessions': c['sessions'],
                           'visitors': len(c['keys']), 'returning': c['returning'],
                           'share': round(c['sessions'] / located * 100, 1) if located else 0,
                           'online': online_by_country.get(code, 0)})
@@ -375,7 +376,49 @@ def build_analytics(now=None):
         'forecast': forecast,
         'anomaly': anomaly,
         'insights': insights,
+        'highlights': build_highlights(rows, countries, daily, now),
     }
+
+
+HOME = (51.0, 9.0)  # Germany centroid; matches the globe's home marker
+
+
+def _km(lat1, lng1, lat2, lng2):
+    """Great-circle distance (haversine), kilometres."""
+    p1, p2 = math.radians(lat1), math.radians(lat2)
+    a = math.sin((p2 - p1) / 2) ** 2 + math.cos(p1) * math.cos(p2) * math.sin(math.radians(lng2 - lng1) / 2) ** 2
+    return 6371 * 2 * math.asin(math.sqrt(a))
+
+
+def build_highlights(rows, countries, daily, now):
+    """Memorable, human-sized facts. Country level only; nothing here can single out a person."""
+    out = {}
+    cont = Counter()
+    for c in countries:
+        cont[c['continent']] += c['sessions']
+    total = sum(cont.values())
+    out['continents'] = [{'name': k, 'sessions': v, 'share': round(v / total * 100, 1)} for k, v in cont.most_common()] if total else []
+    if countries:
+        far = max(countries, key=lambda c: _km(HOME[0], HOME[1], c['lat'], c['lng']))
+        out['farthest'] = {'name': far['name'], 'code': far['code'], 'km': round(_km(HOME[0], HOME[1], far['lat'], far['lng']), -1)}
+        reach = sum(_km(HOME[0], HOME[1], c['lat'], c['lng']) * c['sessions'] for c in countries)
+        out['reach_km'] = int(round(reach, -2))
+        out['around_world'] = round(reach / 40075, 1)
+    else:
+        out['farthest'] = None
+        out['reach_km'] = 0
+        out['around_world'] = 0
+    best = max(daily, key=lambda d: d.get('visitors', 0), default=None) if daily else None
+    out['busiest_day'] = {'date': best['d'], 'visitors': best['visitors']} if best and best.get('visitors') else None
+    tracked = [r for r in rows if r['visitor_hash']]
+    ret = sum(1 for r in tracked if r['is_returning'])
+    out['new_vs_returning'] = {'new': len(tracked) - ret, 'returning': ret}
+    out['recent'] = []
+    for r in sorted((r for r in rows if r['country'] and r['landing_path']), key=lambda r: r['last_seen'], reverse=True)[:8]:
+        code = r['country']
+        out['recent'].append({'code': code, 'name': COUNTRIES[code][0], 'path': r['last_path'] or r['landing_path'],
+                              'device': r['device'] or 'unknown', 'seconds_ago': max(0, int((now - r['last_seen']).total_seconds()))})
+    return out
 
 
 def get_analytics():

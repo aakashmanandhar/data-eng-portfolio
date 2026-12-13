@@ -6197,3 +6197,7 @@ a.cv-contact-chip:hover {
 .platforms-item-icon.has-logo img { position: relative; display: block; width: 34px; height: 34px; border-radius: 10px; object-fit: cover; box-shadow: 0 4px 10px -6px rgba(15, 23, 42, 0.45); transition: transform 0.18s ease, box-shadow 0.18s ease; }
 .platforms-item:hover .platforms-item-icon.has-logo img,
 .platforms-item:focus-visible .platforms-item-icon.has-logo img { transform: scale(1.07); box-shadow: 0 8px 16px -8px rgba(15, 23, 42, 0.5); }
+
+/* larger tap target around the small carousel dots */
+.carousel-dot { position: relative; }
+.carousel-dot::after { content: ""; position: absolute; inset: -10px; }

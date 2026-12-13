@@ -11,7 +11,7 @@ html[data-view="focus"][data-fs-ready] #root {
   height: 100vh; height: 100dvh; display: flex; flex-direction: column; overflow: hidden;
   box-sizing: border-box; padding-bottom: 84px;
 }
-html[data-view="focus"][data-fs-ready] [data-fs-stage]:not(#root) { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; }
+html[data-view="focus"][data-fs-ready] [data-fs-stage]:not(#root) { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; width: 100%; box-sizing: border-box; }
 html[data-view="focus"][data-fs-ready] #root > *:not([data-fs-screen]):not([data-fs-stage]) { flex: none; }
 
 /* only the active screen exists */
@@ -101,32 +101,38 @@ body.chat-open .fs-dock, body.cp-open .fs-dock { display: none; }
   color: var(--muted); background: transparent; transition: background 0.18s ease, color 0.18s ease;
 }
 .fs-item .fs-n { display: none; }
-.fs-item::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: color-mix(in srgb, var(--muted) 55%, transparent); transition: transform 0.18s ease, background 0.18s ease; }
+.fs-item .fs-ic { flex: none; transition: transform 0.2s ease; }
+.fs-item::before { display: none; }
 .fs-item:not(.on) .fs-t { display: none; }
-.fs-item:not(.on):hover::before { transform: scale(1.35); background: var(--accent1); }
+.fs-item:not(.on):hover { color: var(--accent1); }
+.fs-item:not(.on):hover .fs-ic { transform: translateY(-2px) scale(1.12); }
 .fs-item.on { padding: 0 14px; color: #fff; background: linear-gradient(110deg, var(--accent1), var(--accent2)); box-shadow: 0 10px 20px -12px color-mix(in srgb, var(--accent1) 80%, transparent); }
 .fs-item.on::before { display: none; }
-.fs-item.on .fs-n { display: inline; opacity: 0.8; font-variant-numeric: tabular-nums; }
+.fs-item.on .fs-n { display: none; }
 .fs-item:focus-visible, .fs-arrow:focus-visible { outline: 2px solid var(--accent1); outline-offset: 2px; }
 .fs-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 /* wide screens: every screen is a labelled tab */
 @media (min-width: 1200px) {
-  .fs-item::before { display: none; }
   .fs-item { padding: 0 14px; }
   .fs-item:not(.on) .fs-t { display: inline; }
-  .fs-item .fs-n { display: none; }
-  .fs-item.on .fs-n { display: inline; }
   .fs-item:not(.on):hover { color: var(--text); background: color-mix(in srgb, var(--accent1) 10%, transparent); }
 }
 /* phones: the dock sits left of the chat button */
 @media (max-width: 640px) {
   .fs-dock { left: 12px; right: 80px; bottom: calc(14px + env(safe-area-inset-bottom)); transform: none; max-width: none; justify-content: space-between; padding: 5px; }
   .fs-items { flex: 1 1 auto; justify-content: center; overflow: hidden; }
-  .fs-item { min-width: 26px; padding: 0 5px; }
-  .fs-item.on { padding: 0 11px; font-size: 12.5px; }
+  .fs-item { min-width: 26px; padding: 0 3px; }
+  .fs-item.on { padding: 0 6px; min-width: 32px; }
+  .fs-item.on .fs-t { display: none; }
+  .fs-dock::before {
+    content: attr(data-label); position: absolute; left: 50%; bottom: calc(100% + 8px); transform: translateX(-50%); white-space: nowrap;
+    padding: 4px 12px; border-radius: 999px; font-size: 12px; font-weight: 650; color: var(--text); pointer-events: none;
+    border: 1px solid var(--border); background: color-mix(in srgb, var(--bg-alt) 90%, transparent); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  }
   html[data-view="focus"][data-fs-ready] #root { padding-bottom: calc(80px + env(safe-area-inset-bottom)); }
 }
+@media (max-width: 380px) { .fs-arrow { display: none; } .fs-items { justify-content: space-evenly; width: 100%; } .fs-item { flex: 1 1 0; } }
 @media (prefers-reduced-motion: reduce) {
   html[data-view="focus"][data-fs-ready] [data-fs-active] { animation: none; }
   .fs-item, .fs-item::before, .fs-arrow { transition: none; }
@@ -181,3 +187,49 @@ html[data-view="focus"][data-fs-ready] .va-kpi { padding: 13px 14px 11px; }
 html[data-view="focus"][data-fs-ready] .va-sec { padding-top: 4px; margin-block: auto; }
 html[data-view="focus"][data-fs-ready] .va-sec-h { margin-bottom: 12px; }
 @media (max-width: 1000px) { html[data-view="focus"][data-fs-ready] .va-lede { display: none; } }
+
+
+/* ---------- chrome: progress line, ambient light, staggered entrance ---------- */
+.fs-progress { position: fixed; left: 0; right: 0; top: 0; height: 3px; z-index: 90; pointer-events: none; background: color-mix(in srgb, var(--muted) 12%, transparent); }
+.fs-progress i { display: block; height: 100%; width: 100%; transform-origin: left center; background: linear-gradient(90deg, var(--accent1), var(--accent2)); border-radius: 0 3px 3px 0; transition: transform 0.55s cubic-bezier(0.2, 0.7, 0.2, 1); }
+
+html[data-view="focus"][data-fs-ready] body::before {
+  content: ''; position: fixed; inset: -20vmax; z-index: -1; pointer-events: none; opacity: 0.9;
+  background:
+    radial-gradient(40vmax 32vmax at calc(12% + var(--fs-p, 0) * 70%) 8%, color-mix(in srgb, var(--accent1) 16%, transparent), transparent 70%),
+    radial-gradient(36vmax 30vmax at calc(88% - var(--fs-p, 0) * 66%) 96%, color-mix(in srgb, var(--accent2) 14%, transparent), transparent 70%);
+  transition: background-position 0.8s ease;
+  animation: fs-drift 24s ease-in-out infinite alternate;
+}
+@keyframes fs-drift { from { transform: translate3d(-1.5%, -1%, 0) scale(1); } to { transform: translate3d(1.5%, 1.2%, 0) scale(1.06); } }
+
+html[data-view="focus"][data-fs-ready] [data-fs-active] [data-fs-i] { animation: fs-rise 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) backwards; animation-delay: calc(var(--fs-i, 0) * 35ms + 40ms); }
+@keyframes fs-rise { from { opacity: 0; transform: translateY(16px) scale(0.985); } }
+html[data-fs-measure] [data-fs-i] { animation: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  html[data-view="focus"][data-fs-ready] [data-fs-active] [data-fs-i] { animation: none; }
+  html[data-view="focus"][data-fs-ready] body::before { animation: none; }
+  .fs-progress i { transition: none; }
+}
+
+/* wide windows: use the room instead of leaving wide gutters */
+@media (min-width: 1360px) {
+  html[data-view="focus"][data-fs-ready] .lx,
+  html[data-view="focus"][data-fs-ready] .carousel,
+  html[data-view="focus"][data-fs-ready] .pl,
+  html[data-view="focus"][data-fs-ready] .case-studies-section,
+  html[data-view="focus"][data-fs-ready] .adr-section,
+  html[data-view="focus"][data-fs-ready] .about-contact,
+  html[data-view="focus"][data-fs-ready] .ar-page,
+  html[data-view="focus"][data-fs-ready] .hx-inner { max-width: 1280px; }
+}
+@media (min-width: 1700px) {
+  html[data-view="focus"][data-fs-ready] .lx,
+  html[data-view="focus"][data-fs-ready] .carousel,
+  html[data-view="focus"][data-fs-ready] .pl,
+  html[data-view="focus"][data-fs-ready] .case-studies-section,
+  html[data-view="focus"][data-fs-ready] .adr-section,
+  html[data-view="focus"][data-fs-ready] .about-contact,
+  html[data-view="focus"][data-fs-ready] .ar-page,
+  html[data-view="focus"][data-fs-ready] .hx-inner { max-width: 1440px; }
+}

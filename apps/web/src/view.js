@@ -17,5 +17,6 @@ export function setView(next) {
 export function initView() {
   let v = null
   try { v = localStorage.getItem('view') } catch { /* ignore */ }
-  if (v === 'focus') document.documentElement.setAttribute('data-view', 'focus')
+  // Focus is the default; only an explicit "classic" choice opts out.
+  if (v !== 'classic') document.documentElement.setAttribute('data-view', 'focus')
 }

@@ -22,7 +22,7 @@ export default function GlobeView({ countries, spin = true, label }) {
   const [tick, setTick] = useState(0)
   const [visible, setVisible] = useState(true)
   const [failed, setFailed] = useState(false)
-  const state = useRef({ phi: 3.9, theta: 0.28, drag: null, vx: 0 })
+  const state = useRef({ phi: 3.9, theta: 0.28, drag: null, vx: 0, dirty: false })
   const spinRef = useRef(spin)
   spinRef.current = spin
 
@@ -76,20 +76,30 @@ export default function GlobeView({ countries, spin = true, label }) {
         markerColor: a1, glowColor: dark ? mix(a1, card, 0.35) : mix([1, 1, 1], a2, 0.35),
         markers, arcs, arcColor: a2, arcWidth: 0.5, arcHeight: 0.22,
         markerElevation: 0.01, scale: 1.12,
-        onRender: (s) => {
-          const st = state.current
-          if (!st.drag && spinRef.current && !reduced()) st.phi += 0.0035
-          if (!st.drag && Math.abs(st.vx) > 0.00005) { st.phi += st.vx; st.vx *= 0.94 }
-          s.phi = st.phi
-          s.theta = st.theta
-        },
       })
       setFailed(false)
     } catch {
       setFailed(true)
       return undefined
     }
-    return () => globe && globe.destroy()
+    // cobe 2 draws only when told to, so we run the animation loop ourselves
+    let raf = 0
+    let last = performance.now()
+    const loop = (now) => {
+      const st = state.current
+      const dt = Math.min(48, now - last) / 16.67 // frames at 60 fps, so the spin speed is the same on 120 Hz screens
+      last = now
+      let moved = false
+      if (st.drag) moved = true
+      else {
+        if (spinRef.current) { st.phi += 0.0035 * dt; moved = true }
+        if (Math.abs(st.vx) > 0.00005) { st.phi += st.vx * dt; st.vx *= Math.pow(0.94, dt); moved = true }
+      }
+      if (moved || st.dirty) { globe.update({ phi: st.phi, theta: st.theta }); st.dirty = false }
+      raf = requestAnimationFrame(loop)
+    }
+    raf = requestAnimationFrame(loop)
+    return () => { cancelAnimationFrame(raf); globe && globe.destroy() }
   }, [size, tick, sig, visible]) // eslint-disable-line react-hooks/exhaustive-deps
 
   const down = (e) => {
@@ -106,6 +116,7 @@ export default function GlobeView({ countries, spin = true, label }) {
     st.phi += dx / (size || 400) * 2.4
     st.vx = dx / (size || 400) * 0.5
     st.theta = Math.max(-0.7, Math.min(0.9, st.theta + dy / (size || 400) * 1.4))
+    st.dirty = true
   }
   const up = () => { state.current.drag = null }
 

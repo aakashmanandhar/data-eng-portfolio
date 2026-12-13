@@ -167,3 +167,30 @@ class ForecastTests(TestCase):
         self.assertGreater(f['yhat'][5], f['yhat'][0] + 4)
         self.assertEqual(f['confidence'], 'high')
         self.assertTrue(f['beats_baseline'])
+
+
+class HighlightsTests(TestCase):
+    """The memorable-facts block: continents, distance and recent activity, country level only."""
+
+    def test_highlights_shape_and_values(self):
+        from .visitor_tracking import build_analytics
+        now = timezone.now()
+        for i, cc in enumerate(['DE', 'NP', 'NP', 'AU']):
+            VisitorSession.objects.create(session_id=f'h{i}', visitor_hash=f'v{i}', created_at=now - timedelta(hours=2),
+                                          last_seen=now - timedelta(hours=1), country=cc, device='desktop',
+                                          landing_path='/', last_path='/career', pages=2)
+        hl = build_analytics()['highlights']
+        self.assertEqual(hl['continents'][0]['name'], 'Asia')
+        self.assertEqual(hl['farthest']['code'], 'AU')
+        self.assertGreater(hl['reach_km'], 0)
+        self.assertEqual(hl['new_vs_returning']['new'] + hl['new_vs_returning']['returning'], 4)
+        self.assertEqual(len(hl['recent']), 4)
+        self.assertNotIn('visitor_hash', hl['recent'][0])
+        self.assertNotIn('session_id', hl['recent'][0])
+
+    def test_highlights_empty(self):
+        from .visitor_tracking import build_analytics
+        hl = build_analytics()['highlights']
+        self.assertEqual(hl['continents'], [])
+        self.assertIsNone(hl['farthest'])
+        self.assertEqual(hl['recent'], [])

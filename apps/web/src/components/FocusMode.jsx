@@ -1,6 +1,10 @@
 import { useEffect, useRef, useState } from 'react'
 import { useLocation } from 'react-router-dom'
-import { ChevronLeft, ChevronRight } from 'lucide-react'
+import {
+  ChevronLeft, ChevronRight, Home, UserRound, Activity, Compass, FlaskConical, FolderKanban, Gavel, Mail, Layers, GitBranch,
+  Workflow, Brain, Lightbulb, Boxes, Rocket, BookOpen, ArrowRight, Briefcase, Hash, Clock, Sparkles, Globe2, MousePointerClick,
+  TrendingUp, CalendarClock, ShieldCheck, Circle
+} from 'lucide-react'
 import { getView } from '../view'
 
 /*
@@ -46,6 +50,7 @@ function definitions(path, narrow) {
   if (path === '/analytics') {
     return [
       { label: 'Overview', sel: ['.va-page > .va-hero'] },
+      { label: 'Highlights', sel: ['.va-page > #highlights'] },
       { label: 'Audience', sel: ['.va-page > #audience'] },
       { label: 'Behaviour', sel: ['.va-page > #behaviour'] },
       { label: 'Forecast', sel: ['.va-page > #forecast'] },
@@ -96,6 +101,36 @@ function clearMarks() {
     ;['data-fs-screen', 'data-fs-active', 'data-fs-variant', 'data-fs-stage'].forEach((a) => e.removeAttribute(a))
     e.style.zoom = ''
     e.style.maxHeight = ''
+  })
+}
+
+const ICONS = {
+  Home, Profile: UserRound, Live: Activity, Explorer: Compass, Lab: FlaskConical, Projects: FolderKanban, Decisions: Gavel, Contact: Mail,
+  Overview: Layers, 'Data flow': GitBranch, Pipelines: Workflow, Models: Brain, Design: Lightbulb, Stack: Boxes, Explore: Rocket,
+  Read: BookOpen, More: ArrowRight, About: Briefcase, Numbers: Hash, Timeline: Clock, Highlights: Sparkles, Audience: Globe2,
+  Behaviour: MousePointerClick, Forecast: TrendingUp, Rhythm: CalendarClock, 'How it works': ShieldCheck,
+}
+
+// Give the cards on the screen that just opened a staggered entrance (CSS reads --fs-i; reduced motion switches it off).
+function stagger(els) {
+  document.querySelectorAll('[data-fs-i]').forEach((e) => { e.removeAttribute('data-fs-i'); e.style.removeProperty('--fs-i') })
+  let n = 0
+  const seen = new Set()
+  els.forEach((root) => {
+    root.querySelectorAll(':scope > *, :scope > * > *, :scope > * > * > *').forEach((e) => {
+      if (n >= 14 || seen.has(e)) return
+      const cs = getComputedStyle(e)
+      if (cs.display === 'none' || cs.position === 'fixed' || cs.position === 'absolute') return
+      const r = e.getBoundingClientRect()
+      const framed = cs.borderTopWidth !== '0px' || cs.boxShadow !== 'none' || cs.backgroundImage !== 'none' || e.matches('h1, h2, h3, header, button, a, img, svg')
+      if (r.height < 36 || r.width < 90 || !framed) return
+      // never animate an element that already sits inside one we are animating
+      for (const p of seen) if (p.contains(e)) return
+      seen.add(e)
+      e.setAttribute('data-fs-i', '')
+      e.style.setProperty('--fs-i', String(n))
+      n += 1
+    })
   })
 }
 
@@ -193,6 +228,8 @@ export default function FocusMode() {
         e.scrollTop = 0
       })
       root.setAttribute('data-fs-ready', '')
+      root.style.setProperty('--fs-p', String(st.screens.length > 1 ? st.active / (st.screens.length - 1) : 0))
+      stagger(cur.els)
       observe()
       fit()
     }
@@ -360,12 +397,15 @@ export default function FocusMode() {
   const st = m.current
   const last = labels.length - 1
   return (
-    <nav className="fs-dock" aria-label="Screens">
+    <>
+    <div className="fs-progress" aria-hidden="true"><i style={{ transform: `scaleX(${(active + 1) / labels.length})` }} /></div>
+    <nav className="fs-dock" aria-label="Screens" data-label={labels[active]}>
       <button type="button" className="fs-arrow" onClick={() => st.go(active - 1, 'prev')} disabled={active === 0} aria-label="Previous screen"><ChevronLeft size={18} /></button>
       <ol className="fs-items">
         {labels.map((l, i) => (
           <li key={`${l}-${i}`}>
             <button type="button" className={`fs-item${i === active ? ' on' : ''}`} onClick={() => st.go(i)} aria-label={`${l}, screen ${i + 1} of ${labels.length}`} aria-current={i === active ? 'step' : undefined}>
+              {(() => { const Ic = ICONS[l] || Circle; return <Ic className="fs-ic" size={16} aria-hidden="true" /> })()}
               <span className="fs-n">{i + 1}</span><span className="fs-t">{l}</span>
             </button>
           </li>
@@ -374,5 +414,6 @@ export default function FocusMode() {
       <button type="button" className="fs-arrow" onClick={() => st.go(active + 1, 'next')} disabled={active === last} aria-label="Next screen"><ChevronRight size={18} /></button>
       <span className="fs-sr" role="status" aria-live="polite">{`Screen ${active + 1} of ${labels.length}: ${labels[active]}`}</span>
     </nav>
+    </>
   )
 }

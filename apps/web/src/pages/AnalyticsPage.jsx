@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import {
   ArrowLeft, Moon, Sun, Globe2, Repeat, TrendingUp, TrendingDown, Clock, Link2, MapPin, Users, Sparkles, RefreshCw,
-  Server, Database, Cpu, Cloud, MonitorSmartphone, ShieldCheck, Check, X, Pause, Play, Activity
+  Server, Database, Cpu, Cloud, MonitorSmartphone, ShieldCheck, Check, X, Pause, Play, Activity, Plane, Compass, CalendarDays, Radio, UserRound
 } from 'lucide-react'
 import '../App.css'
 import '../analytics.css'
@@ -18,6 +18,61 @@ const ACRONYMS = new Set(['sap', 'gcp', 'ai', 'ml', 'etl', 'dbt', 'gis', 'rag', 
 const words = (slug) => slug.split('-').map((w, i) => (ACRONYMS.has(w) ? w.toUpperCase() : i === 0 ? w.charAt(0).toUpperCase() + w.slice(1) : w)).join(' ')
 const pathName = (p) => (p === '/' ? 'Home' : p.startsWith('/case-studies/') ? `Case study · ${words(p.split('/')[2] || '')}` : words(p.replace(/^\//, '')))
 const dateLabel = (iso) => (iso ? new Date(iso).toLocaleDateString('en', { month: 'short', day: 'numeric', year: 'numeric' }) : '')
+
+const ago = (sec) => (sec < 60 ? 'just now' : sec < 3600 ? `${Math.floor(sec / 60)} min ago` : sec < 86400 ? `${Math.floor(sec / 3600)} h ago` : `${Math.floor(sec / 86400)} d ago`)
+const km = (n) => `${Math.round(n).toLocaleString('en')} km`
+
+/** "Your visit": kept only in this browser (localStorage); nothing here is sent anywhere. */
+function useYourVisit() {
+  const [v, setV] = useState(null)
+  useEffect(() => {
+    const dnt = navigator.doNotTrack === '1' || navigator.globalPrivacyControl === true
+    const now = Date.now()
+    let rec = { first: now, count: 1 }
+    if (!dnt) {
+      try {
+        const raw = JSON.parse(localStorage.getItem('va_visit') || 'null')
+        if (raw && raw.first) rec = raw
+        if (!sessionStorage.getItem('va_counted')) {
+          if (raw && raw.first) rec.count = (raw.count || 1) + 1
+          sessionStorage.setItem('va_counted', '1')
+        }
+        localStorage.setItem('va_visit', JSON.stringify(rec))
+      } catch { /* private mode */ }
+    }
+    const ua = navigator.userAgent
+    const device = /iPad|Tablet/i.test(ua) ? 'tablet' : /Mobi|Android|iPhone/i.test(ua) ? 'mobile' : 'desktop'
+    setV({ ...rec, device, dnt })
+  }, [])
+  return v
+}
+
+function YourVisit({ countries }) {
+  const v = useYourVisit()
+  if (!v) return null
+  const days = Math.floor((Date.now() - v.first) / 86400000)
+  return (
+    <Card title="Your visit" sub="Stored only in this browser" className="va-you">
+      <ul className="va-you-list">
+        <li><UserRound size={15} /><span>{v.count === 1 ? 'First visit' : `Visit number ${v.count}`}</span></li>
+        <li><CalendarDays size={15} /><span>{days < 1 ? 'Joined today' : `First seen ${_plural(days, 'day')} ago`}</span></li>
+        <li><MonitorSmartphone size={15} /><span>{DEVICE_LABEL[v.device]}</span></li>
+        <li><Globe2 size={15} /><span>{countries.length ? `You’re one of visitors from ${countries.length} countries` : 'Be the first on the map'}</span></li>
+      </ul>
+      {v.dnt && <p className="va-note">Do Not Track is on, so your visit count isn’t kept.</p>}
+    </Card>
+  )
+}
+const _plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`
+
+function Fact({ icon: Icon, label, value, sub }) {
+  return (
+    <div className="va-fact">
+      <span className="va-fact-ic"><Icon size={18} /></span>
+      <div><b>{value}</b><span>{label}</span>{sub && <i>{sub}</i>}</div>
+    </div>
+  )
+}
 
 function Delta({ value }) {
   if (value == null) return null
@@ -107,6 +162,7 @@ export default function AnalyticsPage() {
   const dailyV = useMemo(() => (data ? data.daily.map((d) => d.visitors) : []), [data])
   const top = countries[0]
   const noGeo = data && countries.length === 0
+  const hl = (data && data.highlights) || { continents: [], recent: [], new_vs_returning: { new: 0, returning: 0 } }
   const fc = data && data.forecast && !data.forecast.insufficient ? data.forecast : null
   const waiting = data && data.forecast && data.forecast.insufficient ? data.forecast : null
 
@@ -191,6 +247,36 @@ export default function AnalyticsPage() {
                     </ul>
                   )}
                 </section>
+              </div>
+            </section>
+
+            {/* ------------------------------------------------ highlights */}
+            <section className="va-sec" id="highlights" aria-labelledby="hl-h">
+              <header className="va-sec-h"><div className="va-eyebrow"><Sparkles size={13} /> Highlights</div><h2 id="hl-h">The numbers worth remembering</h2></header>
+              <div className="va-facts">
+                <Fact icon={Plane} value={hl.around_world ? `${hl.around_world}×` : '–'} label="around the Earth" sub={hl.reach_km ? `${km(hl.reach_km)} travelled to reach Germany` : 'Visits will add up here'} />
+                <Fact icon={Compass} value={hl.farthest ? km(hl.farthest.km) : '–'} label="farthest visitor" sub={hl.farthest ? hl.farthest.name : 'No located visits yet'} />
+                <Fact icon={CalendarDays} value={hl.busiest_day ? hl.busiest_day.visitors : '–'} label="visitors on the busiest day" sub={hl.busiest_day ? dateLabel(hl.busiest_day.date) : ''} />
+                <Fact icon={Repeat} value={t.returning_rate != null ? `${t.returning_rate}%` : '–'} label="came back for more" sub="Returning visits, 30 days" />
+              </div>
+              <div className="va-grid four">
+                <Card title="Continents" sub="Share of located visits · 90 days">
+                  <BarList items={hl.continents.map((c) => ({ label: c.name, value: c.sessions, display: `${c.share}%` }))} empty="No located visits yet" />
+                </Card>
+                <Card title="New vs returning" sub="Visitors with a return id · 90 days">
+                  <Donut centre={fmtInt(hl.new_vs_returning.new + hl.new_vs_returning.returning)} caption="visits"
+                    segments={[{ label: 'New', value: hl.new_vs_returning.new }, { label: 'Returning', value: hl.new_vs_returning.returning }]} />
+                </Card>
+                <Card title="Just now" sub="Anonymous · country only" right={<span className="va-live-dot"><Radio size={12} /> live</span>}>
+                  {hl.recent.length ? (
+                    <ul className="va-feed">
+                      {hl.recent.slice(0, 5).map((r, i) => (
+                        <li key={`${r.code}${i}`}><span className="va-cc">{r.code}</span><span className="va-feed-t">{r.name} · {pathName(r.path)}</span><i>{ago(r.seconds_ago)}</i></li>
+                      ))}
+                    </ul>
+                  ) : <p className="va-empty">Activity appears here as people browse.</p>}
+                </Card>
+                <YourVisit countries={countries} />
               </div>
             </section>
 
