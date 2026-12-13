@@ -43,6 +43,7 @@ const CATEGORIES = [
       'What are the 8 data pipelines and what does each one do?',
       'How does this assistant work?',
       'Why does the site use both Airflow and Jenkins?',
+      'What is the Pipeline Lab and what can I try in it?',
     ],
   },
   {

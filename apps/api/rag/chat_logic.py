@@ -150,6 +150,16 @@ FOLLOWUP_TOPICS = [
         ],
     },
     {
+        "name": "lab",
+        "match": r"pipeline lab|simulat|fault|quarantine|self-healing|anomaly guard|schema drift|theme|palette|colou?r|dark mode|command palette",
+        "questions": [
+            "What is the Pipeline Lab and what can I try in it?",
+            "What happens in the Pipeline Lab when schema drift hits with no safeguards?",
+            "Can I change the site's colour theme?",
+            "How is this site built, end to end?",
+        ],
+    },
+    {
         "name": "site",
         "match": r"this site|the site|portfolio|architecture|pipeline|medallion|bronze|silver|gold|terraform|docker|nginx|cloudflare|deploy|stack|rag|assistant|jenkins",
         "questions": [
@@ -157,6 +167,7 @@ FOLLOWUP_TOPICS = [
             "How does this assistant work?",
             "Why does the site use both Airflow and Jenkins?",
             "Which research sources does the AI & DE Research pipeline track?",
+            "What is the Pipeline Lab and what can I try in it?",
         ],
     },
     {
@@ -219,7 +230,7 @@ FOLLOWUP_TOPICS = [
 ]
 
 # When a question matches several topics, data and site topics win over career ones.
-_TOPIC_PRIORITY = ["site", "salary", "github", "country", "survey", "news", "research", "career", "education", "skills"]
+_TOPIC_PRIORITY = ["lab", "site", "salary", "github", "country", "survey", "news", "research", "career", "education", "skills"]
 FOLLOWUP_TOPICS.sort(key=lambda t: _TOPIC_PRIORITY.index(t["name"]))
 
 DEFAULT_FOLLOWUPS = [
