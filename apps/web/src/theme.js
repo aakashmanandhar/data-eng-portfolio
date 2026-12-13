@@ -1,9 +1,12 @@
-// Colour palettes. "default" is the original look (no attribute); the others are set as data-palette on <html>.
+// Colour palettes. "default" (Classic) is the original look (no attribute). Slate is what first-time visitors get;
+// every other choice is set as data-palette on <html> and remembered in localStorage.
 // The light/dark toggle (data-theme) works independently, so every palette has a light and a dark mode.
+export const DEFAULT_PALETTE = 'slate'
+
 export const PALETTES = [
+  { id: 'slate', name: 'Slate', note: 'Cool steel greys', swatch: ['#06141B', '#4A5C6A', '#CCD0CF'] },
   { id: 'default', name: 'Classic', note: 'Blue & cyan', swatch: ['#2563EB', '#06B6D4', '#F7F9FC'] },
   { id: 'ocean', name: 'Ocean', note: 'Deep navy blues', swatch: ['#021024', '#5483B3', '#C1E8FF'] },
-  { id: 'slate', name: 'Slate', note: 'Cool steel greys', swatch: ['#06141B', '#4A5C6A', '#CCD0CF'] },
   { id: 'plum', name: 'Plum', note: 'Aubergine & rose', swatch: ['#190019', '#854F6C', '#FBE4D8'] },
   { id: 'blush', name: 'Blush', note: 'Soft teal & pink', swatch: ['#5D6B6B', '#B0D7D8', '#F7CBCA'] },
 ]
@@ -44,7 +47,9 @@ export function initTheme() {
     mode = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
   }
   root.setAttribute('data-theme', mode)
-  if (palette && palette !== 'default' && IDS.includes(palette)) root.setAttribute('data-palette', palette)
+  // No saved choice -> Slate. A saved "default" means the visitor picked Classic on purpose.
+  const chosen = palette && IDS.includes(palette) ? palette : DEFAULT_PALETTE
+  if (chosen !== 'default') root.setAttribute('data-palette', chosen)
   syncMeta()
   new MutationObserver(syncMeta).observe(root, { attributes: true, attributeFilter: ['data-theme', 'data-palette'] })
 }
