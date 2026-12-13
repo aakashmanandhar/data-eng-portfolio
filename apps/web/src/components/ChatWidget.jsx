@@ -45,6 +45,8 @@ const CATEGORIES = [
       'Why does the site use both Airflow and Jenkins?',
       'What is the Pipeline Lab and what can I try in it?',
       'What does the visitor analytics page show?',
+      'What is Focus view, and how do I switch to the classic scrolling page?',
+      'How does the site track visitors without storing IP addresses?',
     ],
   },
   {

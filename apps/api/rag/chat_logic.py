@@ -161,17 +161,17 @@ FOLLOWUP_TOPICS = [
     },
     {
         "name": "visitors",
-        "match": r"visitor|analytics page|audience|globe|do not track|ip address",
+        "match": r"visitor|analytics page|audience|globe|do not track|ip address|continent|highlights?",
         "questions": [
             "What does the visitor analytics page show?",
             "How does the site track visitors without storing IP addresses?",
             "How does the 7-day visitor forecast work, and how accurate is it?",
-            "How is this site built, end to end?",
+            "What are the Highlights on the visitor analytics page?",
         ],
     },
     {
         "name": "site",
-        "match": r"this site|the site|portfolio|architecture|pipeline|medallion|bronze|silver|gold|terraform|docker|nginx|cloudflare|deploy|stack|rag|assistant|jenkins",
+        "match": r"this site|the site|portfolio|focus view|classic view|one screen|non-scrolling|architecture|pipeline|medallion|bronze|silver|gold|terraform|docker|nginx|cloudflare|deploy|stack|rag|assistant|jenkins",
         "questions": [
             "What are the 8 data pipelines and what does each one do?",
             "How does this assistant work?",
@@ -179,6 +179,7 @@ FOLLOWUP_TOPICS = [
             "Which research sources does the AI & DE Research pipeline track?",
             "What is the Pipeline Lab and what can I try in it?",
             "What does the visitor analytics page show?",
+            "What is Focus view, and how do I switch to the classic scrolling page?",
         ],
     },
     {
