@@ -19,18 +19,8 @@ import ThemePicker from '../components/ThemePicker'
 import ViewToggle from '../components/ViewToggle'
 import PipelineLab from '../components/PipelineLab'
 import { ArrowRight as HxArrow, ChevronDown as HxChevron } from 'lucide-react'
-import { CheckCircle2, XCircle, Clock, BarChart3, Sparkles, Newspaper, DollarSign, Globe2, Bot, MessageCircle, FileSearch, Wrench, Github, History, Users, Package, Loader2, Moon, Sun, Linkedin, Mail, Search } from 'lucide-react'
+import { BarChart3, Sparkles, Newspaper, DollarSign, Globe2, Bot, MessageCircle, FileSearch, Wrench, Github, History, Users, Package, Loader2, Moon, Sun, Linkedin, Mail, Search } from 'lucide-react'
 
-function relativeTime(dateStr) {
-  const diffMs = Date.now() - new Date(dateStr).getTime()
-  const mins = Math.floor(diffMs / 60000)
-  if (mins < 1) return 'just now'
-  if (mins < 60) return `${mins}m ago`
-  const hrs = Math.floor(mins / 60)
-  if (hrs < 24) return `${hrs}h ago`
-  const days = Math.floor(hrs / 24)
-  return `${days}d ago`
-}
 
 const API_BASE = import.meta.env.VITE_API_BASE_URL || ''
 
@@ -330,47 +320,11 @@ function HomePage() {
             <h2 id="lx-h">Data engineering, tracked in real time</h2>
             <p>Eight views into how DE careers and tooling are actually evolving, refreshed automatically by live ELT and ML pipelines.</p>
           </div>
-          {(() => {
-            const slideConfig = [
-              { kind: 'airflow', runs: salaryPipelineRuns, title: 'Salary Pipeline' },
-              { kind: 'airflow', runs: githubPipelineRuns, title: 'GitHub Trends Pipeline' },
-              { kind: 'airflow', runs: githubPipelineRuns, title: 'AI Adoption Pipeline' },
-              { kind: 'static', title: 'Historical Survey Data', time: '2016–2025, static snapshot' },
-              { kind: 'static', title: 'Community Survey Data', time: '2026, static snapshot' },
-              { kind: 'airflow', runs: githubPipelineRuns, title: 'OSS Landscape Pipeline' },
-              { kind: 'airflow', runs: githubPipelineRuns, title: 'News Intelligence Pipeline' },
-              { kind: 'airflow', runs: aiAgentPipelineRuns, title: 'AI & DE Research Pipeline' },
-            ]
-            const cfg = slideConfig[activeSlide] || slideConfig[1]
-            if (cfg.kind === 'static') {
-              return (
-                <div className="lx-status is-static" aria-live="polite">
-                  <span className="lx-status-ic"><BarChart3 size={18} /></span>
-                  <div className="lx-status-tx">
-                    <strong>{cfg.title}</strong>
-                    <span>{cfg.time}</span>
-                  </div>
-                  <span className="lx-status-pill">Snapshot</span>
-                  <p>A fixed historical dataset, not refreshed by a live pipeline.</p>
-                </div>
-              )
-            }
-            const runs = cfg.runs
-            const status = runs.length === 0 ? 'unknown' : runs[0].status
-            const StatusIcon = runs.length === 0 ? Clock : status === 'success' ? CheckCircle2 : XCircle
-            const key = runs.length === 0 ? 'unknown' : status === 'success' ? 'ok' : 'bad'
-            return (
-              <div className={`lx-status is-${key}`} aria-live="polite">
-                <span className="lx-status-ic"><StatusIcon size={18} />{key === 'ok' && <i aria-hidden="true" />}</span>
-                <div className="lx-status-tx">
-                  <strong>{cfg.title}</strong>
-                  <span>{runs.length > 0 ? `Updated ${relativeTime(runs[0].finished_at)}` : 'Waiting for the first run'}</span>
-                </div>
-                <span className="lx-status-pill">{runs.length === 0 ? 'No runs yet' : status === 'success' ? 'Live' : 'Failed'}</span>
-                <p>Refreshed automatically by a self-healing Airflow DAG.</p>
-              </div>
-            )
-          })()}
+          {(activeSlide === 3 || activeSlide === 4) && (
+            <p className="lx-snapshot" aria-live="polite">
+              <BarChart3 size={14} /> {activeSlide === 3 ? '2016–2025' : '2026'} survey data: a fixed snapshot, not refreshed by a live pipeline.
+            </p>
+          )}
         </div>
 
         <PipelineHeartbeat items={[
