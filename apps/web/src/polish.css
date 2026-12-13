@@ -198,3 +198,12 @@ body.cp-open .visitor-widget-wrap, body.cp-open .to-top { display: none; }
 
 /* White text on mid-tone accent fills is too faint in dark mode; use the page background colour instead. */
 [data-theme="dark"] .cv-download-btn { color: var(--bg); }
+
+/* Small laptops and tablets in landscape (851-1120px): the nav now carries Search and the theme picker,
+   so tighten it instead of letting it run off the screen. */
+@media (min-width: 851px) and (max-width: 1120px) {
+  .nav { padding: 16px 24px; gap: 12px; }
+  .nav-links { gap: 14px; font-size: 13.5px; flex-wrap: wrap; justify-content: flex-end; row-gap: 4px; }
+  .nav-search .ns-text, .nav-search kbd { display: none; }
+  .nav-search { width: 34px; min-width: 34px; padding: 0; justify-content: center; }
+}

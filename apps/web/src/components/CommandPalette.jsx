@@ -3,7 +3,7 @@ import { useLocation, useNavigate } from 'react-router-dom'
 import { PALETTES, setPalette } from '../theme'
 import {
   Search, CornerDownLeft, Home, Layers, Briefcase, FolderGit2, FileText, User, Mail, Sparkles,
-  Sun, Moon, Palette, Github, Linkedin, BarChart3, ArrowUpRight,
+  FlaskConical, Sun, Moon, Palette, Github, Linkedin, BarChart3, ArrowUpRight,
 } from 'lucide-react'
 
 const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '')
@@ -18,6 +18,7 @@ const ITEMS = [
   { id: 'arch', group: 'Go to', label: 'Architecture', hint: 'how the platform is built', icon: Layers, kind: 'route', to: '/architecture', kw: 'stack airflow dbt terraform lineage' },
   { id: 'career', group: 'Go to', label: 'Career', hint: 'experience & timeline', icon: Briefcase, kind: 'route', to: '/career', kw: 'experience cv resume work' },
   { id: 'projects', group: 'Sections', label: 'Projects & case studies', icon: FolderGit2, kind: 'hash', hash: '#projects' },
+  { id: 'lab', group: 'Sections', label: 'Pipeline Lab', hint: 'break a pipeline, watch it heal', icon: FlaskConical, kind: 'hash', hash: '#lab', kw: 'simulator data quality dbt tests faults demo interactive' },
   { id: 'adrs', group: 'Sections', label: 'Architecture decisions (ADRs)', icon: FileText, kind: 'hash', hash: '#adrs', kw: 'adr decision record' },
   { id: 'about', group: 'Sections', label: 'About', icon: User, kind: 'hash', hash: '#about' },
   { id: 'contact', group: 'Sections', label: 'Contact', hint: 'send a message', icon: Mail, kind: 'hash', hash: '#contact', kw: 'email hire message' },

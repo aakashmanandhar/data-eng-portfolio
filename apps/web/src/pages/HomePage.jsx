@@ -16,6 +16,7 @@ import AdrExplorer from '../components/AdrExplorer'
 import SiteExtras, { HeroStats } from '../components/SiteExtras'
 import PipelineHeartbeat from '../components/PipelineHeartbeat'
 import ThemePicker from '../components/ThemePicker'
+import PipelineLab from '../components/PipelineLab'
 import { CheckCircle2, XCircle, Clock, BarChart3, Sparkles, Newspaper, DollarSign, Globe2, Bot, MessageCircle, FileSearch, Wrench, Github, History, Users, Package, Loader2, Moon, Sun, Linkedin, Mail, Search } from 'lucide-react'
 
 function relativeTime(dateStr) {
@@ -402,6 +403,8 @@ function HomePage() {
         ]}
       />
 
+      <PipelineLab />
+
       <section className="case-studies-section" id="projects">
         <CaseStudiesShowcase caseStudies={caseStudies} />
       </section>
@@ -478,6 +481,7 @@ function HomePage() {
             <a href="https://www.linkedin.com/in/aakashmanandhar/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
             <Link to="/career">Career</Link>
             <Link to="/architecture">Architecture</Link>
+            <a href="#lab">Pipeline Lab</a>
             <a href="#contact">Contact</a>
           </nav>
         </div>

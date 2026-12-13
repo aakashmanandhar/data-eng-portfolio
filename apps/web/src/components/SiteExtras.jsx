@@ -9,7 +9,7 @@ const SPY = [
   ['#about', '#about'],
   ['#contact', '#contact'],
 ]
-const REVEAL = '.analytics-header, .carousel, .case-studies-section, .adr-section, .about-section, .contact-section'
+const REVEAL = '.analytics-header, .carousel, .pl, .case-studies-section, .adr-section, .about-section, .contact-section'
 
 /** Scroll progress bar, nav scroll-spy, back-to-top button and scroll-reveal, in one place. */
 export default function SiteExtras() {
