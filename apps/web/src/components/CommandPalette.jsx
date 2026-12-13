@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
 import { PALETTES, setPalette } from '../theme'
 import { setView } from '../view'
-import { Maximize2, Rows3 } from 'lucide-react'
+import { Maximize2, Rows3, Globe2 } from 'lucide-react'
 import {
   Search, CornerDownLeft, Home, Layers, Briefcase, FolderGit2, FileText, User, Mail, Sparkles,
   FlaskConical, Sun, Moon, Palette, Github, Linkedin, BarChart3, ArrowUpRight,
@@ -18,6 +18,7 @@ const SLIDES = [
 const ITEMS = [
   { id: 'home', group: 'Go to', label: 'Home', icon: Home, kind: 'route', to: '/' },
   { id: 'arch', group: 'Go to', label: 'Architecture', hint: 'how the platform is built', icon: Layers, kind: 'route', to: '/architecture', kw: 'stack airflow dbt terraform lineage' },
+  { id: 'analytics', group: 'Go to', label: 'Visitor analytics', hint: 'live globe, KPIs and AI forecast', icon: Globe2, kind: 'route', to: '/analytics', kw: 'visitors traffic countries globe forecast kpi audience' },
   { id: 'career', group: 'Go to', label: 'Career', hint: 'experience & timeline', icon: Briefcase, kind: 'route', to: '/career', kw: 'experience cv resume work' },
   { id: 'projects', group: 'Sections', label: 'Projects & case studies', icon: FolderGit2, kind: 'hash', hash: '#projects' },
   { id: 'lab', group: 'Sections', label: 'Pipeline Lab', hint: 'break a pipeline, watch it heal', icon: FlaskConical, kind: 'hash', hash: '#lab', kw: 'simulator data quality dbt tests faults demo interactive' },

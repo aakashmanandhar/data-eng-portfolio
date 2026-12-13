@@ -2,9 +2,26 @@ from django.db import models
 from django.utils import timezone
 
 class VisitorSession(models.Model):
+    """One anonymous browser-tab session. No IP address and no raw identifier is stored (see visitor_tracking.py)."""
     session_id = models.CharField(max_length=64, unique=True)
-    created_at = models.DateTimeField(default=timezone.now)
-    last_seen = models.DateTimeField(default=timezone.now)
+    created_at = models.DateTimeField(default=timezone.now, db_index=True)
+    last_seen = models.DateTimeField(default=timezone.now, db_index=True)
+    visitor_hash = models.CharField(max_length=64, blank=True, default='', db_index=True)  # salted hash of a random localStorage id
+    country = models.CharField(max_length=2, blank=True, default='', db_index=True)  # ISO code from Cloudflare
+    city = models.CharField(max_length=80, blank=True, default='')
+    device = models.CharField(max_length=10, blank=True, default='')
+    referrer = models.CharField(max_length=80, blank=True, default='')
+    landing_path = models.CharField(max_length=120, blank=True, default='')
+    last_path = models.CharField(max_length=120, blank=True, default='')
+    pages = models.PositiveIntegerField(default=1)
+    is_returning = models.BooleanField(default=False)
+
+
+class PageView(models.Model):
+    session = models.ForeignKey(VisitorSession, on_delete=models.CASCADE, related_name='views')
+    path = models.CharField(max_length=120)
+    country = models.CharField(max_length=2, blank=True, default='')
+    created_at = models.DateTimeField(default=timezone.now, db_index=True)
 
 
 class PipelineRun(models.Model):
@@ -20,11 +37,6 @@ class PipelineRun(models.Model):
 
     class Meta:
         ordering = ['-finished_at']
-
-class VisitorSession(models.Model):
-    session_id = models.CharField(max_length=64, unique=True)
-    created_at = models.DateTimeField(default=timezone.now)
-    last_seen = models.DateTimeField(default=timezone.now)
 
 class ResearchSignal(models.Model):
     SOURCE_CHOICES = [

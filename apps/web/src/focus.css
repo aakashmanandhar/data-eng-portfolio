@@ -170,3 +170,14 @@ body.chat-open .fs-dock, body.cp-open .fs-dock { display: none; }
   html[data-view="focus"][data-fs-ready] .nav .platforms-menu > button { padding-left: 8px; padding-right: 8px; gap: 5px; }
   html[data-view="focus"][data-fs-ready] .nav .platforms-menu svg { display: none; }
 }
+
+/* visitor analytics page: tighter hero and section spacing so each screen fits */
+html[data-view="focus"][data-fs-ready] .va-hero { padding: 6px 0 2px; }
+html[data-view="focus"][data-fs-ready] .va-copy h1 { margin-top: 10px; font-size: clamp(1.7rem, 3.2vw, 2.45rem); }
+html[data-view="focus"][data-fs-ready] .va-lede { margin-top: 10px; font-size: 0.98rem; line-height: 1.5; }
+html[data-view="focus"][data-fs-ready] .va-live { margin-top: 14px; }
+html[data-view="focus"][data-fs-ready] .va-kpis { margin-top: 14px; gap: 10px; }
+html[data-view="focus"][data-fs-ready] .va-kpi { padding: 13px 14px 11px; }
+html[data-view="focus"][data-fs-ready] .va-sec { padding-top: 4px; margin-block: auto; }
+html[data-view="focus"][data-fs-ready] .va-sec-h { margin-bottom: 12px; }
+@media (max-width: 1000px) { html[data-view="focus"][data-fs-ready] .va-lede { display: none; } }

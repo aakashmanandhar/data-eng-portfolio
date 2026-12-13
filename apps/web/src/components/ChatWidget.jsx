@@ -44,6 +44,7 @@ const CATEGORIES = [
       'How does this assistant work?',
       'Why does the site use both Airflow and Jenkins?',
       'What is the Pipeline Lab and what can I try in it?',
+      'What does the visitor analytics page show?',
     ],
   },
   {

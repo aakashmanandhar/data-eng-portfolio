@@ -160,6 +160,16 @@ FOLLOWUP_TOPICS = [
         ],
     },
     {
+        "name": "visitors",
+        "match": r"visitor|analytics page|audience|globe|do not track|ip address",
+        "questions": [
+            "What does the visitor analytics page show?",
+            "How does the site track visitors without storing IP addresses?",
+            "How does the 7-day visitor forecast work, and how accurate is it?",
+            "How is this site built, end to end?",
+        ],
+    },
+    {
         "name": "site",
         "match": r"this site|the site|portfolio|architecture|pipeline|medallion|bronze|silver|gold|terraform|docker|nginx|cloudflare|deploy|stack|rag|assistant|jenkins",
         "questions": [
@@ -168,6 +178,7 @@ FOLLOWUP_TOPICS = [
             "Why does the site use both Airflow and Jenkins?",
             "Which research sources does the AI & DE Research pipeline track?",
             "What is the Pipeline Lab and what can I try in it?",
+            "What does the visitor analytics page show?",
         ],
     },
     {
@@ -230,7 +241,7 @@ FOLLOWUP_TOPICS = [
 ]
 
 # When a question matches several topics, data and site topics win over career ones.
-_TOPIC_PRIORITY = ["lab", "site", "salary", "github", "country", "survey", "news", "research", "career", "education", "skills"]
+_TOPIC_PRIORITY = ["visitors", "lab", "site", "salary", "github", "country", "survey", "news", "research", "career", "education", "skills"]
 FOLLOWUP_TOPICS.sort(key=lambda t: _TOPIC_PRIORITY.index(t["name"]))
 
 DEFAULT_FOLLOWUPS = [

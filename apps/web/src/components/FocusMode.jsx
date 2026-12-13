@@ -43,6 +43,16 @@ function definitions(path, narrow) {
       { label: 'Explore', sel: ['.ar-page > .ar-cta'] },
     ]
   }
+  if (path === '/analytics') {
+    return [
+      { label: 'Overview', sel: ['.va-page > .va-hero'] },
+      { label: 'Audience', sel: ['.va-page > #audience'] },
+      { label: 'Behaviour', sel: ['.va-page > #behaviour'] },
+      { label: 'Forecast', sel: ['.va-page > #forecast'] },
+      { label: 'Rhythm', sel: ['.va-page > #patterns'] },
+      { label: 'How it works', sel: ['.va-page > #how'] },
+    ]
+  }
   if (path.startsWith('/case-studies/')) {
     return [
       { label: 'Overview', sel: ['.cd-page > .cd-hero', '.cd-page > .cd-glance'] },

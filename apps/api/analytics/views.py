@@ -11,6 +11,7 @@ from .serializers import PipelineRunSerializer
 from django.utils import timezone
 from datetime import timedelta
 from .models import VisitorSession
+from .visitor_tracking import ONLINE_SECONDS, get_analytics, record_heartbeat
 
 
 def get_readonly_connection():
@@ -213,35 +214,30 @@ class AIAdoptionForecastView(APIView):
         return Response(rows)
 
 class VisitorHeartbeatView(APIView):
+    """Anonymous heartbeat: see visitor_tracking.record_heartbeat for exactly what is (and is not) stored."""
     def post(self, request):
-        session_id = request.data.get('session_id')
-        if not session_id:
+        if not record_heartbeat(request):
             return Response({"error": "session_id required"}, status=400)
-        VisitorSession.objects.update_or_create(
-            session_id=session_id,
-            defaults={}
-        )
         return Response({"ok": True})
 
 
 class VisitorCountView(APIView):
     def get(self, request):
-        cutoff = timezone.now() - timedelta(seconds=30)
+        cutoff = timezone.now() - timedelta(seconds=ONLINE_SECONDS)
         count = VisitorSession.objects.filter(last_seen__gte=cutoff).count()
         return Response({"active_visitors": count})
 
+
 class VisitorStatsView(APIView):
     def get(self, request):
-        now = timezone.now()
-        today_start = now.replace(hour=0, minute=0, second=0, microsecond=0)
-        week_ago = now - timedelta(days=7)
-        month_ago = now - timedelta(days=30)
+        t = get_analytics()["totals"]
+        return Response({"today": t["today"], "this_week": t["this_week"], "this_month": t["this_month"]})
 
-        return Response({
-            "today": VisitorSession.objects.filter(created_at__gte=today_start).count(),
-            "this_week": VisitorSession.objects.filter(created_at__gte=week_ago).count(),
-            "this_month": VisitorSession.objects.filter(created_at__gte=month_ago).count(),
-        })
+
+class VisitorAnalyticsView(APIView):
+    """Aggregated, anonymous audience analytics for the /analytics page (cached for a minute)."""
+    def get(self, request):
+        return Response(get_analytics())
 
 class CountryAISignalView(APIView):
     def get(self, request):

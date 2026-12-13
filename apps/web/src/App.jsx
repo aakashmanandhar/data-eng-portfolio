@@ -1,3 +1,4 @@
+import { lazy, Suspense } from 'react'
 import { BrowserRouter, Routes, Route } from 'react-router-dom'
 import HomePage from './pages/HomePage'
 import CaseStudyDetailPage from './pages/CaseStudyDetailPage'
@@ -12,6 +13,9 @@ import './polish.css'
 import './themes.css'
 import './hero.css'
 import './focus.css'
+import './analytics.css'
+
+const AnalyticsPage = lazy(() => import('./pages/AnalyticsPage'))
 
 function App() {
   return (
@@ -21,6 +25,7 @@ function App() {
         <Route path="/case-studies/:slug" element={<CaseStudyDetailPage />} />
         <Route path="/architecture" element={<ArchitecturePage />} />
         <Route path="/career" element={<CareerPage />} />
+        <Route path="/analytics" element={<Suspense fallback={<div className="va-route-fallback" aria-busy="true" />}><AnalyticsPage /></Suspense>} />
         <Route path="/aakashtodolist" element={<TodoListPage />} />
       </Routes>
       <FocusMode />

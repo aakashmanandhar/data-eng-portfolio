@@ -5,7 +5,7 @@ from .views import (
     GitHubRepoRankingView, GitHubCohortTrendView, GitHubPlatformComparisonView, GitHubOrgActivityView,
     AgentDiagnosisCreateView, AgentDiagnosisListView, DataQualityActionCreateView, DataQualityActionListView,
     ResearchSignalListView, ToolAdoptionTrendListView, AgentActivitySummaryView,
-    AIAdoptionForecastView, VisitorCountView, VisitorHeartbeatView, VisitorStatsView, CountryAISignalView, CountryArchetypeView,
+    AIAdoptionForecastView, VisitorCountView, VisitorHeartbeatView, VisitorStatsView, VisitorAnalyticsView, CountryAISignalView, CountryArchetypeView,
     DeToolSummaryView, DeToolByCountryView, OrgArchetypeSummaryView, CountryToolSignalView, ToolListView, SalaryByToolView, NewsArticleFeedView,
     LineageView,
 )
@@ -27,6 +27,7 @@ urlpatterns = [
     path('visitor-heartbeat/', VisitorHeartbeatView.as_view(), name='visitor-heartbeat'),
     path('visitor-count/', VisitorCountView.as_view(), name='visitor-count'),
     path('visitor-stats/', VisitorStatsView.as_view(), name='visitor-stats'),
+    path('visitor-analytics/', VisitorAnalyticsView.as_view(), name='visitor-analytics'),
     path('country-ai-signal/', CountryAISignalView.as_view(), name='country-ai-signal'),
     path('country-archetype/', CountryArchetypeView.as_view(), name='country-archetype'),
     path('de-tool-summary/', DeToolSummaryView.as_view(), name='de-tool-summary'),
