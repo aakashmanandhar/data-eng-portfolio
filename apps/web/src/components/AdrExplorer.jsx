@@ -102,7 +102,7 @@ export default function AdrExplorer({ adrs }) {
       <div className="cs-toolbar">
         <label className="cs-search">
           <Search size={15} />
-          <input type="text" value={query} placeholder="Search decisions (e.g. airflow, bronze, gemini)"
+          <input type="text" value={query} placeholder="Search decisions, e.g. gemini"
             onChange={(e) => { setQuery(e.target.value); setLimit(PAGE) }} aria-label="Search decisions" />
           {query && <button type="button" onClick={() => setQuery('')} aria-label="Clear search"><X size={14} /></button>}
         </label>

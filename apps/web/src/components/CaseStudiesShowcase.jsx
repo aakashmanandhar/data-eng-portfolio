@@ -210,7 +210,7 @@ export default function CaseStudiesShowcase({ caseStudies }) {
       <div className="cs-toolbar">
         <label className="cs-search">
           <Search size={15} />
-          <input type="text" value={query} placeholder="Search projects or tech (e.g. airflow, kafka)"
+          <input type="text" value={query} placeholder="Search projects, e.g. airflow"
             onChange={(e) => { setQuery(e.target.value); setLimit(PAGE) }} aria-label="Search case studies" />
           {query && <button type="button" onClick={() => setQuery('')} aria-label="Clear search"><X size={14} /></button>}
         </label>

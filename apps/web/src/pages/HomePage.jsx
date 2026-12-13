@@ -234,6 +234,7 @@ function HomePage() {
 
       <div className="hero">
         <div className="hero-left">
+          <div className="hero-intro">
           <div className="badge">◆ Data Engineer · AI Data Engineer (WIP)</div>
           {(() => {
             const words = headlineMain.trim().split(' ')
@@ -246,6 +247,7 @@ function HomePage() {
             )
           })()}
           <p className="hero-sub">{subtext}</p>
+          </div>
           <HeroStats />
           <div className="hero-btns">
             <button className="btn-primary" onClick={() => window.dispatchEvent(new Event('open-chat-widget'))}><MessageCircle size={13} /> Talk to Assistant</button>
@@ -413,6 +415,7 @@ function HomePage() {
         <AdrExplorer adrs={adrs} />
       </section>
 
+      <div className="about-contact">
       <section className="about-section" id="about">
         <div className="eyebrow">About</div>
         <div className="about-row">
@@ -472,6 +475,7 @@ function HomePage() {
           )}
         </form>
       </section>
+      </div>
 
       <footer className="site-footer">
         <div className="foot-main">
