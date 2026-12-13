@@ -16,6 +16,7 @@ import AdrExplorer from '../components/AdrExplorer'
 import SiteExtras, { HeroStats } from '../components/SiteExtras'
 import PipelineHeartbeat from '../components/PipelineHeartbeat'
 import ThemePicker from '../components/ThemePicker'
+import ViewToggle from '../components/ViewToggle'
 import PipelineLab from '../components/PipelineLab'
 import { ArrowRight as HxArrow, ChevronDown as HxChevron } from 'lucide-react'
 import { CheckCircle2, XCircle, Clock, BarChart3, Sparkles, Newspaper, DollarSign, Globe2, Bot, MessageCircle, FileSearch, Wrench, Github, History, Users, Package, Loader2, Moon, Sun, Linkedin, Mail, Search } from 'lucide-react'
@@ -231,6 +232,7 @@ function HomePage() {
           <button className="nav-search" onClick={() => window.dispatchEvent(new Event('open-palette'))} aria-label="Search the site (Command K)" title="Search · Ctrl/⌘ K"><Search size={14} /><span className="ns-text">Search</span><kbd>⌘K</kbd></button>
           <ThemePicker />
           <button className="theme-toggle" onClick={toggleTheme} aria-label={theme === 'light' ? 'Switch to dark mode' : 'Switch to light mode'} title={theme === 'light' ? 'Dark mode' : 'Light mode'}>{theme === 'light' ? <Moon size={16} /> : <Sun size={16} />}</button>
+          <ViewToggle />
         </div>
       </nav>
 

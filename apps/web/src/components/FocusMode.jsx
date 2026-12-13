@@ -1,0 +1,368 @@
+import { useEffect, useRef, useState } from 'react'
+import { useLocation } from 'react-router-dom'
+import { ChevronLeft, ChevronRight } from 'lucide-react'
+import { getView } from '../view'
+
+/*
+ * Focus view: the page never scrolls. Each page is split into "screens" (a hero, the live analytics, the lab ...) and
+ * exactly one is shown at a time. Visitors move with the dock, the arrow keys, a horizontal swipe, or the mouse wheel.
+ * A screen that is a little too tall for the window is scaled down (at most 20%); anything taller than that scrolls
+ * inside its own panel, never the page.
+ *
+ * The pages themselves are untouched: this component only marks existing elements with data attributes, and
+ * focus.css does the rest. Switching back to the classic view removes every mark again.
+ */
+
+const NARROW = '(max-width: 959px)'
+const q = (s) => document.querySelector(s)
+const minZoom = () => (window.innerWidth <= 640 ? 0.9 : 0.8) // phones keep text larger and scroll inside the panel instead
+
+function definitions(path, narrow) {
+  if (path === '/') {
+    const hero = narrow
+      ? [{ label: 'Home', sel: ['#root > .hx'], variant: 'copy' }, { label: 'Profile', sel: ['#root > .hx'], variant: 'side' }]
+      : [{ label: 'Home', sel: ['#root > .hx'] }]
+    return [
+      ...hero,
+      { label: 'Live', sel: ['#root > .lx'] },
+      { label: 'Explorer', sel: ['#root > .carousel'] },
+      { label: 'Lab', sel: ['#root > .pl'] },
+      { label: 'Projects', sel: ['#root > #projects'] },
+      { label: 'Decisions', sel: ['#root > #adrs'] },
+      { label: 'Contact', sel: ['#root > .about-contact', '#root > .site-footer'] },
+    ]
+  }
+  if (path === '/architecture') {
+    return [
+      { label: 'Overview', sel: ['.ar-page > .ar-hero'] },
+      { label: 'Data flow', sel: ['.ar-page > #flow'] },
+      { label: 'Pipelines', sel: ['.ar-page > #pipelines'] },
+      { label: 'Models', sel: ['.ar-page > #models'] },
+      { label: 'Design', sel: ['.ar-page > #principles'] },
+      { label: 'Stack', sel: ['.ar-page > #stack'] },
+      { label: 'Explore', sel: ['.ar-page > .ar-cta'] },
+    ]
+  }
+  if (path.startsWith('/case-studies/')) {
+    return [
+      { label: 'Overview', sel: ['.cd-page > .cd-hero', '.cd-page > .cd-glance'] },
+      { label: 'Read', sel: ['.cd-page > .cd-layout'] },
+      { label: 'More', sel: ['.cd-page > .cd-pn'] },
+    ]
+  }
+  if (path === '/career') {
+    const stage = q('.detail-page')
+    if (!stage) return []
+    const names = ['About', 'Numbers', 'Timeline']
+    return [...stage.children]
+      .filter((c) => !c.classList.contains('cv-page-top-row'))
+      .map((el, i) => ({ label: names[i] || `Part ${i + 1}`, els: [el] }))
+  }
+  return []
+}
+
+function collect(path, narrow) {
+  let screens = definitions(path, narrow).map((d) => ({
+    label: d.label,
+    variant: d.variant,
+    els: d.els || d.sel.map((s) => q(s)).filter(Boolean),
+  })).filter((s) => s.els.length)
+  if (!screens.length) return { stage: null, screens: [] }
+  const stage = screens[0].els[0].parentElement
+  screens = screens
+    .map((s) => ({ ...s, els: s.els.filter((e) => e.parentElement === stage) }))
+    .filter((s) => s.els.length)
+  return { stage, screens }
+}
+
+const sameScreens = (a, b) => a.length === b.length && a.every((s, i) => (
+  s.label === b[i].label && s.variant === b[i].variant && s.els.length === b[i].els.length && s.els.every((e, j) => e === b[i].els[j])
+))
+
+function clearMarks() {
+  const root = document.documentElement
+  ;['data-fs-ready', 'data-fs-dir', 'data-fs-measure'].forEach((a) => root.removeAttribute(a))
+  document.querySelectorAll('[data-fs-screen], [data-fs-stage]').forEach((e) => {
+    ;['data-fs-screen', 'data-fs-active', 'data-fs-variant', 'data-fs-stage'].forEach((a) => e.removeAttribute(a))
+    e.style.zoom = ''
+    e.style.maxHeight = ''
+  })
+}
+
+const typing = (t) => t && t.closest && t.closest('input, textarea, select, [contenteditable="true"]')
+const overlayOpen = () => document.body.classList.contains('chat-open') || document.body.classList.contains('cp-open')
+
+export default function FocusMode() {
+  const { pathname, hash } = useLocation()
+  const [view, setViewState] = useState(getView)
+  const [narrow, setNarrow] = useState(() => window.matchMedia(NARROW).matches)
+  const [labels, setLabels] = useState([])
+  const [active, setActive] = useState(0)
+  const m = useRef({ screens: [], stage: null, active: 0, lastNav: 0, lastScroll: 0, scrollable: false, go: () => {} })
+
+  useEffect(() => {
+    const onView = () => setViewState(getView())
+    window.addEventListener('view-change', onView)
+    const mq = window.matchMedia(NARROW)
+    const onMq = () => setNarrow(mq.matches)
+    mq.addEventListener('change', onMq)
+    return () => { window.removeEventListener('view-change', onView); mq.removeEventListener('change', onMq) }
+  }, [])
+
+  useEffect(() => {
+    if (view !== 'focus') {
+      const prev = document.querySelector('[data-fs-active]')
+      clearMarks()
+      setLabels([])
+      if (prev && prev.isConnected) prev.scrollIntoView({ block: 'start' })
+      return undefined
+    }
+    const st = m.current
+    const root = document.documentElement
+    let raf = 0
+    let timer = 0
+
+    const fit = () => {
+      const cur = st.screens[st.active]
+      if (!cur || !st.stage) return
+      cur.els.forEach((e) => { e.style.zoom = ''; e.style.maxHeight = '' })
+      root.setAttribute('data-fs-measure', '')
+      const cs = getComputedStyle(st.stage)
+      const inner = st.stage.clientHeight - (parseFloat(cs.paddingTop) || 0) - (parseFloat(cs.paddingBottom) || 0)
+      let used = 0
+      for (const c of st.stage.children) {
+        if (c.hasAttribute('data-fs-screen')) continue
+        const s = getComputedStyle(c)
+        if (s.display === 'none' || s.position === 'fixed' || s.position === 'absolute') continue
+        used += c.getBoundingClientRect().height + (parseFloat(s.marginTop) || 0) + (parseFloat(s.marginBottom) || 0)
+      }
+      const avail = inner - used - 6
+      let natural = 0
+      cur.els.forEach((e) => { natural += e.scrollHeight })
+      root.removeAttribute('data-fs-measure')
+      let z = 1
+      if (avail > 0 && natural > avail) z = Math.max(minZoom(), avail / natural)
+      if (z < 1) cur.els.forEach((e) => { e.style.zoom = String(z) })
+      if (cur.els.length === 1 && avail > 0) cur.els[0].style.maxHeight = `${Math.floor(avail / z)}px`
+      st.scrollable = natural * z > avail + 2
+    }
+    const scheduleFit = () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(fit) }
+
+    const ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(scheduleFit) : null
+    let observed = []
+    const observe = () => {
+      if (!ro) return
+      observed.forEach((e) => ro.unobserve(e))
+      observed = st.screens[st.active] ? [...st.screens[st.active].els] : []
+      observed.forEach((e) => ro.observe(e))
+    }
+
+    const paint = () => {
+      const all = new Set()
+      st.screens.forEach((s) => s.els.forEach((e) => all.add(e)))
+      document.querySelectorAll('[data-fs-screen]').forEach((e) => {
+        if (!all.has(e)) {
+          ;['data-fs-screen', 'data-fs-active', 'data-fs-variant'].forEach((a) => e.removeAttribute(a))
+          e.style.zoom = ''
+          e.style.maxHeight = ''
+        }
+      })
+      document.querySelectorAll('[data-fs-stage]').forEach((e) => { if (e !== st.stage) e.removeAttribute('data-fs-stage') })
+      st.stage.setAttribute('data-fs-stage', '')
+      all.forEach((e) => {
+        e.setAttribute('data-fs-screen', '')
+        e.removeAttribute('data-fs-active')
+        e.removeAttribute('data-fs-variant')
+        e.style.zoom = ''
+        e.style.maxHeight = ''
+      })
+      const cur = st.screens[st.active]
+      cur.els.forEach((e) => {
+        e.setAttribute('data-fs-active', '')
+        if (cur.variant) e.setAttribute('data-fs-variant', cur.variant)
+        e.scrollTop = 0
+      })
+      root.setAttribute('data-fs-ready', '')
+      observe()
+      fit()
+    }
+
+    const startIndex = (screens) => {
+      let idx = 0
+      const seen = new Set()
+      screens.forEach((s, i) => {
+        const first = !seen.has(s.els[0])
+        seen.add(s.els[0])
+        if (first && s.els[0].getBoundingClientRect().top <= window.innerHeight * 0.4) idx = i
+      })
+      return idx
+    }
+
+    let first = true
+    const sync = () => {
+      const { stage, screens } = collect(pathname, narrow)
+      if (!screens.length) {
+        if (st.screens.length) { clearMarks(); st.screens = []; st.stage = null; setLabels([]) }
+        return
+      }
+      if (sameScreens(screens, st.screens) && stage === st.stage) return
+      const prevLabel = st.screens[st.active] && st.screens[st.active].label
+      st.screens = screens
+      st.stage = stage
+      let idx = prevLabel ? screens.findIndex((s) => s.label === prevLabel) : -1
+      if (idx < 0) idx = first ? startIndex(screens) : 0
+      first = false
+      st.active = Math.min(Math.max(idx, 0), screens.length - 1)
+      const next = screens.map((s) => s.label)
+      setLabels((old) => (old.join('|') === next.join('|') ? old : next))
+      setActive(st.active)
+      paint()
+    }
+
+    const go = (i, dir) => {
+      if (!st.screens.length) return
+      const n = Math.min(Math.max(i, 0), st.screens.length - 1)
+      if (n === st.active) return
+      st.lastNav = Date.now()
+      root.setAttribute('data-fs-dir', dir || (n > st.active ? 'next' : 'prev'))
+      st.active = n
+      setActive(n)
+      paint()
+    }
+    st.go = go
+
+    const gotoEl = (el) => {
+      if (!el) return false
+      const i = st.screens.findIndex((s) => s.els.some((x) => x === el || x.contains(el)))
+      if (i < 0) return false
+      go(i)
+      return true
+    }
+    const gotoHash = (h) => {
+      if (!h || h === '#') return false
+      if (h === '#explorer') return gotoEl(q('.carousel'))
+      try { return gotoEl(q(h)) } catch { return false }
+    }
+
+    const ready = () => root.hasAttribute('data-fs-ready') && st.screens.length > 0
+    const blocked = (e) => overlayOpen() || typing(e.target)
+
+    const onKey = (e) => {
+      if (!ready() || blocked(e) || e.metaKey || e.ctrlKey || e.altKey) return
+      const k = e.key
+      // on the Explorer screen the carousel owns the left/right arrows (it switches slides); PageUp/PageDown or [ ] still move between screens
+      const cur = st.screens[st.active]
+      const ownsArrows = cur && cur.els.some((el) => el.matches('.carousel'))
+      const next = k === ']' || k === 'PageDown' || (!ownsArrows && k === 'ArrowRight') || (!st.scrollable && k === 'ArrowDown')
+      const prev = k === '[' || k === 'PageUp' || (!ownsArrows && k === 'ArrowLeft') || (!st.scrollable && k === 'ArrowUp')
+      if (next) { go(st.active + 1, 'next'); e.preventDefault() }
+      else if (prev) { go(st.active - 1, 'prev'); e.preventDefault() }
+    }
+
+    const onWheel = (e) => {
+      if (!ready() || overlayOpen() || typing(e.target)) return
+      if (Math.abs(e.deltaY) < 24 || Math.abs(e.deltaY) < Math.abs(e.deltaX)) return
+      if (e.target.closest && e.target.closest('.ca-panel, .cp-overlay, .platforms-panel, .tp-pop')) return
+      const now = Date.now()
+      if (now - st.lastNav < 700) return
+      for (let n = e.target; n && n !== document.body; n = n.parentElement) {
+        if (n.nodeType !== 1) continue
+        const s = getComputedStyle(n)
+        if (/(auto|scroll)/.test(s.overflowY) && n.scrollHeight > n.clientHeight + 1) {
+          const atTop = n.scrollTop <= 0
+          const atBottom = n.scrollTop + n.clientHeight >= n.scrollHeight - 1
+          if ((e.deltaY > 0 && !atBottom) || (e.deltaY < 0 && !atTop)) return
+          if (now - st.lastScroll < 250) return
+        }
+      }
+      go(st.active + (e.deltaY > 0 ? 1 : -1), e.deltaY > 0 ? 'next' : 'prev')
+    }
+
+    let t0 = null
+    const onTouchStart = (e) => { const t = e.touches[0]; t0 = t ? { x: t.clientX, y: t.clientY, target: e.target } : null }
+    const onTouchEnd = (e) => {
+      if (!t0 || !ready() || overlayOpen()) return
+      const t = e.changedTouches[0]
+      const dx = t.clientX - t0.x
+      const dy = t.clientY - t0.y
+      const target = t0.target
+      t0 = null
+      if (Math.abs(dx) < 70 || Math.abs(dx) < Math.abs(dy) * 1.6) return
+      if (target.closest && target.closest('.carousel, .platforms-panel, .tp-pop, input, textarea, [data-fs-noswipe]')) return
+      for (let n = target; n && n !== document.body; n = n.parentElement) {
+        if (n.nodeType === 1 && /(auto|scroll)/.test(getComputedStyle(n).overflowX) && n.scrollWidth > n.clientWidth + 1) return
+      }
+      go(st.active + (dx < 0 ? 1 : -1), dx < 0 ? 'next' : 'prev')
+    }
+
+    const onClick = (e) => {
+      if (!ready() || e.defaultPrevented) return
+      const a = e.target.closest && e.target.closest('a[href]')
+      if (!a) return
+      const href = a.getAttribute('href') || ''
+      const h = href.startsWith('#') ? href : (href.startsWith('/#') && pathname === '/' ? href.slice(1) : null)
+      if (h && gotoHash(h)) e.preventDefault()
+    }
+    const onCarousel = () => { if (ready()) gotoEl(q('.carousel')) }
+    const onGoto = (e) => { if (ready() && e.detail) gotoHash(e.detail.hash) }
+    const onScroll = () => { st.lastScroll = Date.now() }
+    const onResize = () => { sync(); scheduleFit() }
+
+    const mo = new MutationObserver(() => { clearTimeout(timer); timer = setTimeout(sync, 90) })
+    const rootEl = document.getElementById('root')
+    if (rootEl) mo.observe(rootEl, { childList: true, subtree: true })
+
+    sync()
+    if (hash) setTimeout(() => gotoHash(hash), 60)
+
+    window.addEventListener('keydown', onKey)
+    window.addEventListener('wheel', onWheel, { passive: true })
+    window.addEventListener('touchstart', onTouchStart, { passive: true })
+    window.addEventListener('touchend', onTouchEnd, { passive: true })
+    document.addEventListener('click', onClick)
+    document.addEventListener('scroll', onScroll, true)
+    window.addEventListener('carousel-jump', onCarousel)
+    window.addEventListener('focus-goto', onGoto)
+    window.addEventListener('resize', onResize)
+    window.addEventListener('orientationchange', onResize)
+
+    return () => {
+      cancelAnimationFrame(raf)
+      clearTimeout(timer)
+      mo.disconnect()
+      if (ro) ro.disconnect()
+      window.removeEventListener('keydown', onKey)
+      window.removeEventListener('wheel', onWheel)
+      window.removeEventListener('touchstart', onTouchStart)
+      window.removeEventListener('touchend', onTouchEnd)
+      document.removeEventListener('click', onClick)
+      document.removeEventListener('scroll', onScroll, true)
+      window.removeEventListener('carousel-jump', onCarousel)
+      window.removeEventListener('focus-goto', onGoto)
+      window.removeEventListener('resize', onResize)
+      window.removeEventListener('orientationchange', onResize)
+      st.screens = []
+      st.stage = null
+    }
+  }, [view, pathname, hash, narrow])
+
+  if (view !== 'focus' || labels.length < 2) return null
+  const st = m.current
+  const last = labels.length - 1
+  return (
+    <nav className="fs-dock" aria-label="Screens">
+      <button type="button" className="fs-arrow" onClick={() => st.go(active - 1, 'prev')} disabled={active === 0} aria-label="Previous screen"><ChevronLeft size={18} /></button>
+      <ol className="fs-items">
+        {labels.map((l, i) => (
+          <li key={`${l}-${i}`}>
+            <button type="button" className={`fs-item${i === active ? ' on' : ''}`} onClick={() => st.go(i)} aria-label={`${l}, screen ${i + 1} of ${labels.length}`} aria-current={i === active ? 'step' : undefined}>
+              <span className="fs-n">{i + 1}</span><span className="fs-t">{l}</span>
+            </button>
+          </li>
+        ))}
+      </ol>
+      <button type="button" className="fs-arrow" onClick={() => st.go(active + 1, 'next')} disabled={active === last} aria-label="Next screen"><ChevronRight size={18} /></button>
+      <span className="fs-sr" role="status" aria-live="polite">{`Screen ${active + 1} of ${labels.length}: ${labels[active]}`}</span>
+    </nav>
+  )
+}

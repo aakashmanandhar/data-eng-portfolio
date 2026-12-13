@@ -1,0 +1,156 @@
+/* ============================================================
+   Focus view: one screen at a time, the page itself never scrolls.
+   Everything is gated on html[data-view="focus"][data-fs-ready], which FocusMode.jsx sets only
+   on pages it can split into screens. Other pages (and the classic view) are untouched.
+   ============================================================ */
+html[data-view="focus"][data-fs-ready],
+html[data-view="focus"][data-fs-ready] body { height: 100%; overflow: hidden; }
+html[data-view="focus"][data-fs-ready] { scroll-behavior: auto; }
+
+html[data-view="focus"][data-fs-ready] #root {
+  height: 100vh; height: 100dvh; display: flex; flex-direction: column; overflow: hidden;
+  box-sizing: border-box; padding-bottom: 84px;
+}
+html[data-view="focus"][data-fs-ready] [data-fs-stage]:not(#root) { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; }
+html[data-view="focus"][data-fs-ready] #root > *:not([data-fs-screen]):not([data-fs-stage]) { flex: none; }
+
+/* only the active screen exists */
+html[data-view="focus"][data-fs-ready] [data-fs-screen]:not([data-fs-active]) { display: none !important; }
+html[data-view="focus"][data-fs-ready] [data-fs-active] {
+  flex: 0 1 auto; min-height: 0; width: 100%; box-sizing: border-box; margin-block: auto;
+  overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--muted) 45%, transparent) transparent;
+  animation: fs-in-next 0.42s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+html[data-view="focus"][data-fs-ready][data-fs-dir="prev"] [data-fs-active] { animation-name: fs-in-prev; }
+html[data-fs-measure] [data-fs-active] { max-height: none !important; overflow: visible !important; animation: none !important; }
+@keyframes fs-in-next { from { opacity: 0; transform: translateX(28px); } to { opacity: 1; transform: none; } }
+@keyframes fs-in-prev { from { opacity: 0; transform: translateX(-28px); } to { opacity: 1; transform: none; } }
+
+/* a screen made of two elements (e.g. contact + footer) is centred as one block */
+html[data-view="focus"][data-fs-ready] [data-fs-active] + [data-fs-active] { margin-top: 0; }
+html[data-view="focus"][data-fs-ready] [data-fs-active]:has(+ [data-fs-active]) { margin-bottom: 0; }
+
+/* soft colour behind every screen, like the hero */
+html[data-view="focus"][data-fs-ready] #root {
+  background:
+    radial-gradient(ellipse 50% 45% at 90% 6%, color-mix(in srgb, var(--accent1) 13%, transparent), transparent 70%),
+    radial-gradient(ellipse 45% 45% at 4% 96%, color-mix(in srgb, var(--accent2) 11%, transparent), transparent 70%);
+}
+
+/* the hero is split in two screens on narrow layouts */
+[data-fs-variant="copy"] .hx-side { display: none !important; }
+[data-fs-variant="side"] .hx-copy { display: none !important; }
+
+/* things that only make sense when scrolling */
+html[data-view="focus"][data-fs-ready] .scroll-progress,
+html[data-view="focus"][data-fs-ready] .to-top,
+html[data-view="focus"][data-fs-ready] .ar-nav,
+html[data-view="focus"][data-fs-ready] .cd-progress,
+html[data-view="focus"][data-fs-ready] .site-footer:not([data-fs-screen]) { display: none !important; }
+html[data-view="focus"][data-fs-ready] .rv,
+html[data-view="focus"][data-fs-ready] .ar-rv { opacity: 1 !important; transform: none !important; transition: none !important; }
+html[data-view="focus"][data-fs-ready] .cd-bar { position: relative; top: auto; }
+html[data-view="focus"][data-fs-ready] .nav { position: relative; }
+
+/* compact the content so most screens fit without scaling */
+html[data-view="focus"][data-fs-ready] .hx { padding-block: clamp(10px, 2.2dvh, 28px); }
+html[data-view="focus"][data-fs-ready] .hx-title { font-size: clamp(2rem, min(4.6vw, 7dvh), 3.3rem); }
+html[data-view="focus"][data-fs-ready] .hx-intro { margin-top: 14px; }
+html[data-view="focus"][data-fs-ready] .hx-cta { margin-top: 18px; }
+html[data-view="focus"][data-fs-ready] .hx-stats { margin-top: 20px; }
+html[data-view="focus"][data-fs-ready] .lx { padding-block: 8px; }
+html[data-view="focus"][data-fs-ready] .lx .hb { margin-top: 18px; }
+html[data-view="focus"][data-fs-ready] .lx-tabs { margin-top: 16px; }
+html[data-view="focus"][data-fs-ready] .pl { padding-block: 8px; }
+html[data-view="focus"][data-fs-ready] .case-studies-section,
+html[data-view="focus"][data-fs-ready] .adr-section { padding-block: 12px; margin-block: auto; }
+html[data-view="focus"][data-fs-ready] .about-contact > section { padding-block: 16px; }
+html[data-view="focus"][data-fs-ready] .ar-sec { margin-top: 0; }
+html[data-view="focus"][data-fs-ready] .ar-hero { padding-block: 8px; }
+
+/* floating bits that would collide with the dock */
+html[data-view="focus"][data-fs-ready] .visitor-widget-wrap { display: none; }
+@media (min-width: 1100px) { html[data-view="focus"][data-fs-ready] .visitor-widget-wrap { display: block; } }
+body.chat-open .fs-dock, body.cp-open .fs-dock { display: none; }
+
+/* phones: nav shrinks to one tidy row because the dock replaces the section links */
+@media (max-width: 850px) {
+  html[data-view="focus"][data-fs-ready] .nav-links > a[href^="#"] { display: none; }
+}
+
+/* ---------- the dock ---------- */
+.fs-dock {
+  position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%); z-index: 55;
+  display: flex; align-items: center; gap: 6px; max-width: calc(100vw - 168px); padding: 6px;
+  border-radius: 999px; border: 1px solid var(--border);
+  background: color-mix(in srgb, var(--bg-alt) 86%, transparent);
+  -webkit-backdrop-filter: blur(14px) saturate(1.3); backdrop-filter: blur(14px) saturate(1.3);
+  box-shadow: 0 18px 40px -18px color-mix(in srgb, var(--accent1) 45%, rgba(0, 0, 0, 0.4));
+}
+.fs-items { display: flex; align-items: center; gap: 2px; margin: 0; padding: 0; list-style: none; min-width: 0; }
+.fs-arrow {
+  flex: none; width: 36px; height: 36px; display: grid; place-items: center; border-radius: 50%; border: 0; cursor: pointer;
+  color: var(--text); background: transparent; transition: background 0.15s ease, opacity 0.15s ease;
+}
+.fs-arrow:hover:not(:disabled) { background: color-mix(in srgb, var(--accent1) 12%, transparent); }
+.fs-arrow:disabled { opacity: 0.3; cursor: default; }
+.fs-item {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-width: 36px; height: 36px; padding: 0 8px;
+  border: 0; border-radius: 999px; cursor: pointer; font: inherit; font-size: 13px; font-weight: 600; white-space: nowrap;
+  color: var(--muted); background: transparent; transition: background 0.18s ease, color 0.18s ease;
+}
+.fs-item .fs-n { display: none; }
+.fs-item::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: color-mix(in srgb, var(--muted) 55%, transparent); transition: transform 0.18s ease, background 0.18s ease; }
+.fs-item:not(.on) .fs-t { display: none; }
+.fs-item:not(.on):hover::before { transform: scale(1.35); background: var(--accent1); }
+.fs-item.on { padding: 0 14px; color: #fff; background: linear-gradient(110deg, var(--accent1), var(--accent2)); box-shadow: 0 10px 20px -12px color-mix(in srgb, var(--accent1) 80%, transparent); }
+.fs-item.on::before { display: none; }
+.fs-item.on .fs-n { display: inline; opacity: 0.8; font-variant-numeric: tabular-nums; }
+.fs-item:focus-visible, .fs-arrow:focus-visible { outline: 2px solid var(--accent1); outline-offset: 2px; }
+.fs-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* wide screens: every screen is a labelled tab */
+@media (min-width: 1200px) {
+  .fs-item::before { display: none; }
+  .fs-item { padding: 0 14px; }
+  .fs-item:not(.on) .fs-t { display: inline; }
+  .fs-item .fs-n { display: none; }
+  .fs-item.on .fs-n { display: inline; }
+  .fs-item:not(.on):hover { color: var(--text); background: color-mix(in srgb, var(--accent1) 10%, transparent); }
+}
+/* phones: the dock sits left of the chat button */
+@media (max-width: 640px) {
+  .fs-dock { left: 12px; right: 80px; bottom: calc(14px + env(safe-area-inset-bottom)); transform: none; max-width: none; justify-content: space-between; padding: 5px; }
+  .fs-items { flex: 1 1 auto; justify-content: center; overflow: hidden; }
+  .fs-item { min-width: 26px; padding: 0 5px; }
+  .fs-item.on { padding: 0 11px; font-size: 12.5px; }
+  html[data-view="focus"][data-fs-ready] #root { padding-bottom: calc(80px + env(safe-area-inset-bottom)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-view="focus"][data-fs-ready] [data-fs-active] { animation: none; }
+  .fs-item, .fs-item::before, .fs-arrow { transition: none; }
+}
+
+/* the view button in the nav and bars */
+.view-toggle.on { color: var(--accent1); border-color: var(--accent1); }
+@media (max-width: 850px) {
+  .nav-links .view-toggle { order: 5; }
+}
+
+/* phones: a tighter dock and a one-row nav so more of each screen is visible */
+@media (max-width: 640px) {
+  .fs-item { min-width: 18px; padding: 0; flex: 0 1 auto; }
+  .fs-item.on { flex: none; padding: 0 11px; }
+  .fs-items { gap: 0; }
+  html[data-view="focus"][data-fs-ready] .nav { flex-direction: row; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px 8px; padding: 10px 14px 8px; }
+  html[data-view="focus"][data-fs-ready] .nav-links { display: contents; }
+  html[data-view="focus"][data-fs-ready] .nav-logo { order: 0; margin-right: auto; }
+  html[data-view="focus"][data-fs-ready] .nav .nav-search,
+  html[data-view="focus"][data-fs-ready] .nav .tp-wrap,
+  html[data-view="focus"][data-fs-ready] .nav .theme-toggle,
+  html[data-view="focus"][data-fs-ready] .nav .view-toggle { order: 1; }
+  html[data-view="focus"][data-fs-ready] .nav::after { content: ''; order: 2; flex-basis: 100%; height: 0; }
+  html[data-view="focus"][data-fs-ready] .nav .nav-links > a,
+  html[data-view="focus"][data-fs-ready] .nav .platforms-menu { order: 3; }
+}

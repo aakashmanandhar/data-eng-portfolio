@@ -7,9 +7,11 @@ import TodoListPage from './pages/TodoListPage'
 import ChatWidget from './components/ChatWidget'
 import VisitorWidget from './components/VisitorWidget'
 import CommandPalette from './components/CommandPalette'
+import FocusMode from './components/FocusMode'
 import './polish.css'
 import './themes.css'
 import './hero.css'
+import './focus.css'
 
 function App() {
   return (
@@ -21,6 +23,7 @@ function App() {
         <Route path="/career" element={<CareerPage />} />
         <Route path="/aakashtodolist" element={<TodoListPage />} />
       </Routes>
+      <FocusMode />
       <ChatWidget />
       <CommandPalette />
       <VisitorWidget />

@@ -11,6 +11,7 @@ import {
 } from 'lucide-react'
 import '../App.css'
 import ThemePicker from '../components/ThemePicker'
+import ViewToggle from '../components/ViewToggle'
 
 const API_BASE = import.meta.env.VITE_API_BASE_URL || ''
 
@@ -211,6 +212,7 @@ function CaseStudyDetailPage() {
             </a>
           )}
           <ThemePicker variant="bar" />
+            <ViewToggle variant="bar" />
           <button type="button" className="cd-icon" onClick={() => setTheme(theme === 'light' ? 'dark' : 'light')}
             aria-label={theme === 'light' ? 'Switch to dark mode' : 'Switch to light mode'}>
             {theme === 'light' ? <Moon size={16} /> : <Sun size={16} />}

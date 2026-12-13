@@ -1,3 +1,4 @@
+import ViewToggle from '../components/ViewToggle'
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Download, Loader2 } from 'lucide-react'
@@ -49,6 +50,7 @@ function CareerPage() {
           )}
           {downloading ? 'Preparing...' : 'Download CV'}
         </button>
+        <ViewToggle variant="bar" />
       </div>
 
       <CareerAbout profile={data?.profile} expertise={data?.expertise} achievements={data?.achievements} />
