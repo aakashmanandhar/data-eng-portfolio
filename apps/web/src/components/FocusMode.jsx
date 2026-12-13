@@ -111,6 +111,15 @@ const ICONS = {
   Behaviour: MousePointerClick, Forecast: TrendingUp, Rhythm: CalendarClock, 'How it works': ShieldCheck,
 }
 
+// Fade the edge of a screen that scrolls inside its own panel, so it is obvious there is more above or below.
+function cue(el) {
+  if (!el || !el.hasAttribute('data-fs-active')) return
+  const more = el.scrollHeight - el.clientHeight - el.scrollTop > 6
+  const top = el.scrollTop > 6
+  el.toggleAttribute('data-fs-more', more)
+  el.toggleAttribute('data-fs-top', top)
+}
+
 // Give the cards on the screen that just opened a staggered entrance (CSS reads --fs-i; reduced motion switches it off).
 function stagger(els) {
   document.querySelectorAll('[data-fs-i]').forEach((e) => { e.removeAttribute('data-fs-i'); e.style.removeProperty('--fs-i') })
@@ -143,6 +152,7 @@ export default function FocusMode() {
   const [narrow, setNarrow] = useState(() => window.matchMedia(NARROW).matches)
   const [labels, setLabels] = useState([])
   const [active, setActive] = useState(0)
+  const [coach, setCoach] = useState(false)
   const m = useRef({ screens: [], stage: null, active: 0, lastNav: 0, lastScroll: 0, scrollable: false, go: () => {} })
 
   useEffect(() => {
@@ -153,6 +163,25 @@ export default function FocusMode() {
     mq.addEventListener('change', onMq)
     return () => { window.removeEventListener('view-change', onView); mq.removeEventListener('change', onMq) }
   }, [])
+
+  // One-time hint on touch screens: what a swipe does here.
+  useEffect(() => {
+    if (view !== 'focus' || !window.matchMedia('(pointer: coarse)').matches || labels.length < 2) return undefined
+    let seen = false
+    try { seen = localStorage.getItem('fs_coach') === '1' } catch { /* private mode */ }
+    if (seen) return undefined
+    const t0 = setTimeout(() => setCoach(true), 1200)
+    return () => clearTimeout(t0)
+  }, [view, labels.length])
+  useEffect(() => {
+    if (!coach) return undefined
+    const done = () => { setCoach(false); try { localStorage.setItem('fs_coach', '1') } catch { /* ignore */ } }
+    const t1 = setTimeout(done, 7000)
+    return () => clearTimeout(t1)
+  }, [coach])
+  useEffect(() => {
+    if (coach && active > 0) { setCoach(false); try { localStorage.setItem('fs_coach', '1') } catch { /* ignore */ } }
+  }, [active, coach])
 
   useEffect(() => {
     if (view !== 'focus') {
@@ -190,6 +219,7 @@ export default function FocusMode() {
       if (z < 1) cur.els.forEach((e) => { e.style.zoom = String(z) })
       if (cur.els.length === 1 && avail > 0) cur.els[0].style.maxHeight = `${Math.floor(avail / z)}px`
       st.scrollable = natural * z > avail + 2
+      cur.els.forEach(cue)
     }
     const scheduleFit = () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(fit) }
 
@@ -335,7 +365,17 @@ export default function FocusMode() {
       const target = t0.target
       t0 = null
       if (Math.abs(dx) < 70 || Math.abs(dx) < Math.abs(dy) * 1.6) return
-      if (target.closest && target.closest('.carousel, .platforms-panel, .tp-pop, input, textarea, [data-fs-noswipe]')) return
+      if (target.closest && target.closest('.carousel')) {
+        // The Explorer pages through its own views; at the first or last view the swipe carries on to the neighbouring screen.
+        const dots = [...document.querySelectorAll('.carousel .carousel-dot')]
+        const at = dots.findIndex((d) => d.classList.contains('active'))
+        const edge = dx < 0 ? at === dots.length - 1 : at === 0
+        if (dots.length && at >= 0 && edge && !target.closest('.leaflet-container, .gx-globe-wrap, .gx-tabs, input, textarea, [data-fs-noswipe]')) {
+          go(st.active + (dx < 0 ? 1 : -1), dx < 0 ? 'next' : 'prev')
+        }
+        return
+      }
+      if (target.closest && target.closest('.platforms-panel, .tp-pop, input, textarea, [data-fs-noswipe]')) return
       for (let n = target; n && n !== document.body; n = n.parentElement) {
         if (n.nodeType === 1 && /(auto|scroll)/.test(getComputedStyle(n).overflowX) && n.scrollWidth > n.clientWidth + 1) return
       }
@@ -352,7 +392,7 @@ export default function FocusMode() {
     }
     const onCarousel = () => { if (ready()) gotoEl(q('.carousel')) }
     const onGoto = (e) => { if (ready() && e.detail) gotoHash(e.detail.hash) }
-    const onScroll = () => { st.lastScroll = Date.now() }
+    const onScroll = (e) => { st.lastScroll = Date.now(); if (e.target && e.target.nodeType === 1) cue(e.target) }
     const onResize = () => { sync(); scheduleFit() }
 
     const mo = new MutationObserver(() => { clearTimeout(timer); timer = setTimeout(sync, 90) })
@@ -400,6 +440,11 @@ export default function FocusMode() {
     <>
     {pathname !== '/analytics' && (
       <Link to="/analytics" className="fs-vis" aria-label="Visitor analytics" title="Visitor analytics"><BarChart3 size={22} /></Link>
+    )}
+    {coach && (
+      <button type="button" className="fs-coach" onClick={() => { setCoach(false); try { localStorage.setItem('fs_coach', '1') } catch { /* ignore */ } }}>
+        <b>Swipe left or right</b> to change screen. In Explorer, swipe moves between views, then carries on.
+      </button>
     )}
     <div className="fs-progress" aria-hidden="true"><i style={{ transform: `scaleX(${(active + 1) / labels.length})` }} /></div>
     <nav className="fs-dock" aria-label="Screens" data-label={labels[active]}>

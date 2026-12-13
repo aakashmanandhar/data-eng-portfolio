@@ -250,3 +250,20 @@ body.chat-open .fs-vis, body.cp-open .fs-vis { display: none !important; }
   .fs-item { min-width: 0; padding: 0; height: 34px; }
   .fs-item .fs-ic { width: 15px; height: 15px; }
 }
+
+/* a screen that scrolls inside its own panel fades at the edge that has more */
+html[data-view="focus"][data-fs-ready] [data-fs-active][data-fs-more]:not([data-fs-top]) { -webkit-mask-image: linear-gradient(#000 calc(100% - 44px), transparent); mask-image: linear-gradient(#000 calc(100% - 44px), transparent); }
+html[data-view="focus"][data-fs-ready] [data-fs-active][data-fs-top]:not([data-fs-more]) { -webkit-mask-image: linear-gradient(transparent, #000 44px); mask-image: linear-gradient(transparent, #000 44px); }
+html[data-view="focus"][data-fs-ready] [data-fs-active][data-fs-top][data-fs-more] { -webkit-mask-image: linear-gradient(transparent, #000 36px, #000 calc(100% - 44px), transparent); mask-image: linear-gradient(transparent, #000 36px, #000 calc(100% - 44px), transparent); }
+
+/* touch hint */
+.fs-coach {
+  position: fixed; left: 50%; bottom: calc(86px + env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 70; width: min(340px, calc(100vw - 32px));
+  padding: 12px 16px; border-radius: 16px; border: 1px solid var(--border); text-align: center; font: inherit; font-size: 13px; line-height: 1.45; color: var(--text); cursor: pointer;
+  background: color-mix(in srgb, var(--bg-alt) 94%, transparent); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+  box-shadow: 0 18px 40px -18px rgba(0, 0, 0, 0.45); animation: fs-coach-in 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+.fs-coach b { color: var(--accent1); }
+@keyframes fs-coach-in { from { opacity: 0; transform: translate(-50%, 10px); } }
+body.chat-open .fs-coach, body.cp-open .fs-coach { display: none; }
+@media (prefers-reduced-motion: reduce) { .fs-coach { animation: none; } }
