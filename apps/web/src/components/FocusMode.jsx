@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
-import { useLocation } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
 import {
   ChevronLeft, ChevronRight, Home, UserRound, Activity, Compass, FlaskConical, FolderKanban, Gavel, Mail, Layers, GitBranch,
   Workflow, Brain, Lightbulb, Boxes, Rocket, BookOpen, ArrowRight, Briefcase, Hash, Clock, Sparkles, Globe2, MousePointerClick,
-  TrendingUp, CalendarClock, ShieldCheck, Circle
+  TrendingUp, CalendarClock, ShieldCheck, Circle, BarChart3
 } from 'lucide-react'
 import { getView } from '../view'
 
@@ -398,6 +398,9 @@ export default function FocusMode() {
   const last = labels.length - 1
   return (
     <>
+    {pathname !== '/analytics' && (
+      <Link to="/analytics" className="fs-vis" aria-label="Visitor analytics" title="Visitor analytics"><BarChart3 size={22} /></Link>
+    )}
     <div className="fs-progress" aria-hidden="true"><i style={{ transform: `scaleX(${(active + 1) / labels.length})` }} /></div>
     <nav className="fs-dock" aria-label="Screens" data-label={labels[active]}>
       <button type="button" className="fs-arrow" onClick={() => st.go(active - 1, 'prev')} disabled={active === 0} aria-label="Previous screen"><ChevronLeft size={18} /></button>

@@ -227,3 +227,26 @@ html[data-view="focus"][data-fs-ready] [data-fs-active] [data-fs-i] { animation:
   html[data-view="focus"][data-fs-ready] .ar-page,
   html[data-view="focus"][data-fs-ready] .hx-inner { max-width: 1440px; }
 }
+
+/* visitor analytics shortcut: the mirror of the Ask AI button, shown where the floating visitor pill is hidden */
+.fs-vis { display: none; }
+body.chat-open .fs-vis, body.cp-open .fs-vis { display: none !important; }
+@media (max-width: 1099px) {
+  .fs-vis {
+    position: fixed; left: 12px; bottom: calc(14px + env(safe-area-inset-bottom)); z-index: 56; width: 52px; height: 52px; border-radius: 50%;
+    display: grid; place-items: center; text-decoration: none; color: #fff;
+    background: linear-gradient(135deg, var(--accent1), var(--accent2)); box-shadow: 0 10px 24px -8px color-mix(in srgb, var(--accent1) 65%, transparent);
+    transition: transform 0.2s ease;
+  }
+  .fs-vis:hover { transform: translateY(-2px); }
+  .fs-vis:focus-visible { outline: 2px solid var(--accent1); outline-offset: 3px; }
+}
+@media (max-width: 640px) {
+  .fs-dock { left: 72px; }
+  .fs-item { min-width: 0; }
+}
+@media (max-width: 400px) {
+  .fs-dock { padding: 4px; }
+  .fs-item { min-width: 0; padding: 0; height: 34px; }
+  .fs-item .fs-ic { width: 15px; height: 15px; }
+}
