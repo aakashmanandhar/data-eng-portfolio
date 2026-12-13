@@ -316,46 +316,20 @@ function HomePage() {
         </div>
       </header>
 
-      <PipelineHeartbeat items={[
-        { name: 'Salary', runs: salaryPipelineRuns },
-        { name: 'GitHub Trends', runs: githubPipelineRuns },
-        { name: 'Job Market', runs: pipelineRuns },
-        { name: 'AI Research', runs: aiAgentPipelineRuns },
-      ]} />
-
-      <div className="analytics-header">
-          <div className="analytics-header-text">
+      <section className="lx" aria-labelledby="lx-h">
+        <div className="lx-head">
+          <div className="lx-title">
             <span className="analytics-kicker"><Sparkles size={11} /> LIVE ANALYTICS</span>
-            <h2>Data engineering, tracked in real time</h2>
-            <p className="analytics-subtext">Eight views into how DE careers and tooling are actually evolving — refreshed automatically by live ELT and ML pipelines.</p>
-            <div className="analytics-chip-grid">
-              {[
-                { icon: <DollarSign size={13} />, label: 'Salary Intelligence', idx: 0 },
-                { icon: <Github size={13} />, label: 'GitHub Trends', idx: 1 },
-                { icon: <Globe2 size={13} />, label: 'AI Adoption', idx: 2 },
-                { icon: <History size={13} />, label: 'Historical Survey', idx: 3 },
-                { icon: <Users size={13} />, label: 'Community Survey', idx: 4 },
-                { icon: <Package size={13} />, label: 'OSS Landscape', idx: 5 },
-                { icon: <Newspaper size={13} />, label: 'News & Sentiment', idx: 6 },
-                { icon: <Bot size={13} />, label: 'AI & DE Research', idx: 7 },
-              ].map((item, i) => (
-                <button
-                  key={i}
-                  className={`analytics-chip${activeSlide === item.idx ? ' on' : ''}`}
-                  onClick={() => window.dispatchEvent(new CustomEvent('carousel-jump', { detail: { index: item.idx } }))}
-                >
-                  {item.icon} {item.label}
-                </button>
-              ))}
-            </div>
+            <h2 id="lx-h">Data engineering, tracked in real time</h2>
+            <p>Eight views into how DE careers and tooling are actually evolving, refreshed automatically by live ELT and ML pipelines.</p>
           </div>
           {(() => {
             const slideConfig = [
               { kind: 'airflow', runs: salaryPipelineRuns, title: 'Salary Pipeline' },
               { kind: 'airflow', runs: githubPipelineRuns, title: 'GitHub Trends Pipeline' },
               { kind: 'airflow', runs: githubPipelineRuns, title: 'AI Adoption Pipeline' },
-              { kind: 'static', icon: '📊', title: 'Historical Survey Data', time: '2016–2025, static snapshot' },
-              { kind: 'static', icon: '📊', title: 'Community Survey Data', time: '2026, static snapshot' },
+              { kind: 'static', title: 'Historical Survey Data', time: '2016–2025, static snapshot' },
+              { kind: 'static', title: 'Community Survey Data', time: '2026, static snapshot' },
               { kind: 'airflow', runs: githubPipelineRuns, title: 'OSS Landscape Pipeline' },
               { kind: 'airflow', runs: githubPipelineRuns, title: 'News Intelligence Pipeline' },
               { kind: 'airflow', runs: aiAgentPipelineRuns, title: 'AI & DE Research Pipeline' },
@@ -363,42 +337,65 @@ function HomePage() {
             const cfg = slideConfig[activeSlide] || slideConfig[1]
             if (cfg.kind === 'static') {
               return (
-                <div className="pipeline-status-widget status-static">
-                  <div className="pipeline-status-top">
-                    <span className="pipeline-status-icon-badge">
-                      <BarChart3 size={18} />
-                    </span>
-                    <span className="pipeline-status-pill">Static Snapshot</span>
+                <div className="lx-status is-static" aria-live="polite">
+                  <span className="lx-status-ic"><BarChart3 size={18} /></span>
+                  <div className="lx-status-tx">
+                    <strong>{cfg.title}</strong>
+                    <span>{cfg.time}</span>
                   </div>
-                  <span className="pipeline-status-title">{cfg.title}</span>
-                  <span className="pipeline-status-time">{cfg.time}</span>
-                  <span className="pipeline-status-desc">A fixed historical dataset — not refreshed by a live pipeline.</span>
+                  <span className="lx-status-pill">Snapshot</span>
+                  <p>A fixed historical dataset, not refreshed by a live pipeline.</p>
                 </div>
               )
             }
             const runs = cfg.runs
             const status = runs.length === 0 ? 'unknown' : runs[0].status
             const StatusIcon = runs.length === 0 ? Clock : status === 'success' ? CheckCircle2 : XCircle
+            const key = runs.length === 0 ? 'unknown' : status === 'success' ? 'ok' : 'bad'
             return (
-              <div className={`pipeline-status-widget status-${status}`}>
-                <div className="pipeline-status-top">
-                  <span className="pipeline-status-icon-badge">
-                    <StatusIcon size={18} />
-                    {status === 'success' && <span className="pipeline-status-live-dot"></span>}
-                  </span>
-                  <span className="pipeline-status-pill">
-                    {runs.length === 0 ? 'No Runs Yet' : status === 'success' ? 'Live' : 'Failed'}
-                  </span>
+              <div className={`lx-status is-${key}`} aria-live="polite">
+                <span className="lx-status-ic"><StatusIcon size={18} />{key === 'ok' && <i aria-hidden="true" />}</span>
+                <div className="lx-status-tx">
+                  <strong>{cfg.title}</strong>
+                  <span>{runs.length > 0 ? `Updated ${relativeTime(runs[0].finished_at)}` : 'Waiting for the first run'}</span>
                 </div>
-                <span className="pipeline-status-title">{cfg.title}</span>
-                {runs.length > 0 && (
-                  <span className="pipeline-status-time">Updated {relativeTime(runs[0].finished_at)}</span>
-                )}
-                <span className="pipeline-status-desc">Refreshed automatically by a self-healing Airflow DAG.</span>
+                <span className="lx-status-pill">{runs.length === 0 ? 'No runs yet' : status === 'success' ? 'Live' : 'Failed'}</span>
+                <p>Refreshed automatically by a self-healing Airflow DAG.</p>
               </div>
             )
           })()}
         </div>
+
+        <PipelineHeartbeat items={[
+          { name: 'Salary', runs: salaryPipelineRuns },
+          { name: 'GitHub Trends', runs: githubPipelineRuns },
+          { name: 'Job Market', runs: pipelineRuns },
+          { name: 'AI Research', runs: aiAgentPipelineRuns },
+        ]} />
+
+        <div className="lx-tabs" role="group" aria-label="Choose an analytics view">
+          {[
+            { icon: <DollarSign size={16} />, label: 'Salary Intelligence', idx: 0 },
+            { icon: <Github size={16} />, label: 'GitHub Trends', idx: 1 },
+            { icon: <Globe2 size={16} />, label: 'AI Adoption', idx: 2 },
+            { icon: <History size={16} />, label: 'Historical Survey', idx: 3 },
+            { icon: <Users size={16} />, label: 'Community Survey', idx: 4 },
+            { icon: <Package size={16} />, label: 'OSS Landscape', idx: 5 },
+            { icon: <Newspaper size={16} />, label: 'News & Sentiment', idx: 6 },
+            { icon: <Bot size={16} />, label: 'AI & DE Research', idx: 7 },
+          ].map((item) => (
+            <button
+              key={item.idx}
+              type="button"
+              className={`lx-tab${activeSlide === item.idx ? ' on' : ''}`}
+              aria-pressed={activeSlide === item.idx}
+              onClick={() => window.dispatchEvent(new CustomEvent('carousel-jump', { detail: { index: item.idx } }))}
+            >
+              {item.icon}<span>{item.label}</span>
+            </button>
+          ))}
+        </div>
+      </section>
       <Carousel
         labels={['Salary Intelligence', 'GitHub Trends', 'AI Adoption', 'Historical Survey', 'Community Survey', 'OSS Landscape', 'News & Sentiment', 'AI & DE Research']}
         onSlideChange={setActiveSlide}
