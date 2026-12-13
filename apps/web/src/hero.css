@@ -179,3 +179,13 @@
   .hx-btn, .hx-chip, .hx-quick a svg:last-child, .hx-toggle svg { transition: none; }
   .hx-btn:hover, .hx-chip:hover { transform: none; }
 }
+
+/* two-column layout: the profile column stretches to the height of the text column, so no empty gap appears under the card (also when "Read more" is open) */
+@media (min-width: 960px) {
+  .hx-inner { align-items: stretch; }
+  .hx-copy { justify-content: center; }
+  .hx-side { height: 100%; }
+  .hx-card { flex: 1 1 auto; justify-content: center; }
+  .hx-tech { margin-top: 24px; padding-top: 24px; }
+  .hx-links { margin-top: 20px; }
+}
