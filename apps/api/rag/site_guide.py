@@ -16,10 +16,12 @@ WHAT THE SITE IS
 A live, self-hosted data platform used as a portfolio. Eight independently orchestrated data pipelines share one Django + React + PostgreSQL stack, and this AI assistant can answer questions about all of them.
 
 PAGES AND SECTIONS
-- Home page (/): hero with live pipeline status, an 8-slide analytics carousel (the "Explorer"), Projects (case studies), ADRs (architecture decision records), About, and a Contact form.
+- Home page (/): hero with live pipeline status, an 8-slide analytics carousel (the "Explorer"), the Pipeline Lab, Projects (case studies), ADRs (architecture decision records), About, and a Contact form.
 - Architecture page (/architecture): "How this site works" - the end-to-end architecture explained.
 - Career page (/career): career timeline with experience, education, certifications, languages and areas of expertise.
 - Platforms menu (top navigation): links to sibling platforms Aurora (a climate and extreme-weather data and AI platform, at /aurora) and Odyssey (a global tourism and travel data and AI platform, at /odyssey).
+- Pipeline Lab (home page, section #lab, between the analytics carousel and the projects): an interactive simulator where visitors switch on faults (schema drift, duplicates, null keys, late data, outliers) and two safeguards (self-healing alias map, anomaly guard using a robust z-score) and watch a synthetic batch of 1,000 orders flow through source, bronze, silver and gold. It shows dbt-style quality gates, a quarantine for rows held back for replay, a publish gate that blocks the update when more than 25% of rows fail, and a gold revenue chart compared with the known ground truth to show accuracy. It is a deterministic browser simulation on synthetic data, not a live system and not real AI.
+- Themes and navigation: five selectable colour palettes (Classic, Ocean, Slate, Plum, Blush), each with light and dark mode, chosen from the palette icon in the navigation and remembered per visitor. A command palette opens with Cmd/Ctrl+K (or /) to jump to pages, sections and dashboards, switch theme, or hand a question to this assistant.
 - Contact: the contact form at the bottom of the home page, plus LinkedIn (linkedin.com/in/aakashmanandhar) and GitHub (github.com/aakashmanandhar) links in the hero and footer.
 
 THE 8-SLIDE ANALYTICS CAROUSEL (in order)

@@ -1,7 +1,7 @@
 import {
   DollarSign, Github, Globe2, History, Package, Newspaper, Bot, TrendingUp,
   Cloud, Workflow, Database, Sparkles, Layers, Server, MonitorSmartphone,
-  LineChart, Boxes, Gauge, MessageSquareText, Target, ShieldCheck, Shuffle, Scale, Container
+  LineChart, Boxes, Gauge, MessageSquareText, Target, ShieldCheck, Shuffle, Scale, Container, FlaskConical, Palette
 } from 'lucide-react'
 
 export const SECTIONS = [
@@ -182,12 +182,14 @@ export const PRINCIPLES = [
   { icon: ShieldCheck, color: '#7C3AED', title: 'Honest data-sufficiency gates', text: 'Every forecast reports "insufficient_data" below a real threshold rather than fabricating a confident trend from too few points. The same discipline makes the two self-healing agents log honestly, even when their log is empty because nothing has gone wrong yet.' },
   { icon: Scale, color: '#DB2777', title: 'Name clusters by content, not position', text: 'k-means assigns numeric cluster IDs arbitrarily, so the same semantic group can get a different ID from one run to the next. Every clustering model here names clusters by inspecting real anchor members or centroid characteristics, never by a fixed ID mapping.' },
   { icon: Gauge, color: '#4F46E5', title: 'Fair sampling over naive sorting', text: 'Sorting 9 sources together by a shared "recency" field looked correct until it silently starved sources whose date semantics differ. The lesson: never trust one shared sort order across genuinely heterogeneous sources.' },
+  { icon: FlaskConical, color: '#0891B2', title: 'Show the safeguards, don\'t just claim them', text: 'The Pipeline Lab on the home page lets visitors inject faults (schema drift, duplicates, null keys, late data, outliers) into a synthetic order batch and watch bronze, silver and gold react. It is a deterministic in-browser simulation, clearly labelled as such, that mirrors the same ideas used in the real pipelines: dbt-style quality gates, quarantine instead of silent drops, and a publish gate that holds the last good snapshot when too much data fails. Its accuracy figure compares gold against known ground truth, so a badly handled fault visibly shows up as wrong numbers.' },
+  { icon: Palette, color: '#9333EA', title: 'Themes as design tokens', text: 'Every colour on the site comes from a small set of CSS variables, so five selectable palettes (Classic, Ocean, Slate, Plum, Blush), each in light and dark, are just alternative variable sets applied through a data attribute before first paint. Palette accents were contrast-tuned so text stays readable in every combination. A Cmd/Ctrl+K command palette also lets visitors jump to any page, section or dashboard and switch theme from the keyboard.' },
 ]
 
 export const STACK = [
   { group: 'Backend & data', color: '#2563EB', items: ['Django', 'Django REST Framework', 'PostgreSQL', 'pgvector', 'dbt'] },
   { group: 'Orchestration & infra', color: '#D97706', items: ['Apache Airflow', 'Jenkins', 'Terraform', 'Docker', 'Nginx', 'Cloudflare'] },
-  { group: 'Frontend', color: '#7C3AED', items: ['React', 'Recharts', 'Vite', 'd3-geo'] },
+  { group: 'Frontend', color: '#7C3AED', items: ['React', 'Recharts', 'Vite', 'd3-geo', 'CSS design tokens', 'Command palette'] },
   { group: 'ML & AI', color: '#16A34A', items: ['scikit-learn', 'Hugging Face Transformers', 'Google Gemini API'] },
   { group: 'Data sources', color: '#DB2777', items: ['Adzuna API', 'GitHub API', 'OSS Insight API', 'Currents API', 'Stack Overflow Developer Survey', 'Practical Data Community Survey', 'ai-jobs-net-salaries', 'arXiv API', 'Semantic Scholar API', 'OpenAlex API', 'Crossref API', 'DBLP API', 'Zenodo API'] },
 ]
