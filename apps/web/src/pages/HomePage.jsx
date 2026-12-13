@@ -17,6 +17,7 @@ import SiteExtras, { HeroStats } from '../components/SiteExtras'
 import PipelineHeartbeat from '../components/PipelineHeartbeat'
 import ThemePicker from '../components/ThemePicker'
 import PipelineLab from '../components/PipelineLab'
+import { ArrowRight as HxArrow, ChevronDown as HxChevron } from 'lucide-react'
 import { CheckCircle2, XCircle, Clock, BarChart3, Sparkles, Newspaper, DollarSign, Globe2, Bot, MessageCircle, FileSearch, Wrench, Github, History, Users, Package, Loader2, Moon, Sun, Linkedin, Mail, Search } from 'lucide-react'
 
 function relativeTime(dateStr) {
@@ -34,6 +35,7 @@ const API_BASE = import.meta.env.VITE_API_BASE_URL || ''
 
 function HomePage() {
   const [status, setStatus] = useState('active')
+  const [heroOpen, setHeroOpen] = useState(false)
   const [nowBuilding, setNowBuilding] = useState('')
   const [country, setCountry] = useState('Australia')
   const [caseStudies, setCaseStudies] = useState([])
@@ -232,79 +234,87 @@ function HomePage() {
         </div>
       </nav>
 
-      <div className="hero">
-        <div className="hero-left">
-          <div className="hero-intro">
-          <div className="badge">◆ Data Engineer · AI Data Engineer (WIP)</div>
-          {(() => {
-            const words = headlineMain.trim().split(' ')
-            const highlighted = words.slice(-2).join(' ')
-            const rest = words.slice(0, -2).join(' ')
-            return (
-              <h1>
-                {rest} <span className="grad">{highlighted}</span>
-              </h1>
-            )
-          })()}
-          <p className="hero-sub">{subtext}</p>
+      <header className="hx">
+        <div className="hx-bg" aria-hidden="true" />
+        <div className="hx-inner">
+          <div className="hx-copy">
+            <span className="hx-badge"><i aria-hidden="true" /> Data Engineer · AI Data Engineer (WIP)</span>
+            {(() => {
+              const words = headlineMain.trim().split(' ')
+              const highlighted = words.slice(-2).join(' ')
+              const rest = words.slice(0, -2).join(' ')
+              return <h1 className="hx-title">{rest} <span className="grad">{highlighted}</span></h1>
+            })()}
+            {(() => {
+              const text = (subtext || '').trim()
+              const m = text.length > 170 ? text.match(/^(.+?[.!?])\s+([\s\S]+)$/) : null
+              const lede = m ? m[1] : text
+              const more = m ? m[2] : ''
+              return (
+                <div className="hx-intro">
+                  <p className="hx-lede">{lede}</p>
+                  {more && (
+                    <>
+                      <p id="hx-more" className={`hx-more${heroOpen ? ' open' : ''}`}>{more}</p>
+                      <button type="button" className="hx-toggle" aria-expanded={heroOpen} aria-controls="hx-more" onClick={() => setHeroOpen(!heroOpen)}>
+                        {heroOpen ? 'Show less' : 'Read more'} <HxChevron size={14} />
+                      </button>
+                    </>
+                  )}
+                </div>
+              )
+            })()}
+            <div className="hx-cta">
+              <button type="button" className="hx-btn primary" onClick={() => window.dispatchEvent(new Event('open-chat-widget'))}><MessageCircle size={16} /> Talk to Assistant</button>
+              <a href="#explorer" className="hx-btn" onClick={(e) => { e.preventDefault(); window.dispatchEvent(new CustomEvent('carousel-jump', { detail: { index: 2 } })) }}><BarChart3 size={16} /> Explore Data</a>
+            </div>
+            <div className="hx-quick" aria-label="Jump to">
+              <a href="#explorer" onClick={(e) => { e.preventDefault(); window.dispatchEvent(new CustomEvent('carousel-jump', { detail: { index: 6 } })) }}><Newspaper size={14} /> DE &amp; AI News <HxArrow size={13} /></a>
+              <a href="#explorer" onClick={(e) => { e.preventDefault(); window.dispatchEvent(new CustomEvent('carousel-jump', { detail: { index: 7 } })) }}><FileSearch size={14} /> AI &amp; DE Research <HxArrow size={13} /></a>
+            </div>
+            <HeroStats />
           </div>
-          <HeroStats />
-          <div className="hero-btns">
-            <button className="btn-primary" onClick={() => window.dispatchEvent(new Event('open-chat-widget'))}><MessageCircle size={13} /> Talk to Assistant</button>
-            <a href="#explorer" className="btn-secondary" onClick={(e)=> { e.preventDefault(); window.dispatchEvent(new CustomEvent('carousel-jump', { detail: { index: 2 } })) }}><BarChart3 size={13} /> Explore Data</a>
-            <a href="#explorer" className="btn-ghost" onClick={(e) => { e.preventDefault(); window.dispatchEvent(new CustomEvent('carousel-jump', { detail: { index: 6 } })) }}><Newspaper size={13} /> DE & AI News</a>
-            <a href="#explorer" className="btn-ghost" onClick={(e) => { e.preventDefault(); window.dispatchEvent(new CustomEvent('carousel-jump', { detail: { index: 7 } })) }}><FileSearch size={13} /> AI & DE Research</a>
-          </div>
-        </div>
 
-        <div className="hero-right">
-          <div className="profile-card">
-            <div className="avatar-wrap">
-              {profilePhoto ? (
-                <img src={profilePhoto} alt="Aakash Manandhar" className="avatar-circle avatar-photo" />
-              ) : (
-                <div className="avatar-circle">AM</div>
-              )}
-              <div className={"status-dot status-" + status}></div>
+          <aside className="hx-side" aria-label="Profile">
+            <div className="hx-card">
+              <div className="hx-ava">
+                {profilePhoto ? (
+                  <img src={profilePhoto} alt="Aakash Manandhar" className="hx-photo" />
+                ) : (
+                  <div className="hx-photo hx-initials">AM</div>
+                )}
+              </div>
+              <h2 className="hx-name">Aakash Manandhar</h2>
+              <p className="hx-role">Data Engineer</p>
+              <span className={`hx-status is-${status}`}><i aria-hidden="true" />{status === 'active' ? 'Active' : status === 'offline' ? 'Offline' : 'Do Not Disturb'}</span>
+              <div className="hx-tech" role="list" aria-label="Core tools">
+                {[
+                  ['/icons/python.svg', 'Python'], ['/icons/sql.svg', 'PostgreSQL'], ['/icons/azure.svg', 'Microsoft Azure'],
+                  ['/icons/fabric.svg', 'Microsoft Fabric'], ['/icons/dbt.png', 'dbt'], ['https://cdn.simpleicons.org/databricks/FF3621', 'Databricks'],
+                  ['/icons/gcp.svg', 'Google Cloud'], ['https://cdn.simpleicons.org/terraform/844FBA', 'Terraform'], ['https://cdn.simpleicons.org/docker/2496ED', 'Docker'],
+                  ['/icons/airflow.svg', 'Apache Airflow'], ['https://cdn.simpleicons.org/snowflake/29B5E8', 'Snowflake'], ['https://cdn.simpleicons.org/apachespark/E25A1C', 'PySpark (Apache Spark)'],
+                ].map(([src, name]) => (
+                  <span key={name} className="hx-chip" role="listitem" title={name}><img src={src} alt={name} width="22" height="22" loading="lazy" /></span>
+                ))}
+              </div>
+              <div className="hx-links">
+                <a href="https://github.com/aakashmanandhar" target="_blank" rel="noopener noreferrer"><Github size={15} /> GitHub</a>
+                <a href="https://www.linkedin.com/in/aakashmanandhar/" target="_blank" rel="noopener noreferrer"><Linkedin size={15} /> LinkedIn</a>
+                <a href="#contact"><Mail size={15} /> Message</a>
+              </div>
             </div>
-            <div className="profile-name">Aakash Manandhar</div>
-            <div className="profile-role">Data Engineer</div>
-            <div className={"status-label status-text-" + status}>
-              <span className="txt-dot"></span>
-              {status === 'active' ? 'Active' : status === 'offline' ? 'Offline' : 'Do Not Disturb'}
-            </div>
-            <div className="mini-skills">
-              <img src="/icons/python.svg" alt="Python" title="Python" />
-              <img src="/icons/sql.svg" alt="PostgreSQL" title="PostgreSQL" />
-              <img src="/icons/azure.svg" alt="Azure" title="Microsoft Azure" />
-              <img src="/icons/fabric.svg" alt="Fabric" title="Microsoft Fabric" />
-              <img src="/icons/dbt.png" alt="dbt" title="dbt" />
-              <img src="https://cdn.simpleicons.org/databricks/FF3621" alt="Databricks" title="Databricks" />
-              <img src="/icons/gcp.svg" alt="GCP" title="GCP" />
-              <img src="https://cdn.simpleicons.org/terraform/844FBA" alt="Terraform" title="Terraform" />
-              <img src="https://cdn.simpleicons.org/docker/2496ED" alt="Docker" title="Docker" />
-              <img src="/icons/airflow.svg" alt="Airflow" title="Apache Airflow" />
-              <img src="https://cdn.simpleicons.org/snowflake/29B5E8" alt="Snowflake" title="Snowflake" />
-              <img src="https://cdn.simpleicons.org/apachespark/E25A1C" alt="PySpark" title="PySpark (Apache Spark)" />
-            </div>
-            <div className="quick-links">
-              <a href="https://github.com/aakashmanandhar" target="_blank" rel="noopener noreferrer"><Github size={13} /> GitHub</a>
-              <a href="https://www.linkedin.com/in/aakashmanandhar/" target="_blank" rel="noopener noreferrer"><Linkedin size={13} /> LinkedIn</a>
-              <a href="#contact"><Mail size={13} /> Message</a>
-            </div>
-          </div>
-          <div className="now-card">
-            <div className="now-icon-badge">
-              <Wrench size={34} color="white" strokeWidth={2} />
-            </div>
-            <div className="now-content">
-              <span className="now-label"><Sparkles size={11} /> Now Building <span className="now-live-dot"></span></span>
-              <span className="now-text">{nowBuilding}</span>
-            </div>
-          </div>
+            {nowBuilding && (
+              <div className="hx-now">
+                <span className="hx-now-ic"><Wrench size={18} /></span>
+                <div>
+                  <span className="hx-now-label"><Sparkles size={11} /> Now building <i aria-hidden="true" /></span>
+                  <p>{nowBuilding}</p>
+                </div>
+              </div>
+            )}
+          </aside>
         </div>
-      </div>
-      
+      </header>
 
       <PipelineHeartbeat items={[
         { name: 'Salary', runs: salaryPipelineRuns },

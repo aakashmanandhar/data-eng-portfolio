@@ -97,7 +97,7 @@ function useCountUp(target, run) {
 function Stat({ to, suffix = '', label, run }) {
   const v = useCountUp(to, run)
   return (
-    <div className="hs">
+    <div className="hx-stat">
       <b>{v.toLocaleString()}{suffix}</b>
       <span>{label}</span>
     </div>
@@ -116,7 +116,7 @@ export function HeroStats() {
     return () => io.disconnect()
   }, [])
   return (
-    <div className="hero-stats" ref={ref}>
+    <div className="hx-stats" ref={ref}>
       <Stat to={8} label="live pipelines" run={run} />
       <Stat to={13} suffix="+" label="ML models" run={run} />
       <Stat to={151} suffix="K+" label="survey respondents" run={run} />

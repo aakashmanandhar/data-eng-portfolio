@@ -9,6 +9,7 @@ import VisitorWidget from './components/VisitorWidget'
 import CommandPalette from './components/CommandPalette'
 import './polish.css'
 import './themes.css'
+import './hero.css'
 
 function App() {
   return (
