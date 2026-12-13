@@ -23,7 +23,7 @@ html[data-view="focus"][data-fs-ready] [data-fs-active] {
   animation: fs-in-next 0.42s cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }
 html[data-view="focus"][data-fs-ready][data-fs-dir="prev"] [data-fs-active] { animation-name: fs-in-prev; }
-html[data-fs-measure] [data-fs-active] { max-height: none !important; overflow: visible !important; animation: none !important; }
+html[data-fs-measure] [data-fs-active] { max-height: none !important; overflow: visible !important; }
 @keyframes fs-in-next { from { opacity: 0; transform: translateX(28px); } to { opacity: 1; transform: none; } }
 @keyframes fs-in-prev { from { opacity: 0; transform: translateX(-28px); } to { opacity: 1; transform: none; } }
 
@@ -124,15 +124,12 @@ body.chat-open .fs-dock, body.cp-open .fs-dock { display: none; }
   .fs-items { flex: 1 1 auto; justify-content: center; overflow: hidden; }
   .fs-item { min-width: 26px; padding: 0 3px; }
   .fs-item.on { padding: 0 6px; min-width: 32px; }
-  .fs-item.on .fs-t { display: none; }
-  .fs-dock::before {
-    content: attr(data-label); position: absolute; left: 50%; bottom: calc(100% + 8px); transform: translateX(-50%); white-space: nowrap;
-    padding: 4px 12px; border-radius: 999px; font-size: 12px; font-weight: 650; color: var(--text); pointer-events: none;
-    border: 1px solid var(--border); background: color-mix(in srgb, var(--bg-alt) 90%, transparent); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
-  }
+  .fs-arrow { display: none; }
+  .fs-dock { justify-content: center; }
+  .fs-item.on { gap: 6px; padding: 0 10px; }
   html[data-view="focus"][data-fs-ready] #root { padding-bottom: calc(80px + env(safe-area-inset-bottom)); }
 }
-@media (max-width: 380px) { .fs-arrow { display: none; } .fs-items { justify-content: space-evenly; width: 100%; } .fs-item { flex: 1 1 0; } }
+@media (max-width: 400px) { .fs-item.on .fs-t { display: none; } .fs-items { justify-content: space-evenly; width: 100%; } .fs-item { flex: 1 1 0; } .fs-item.on { padding: 0 6px; } }
 @media (prefers-reduced-motion: reduce) {
   html[data-view="focus"][data-fs-ready] [data-fs-active] { animation: none; }
   .fs-item, .fs-item::before, .fs-arrow { transition: none; }
@@ -199,16 +196,13 @@ html[data-view="focus"][data-fs-ready] body::before {
     radial-gradient(40vmax 32vmax at calc(12% + var(--fs-p, 0) * 70%) 8%, color-mix(in srgb, var(--accent1) 16%, transparent), transparent 70%),
     radial-gradient(36vmax 30vmax at calc(88% - var(--fs-p, 0) * 66%) 96%, color-mix(in srgb, var(--accent2) 14%, transparent), transparent 70%);
   transition: background-position 0.8s ease;
-  animation: fs-drift 24s ease-in-out infinite alternate;
 }
 @keyframes fs-drift { from { transform: translate3d(-1.5%, -1%, 0) scale(1); } to { transform: translate3d(1.5%, 1.2%, 0) scale(1.06); } }
 
 html[data-view="focus"][data-fs-ready] [data-fs-active] [data-fs-i] { animation: fs-rise 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) backwards; animation-delay: calc(var(--fs-i, 0) * 35ms + 40ms); }
 @keyframes fs-rise { from { opacity: 0; transform: translateY(16px) scale(0.985); } }
-html[data-fs-measure] [data-fs-i] { animation: none !important; }
 @media (prefers-reduced-motion: reduce) {
   html[data-view="focus"][data-fs-ready] [data-fs-active] [data-fs-i] { animation: none; }
-  html[data-view="focus"][data-fs-ready] body::before { animation: none; }
   .fs-progress i { transition: none; }
 }
 

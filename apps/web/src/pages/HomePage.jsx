@@ -494,6 +494,7 @@ function HomePage() {
             <a href="https://www.linkedin.com/in/aakashmanandhar/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
             <Link to="/career">Career</Link>
             <Link to="/architecture">Architecture</Link>
+            <Link to="/analytics">Visitor analytics</Link>
             <a href="#lab">Pipeline Lab</a>
             <a href="#contact">Contact</a>
           </nav>
