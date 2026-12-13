@@ -129,3 +129,60 @@ body.cp-open .visitor-widget-wrap, body.cp-open .to-top { display: none; }
 @media (max-width: 850px) { .hb { padding: 0 24px; } .hb-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 480px) { .hb { padding: 0 16px; } .hb-grid { gap: 8px; } .hb-card { padding: 10px 11px 11px; } .hb-title em { display: none; } }
 @media (prefers-reduced-motion: reduce) { .hb-overall.ok i { animation: none; } }
+
+/* =====================================================================
+   Responsive & touch refinements
+   ===================================================================== */
+
+/* Touch-friendly hit areas for small controls (visuals stay the same size). */
+@media (max-width: 850px), (pointer: coarse) {
+  .nav-links a, .foot-links a, .quick-links a { display: inline-flex; align-items: center; min-height: 36px; }
+  .nav-links a:not(.nav-link-highlight) { padding-inline: 4px; }
+  .nav-links a.nav-active::after { bottom: 3px; left: 4px; right: 4px; }
+  .nav-link-highlight { min-height: 34px; }
+  .theme-toggle, .nav-search { min-width: 36px; min-height: 36px; }
+  .platforms-trigger { min-height: 36px; }
+  .back-link, .cv-contact-chip, .cd-btn.sm { display: inline-flex; align-items: center; min-height: 36px; }
+  .ar-pr-card > button { min-height: 36px; }
+  .analytics-chip { min-height: 34px; }
+  .sx-empty button { min-height: 34px; }
+  .carousel-caption button { min-height: 34px; padding-inline: 10px; }
+  .carousel-dot { position: relative; }
+  .carousel-dot::before { content: ''; position: absolute; inset: -10px -4px; }
+}
+
+/* Tablet: keep the nav tidy and the proof-point tiles centred like on phones. */
+@media (min-width: 601px) and (max-width: 850px) {
+  .nav { gap: 10px; padding-left: 20px; padding-right: 20px; }
+  .nav-logo { margin-right: 4px; flex: none; }
+  .nav-links { gap: 6px; font-size: 12.5px; flex-wrap: wrap; justify-content: flex-end; row-gap: 2px; }
+  .nav-links a:not(.nav-link-highlight) { padding-inline: 3px; }
+}
+@media (max-width: 850px) {
+  .hs { align-items: center; justify-content: center; text-align: center; padding: 14px 8px; gap: 4px; }
+  .hs b { font-size: 1.5rem; }
+  .hs span { font-size: 0.76rem; line-height: 1.25; }
+}
+
+/* Phones: no stretched word gaps in the hero paragraph; readable chip text. */
+@media (max-width: 640px) {
+  .hero-sub { text-align: left; hyphens: manual; }
+  .analytics-chip { font-size: 11.5px; }
+  .analytics-kicker { font-size: 11px; }
+  .platforms-count { font-size: 11px; }
+}
+
+/* Very small phones (iPhone SE / mini, 320-360px). */
+@media (max-width: 360px) {
+  .hero { padding-left: 14px; padding-right: 14px; }
+  .hs b { font-size: 1.4rem; }
+  .hb { padding: 0 14px; }
+  .hb-name { font-size: 12px; }
+  .cp-overlay { padding-left: 10px; padding-right: 10px; }
+}
+
+/* Short landscape phones: the palette must stay usable above the keyboard. */
+@media (max-height: 500px) {
+  .cp-overlay { padding-top: 12px; }
+  .cp-panel { max-height: 88vh; }
+}
