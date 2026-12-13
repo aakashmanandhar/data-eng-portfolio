@@ -34,9 +34,16 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 
 /* floating widgets: back-to-top sits above the chat button, never over the visitor pill */
 .to-top { left: auto; right: 29px; bottom: 90px; }
+/* while the "Ask about Aakash's work" hint is showing, tuck back-to-top beside the chat button instead of under the hint */
+body:has(.ca-hook) .to-top { right: 188px; bottom: 29px; }
 @media (max-width: 640px) {
   .to-top { right: 21px; bottom: calc(80px + env(safe-area-inset-bottom)); }
+  body:has(.ca-hook) .to-top { right: 80px; bottom: 21px; }
   .visitor-widget-wrap { bottom: calc(12px + env(safe-area-inset-bottom)); }
+}
+@media (max-width: 380px) {
+  /* no room beside the chat button on very small phones: hide it until the hint is dismissed */
+  body:has(.ca-hook) .to-top { opacity: 0; pointer-events: none; }
 }
 
 /* ---------- nav search button ---------- */
