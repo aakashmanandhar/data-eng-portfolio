@@ -471,3 +471,6 @@ a.ca-source:hover { border-color: var(--accent1); color: var(--accent1); }
   .ca-input-wrap textarea { font-size: 16px; }
   .ca-bubble-user { max-width: 92%; }
 }
+
+/* The floating visitor pill must never cover the chat panel. */
+body.chat-open .visitor-widget-wrap { display: none; }

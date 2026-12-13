@@ -14,7 +14,8 @@ import PlatformsMenu from '../components/PlatformsMenu'
 import CaseStudiesShowcase from '../components/CaseStudiesShowcase'
 import AdrExplorer from '../components/AdrExplorer'
 import SiteExtras, { HeroStats } from '../components/SiteExtras'
-import { CheckCircle2, XCircle, Clock, BarChart3, Sparkles, Newspaper, DollarSign, Globe2, Bot, MessageCircle, FileSearch, Wrench, Github, History, Users, Package, Loader2, Moon, Sun, Linkedin, Mail } from 'lucide-react'
+import PipelineHeartbeat from '../components/PipelineHeartbeat'
+import { CheckCircle2, XCircle, Clock, BarChart3, Sparkles, Newspaper, DollarSign, Globe2, Bot, MessageCircle, FileSearch, Wrench, Github, History, Users, Package, Loader2, Moon, Sun, Linkedin, Mail, Search } from 'lucide-react'
 
 function relativeTime(dateStr) {
   const diffMs = Date.now() - new Date(dateStr).getTime()
@@ -98,6 +99,13 @@ function HomePage() {
   }, [theme])
 
   const toggleTheme = () => setTheme(theme === 'light' ? 'dark' : 'light')
+
+  // the command palette can switch the theme too
+  useEffect(() => {
+    const sync = () => { const t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark') setTheme(t) }
+    window.addEventListener('theme-sync', sync)
+    return () => window.removeEventListener('theme-sync', sync)
+  }, [])
 
   useEffect(() => {
     fetch(`${API_BASE}/api/case-studies/`)
@@ -216,6 +224,7 @@ function HomePage() {
           <a href="#adrs">ADRs</a>
           <a href="#about">About</a>
           <a href="#contact">Contact</a>
+          <button className="nav-search" onClick={() => window.dispatchEvent(new Event('open-palette'))} aria-label="Search the site (Command K)" title="Search · Ctrl/⌘ K"><Search size={14} /><span className="ns-text">Search</span><kbd>⌘K</kbd></button>
           <button className="theme-toggle" onClick={toggleTheme} aria-label={theme === 'light' ? 'Switch to dark mode' : 'Switch to light mode'} title={theme === 'light' ? 'Dark mode' : 'Light mode'}>{theme === 'light' ? <Moon size={16} /> : <Sun size={16} />}</button>
         </div>
       </nav>
@@ -291,6 +300,13 @@ function HomePage() {
         </div>
       </div>
       
+
+      <PipelineHeartbeat items={[
+        { name: 'Salary', runs: salaryPipelineRuns },
+        { name: 'GitHub Trends', runs: githubPipelineRuns },
+        { name: 'Job Market', runs: pipelineRuns },
+        { name: 'AI Research', runs: aiAgentPipelineRuns },
+      ]} />
 
       <div className="analytics-header">
           <div className="analytics-header-text">

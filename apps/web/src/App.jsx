@@ -6,6 +6,8 @@ import CareerPage from './pages/CareerPage'
 import TodoListPage from './pages/TodoListPage'
 import ChatWidget from './components/ChatWidget'
 import VisitorWidget from './components/VisitorWidget'
+import CommandPalette from './components/CommandPalette'
+import './polish.css'
 
 function App() {
   return (
@@ -18,6 +20,7 @@ function App() {
         <Route path="/aakashtodolist" element={<TodoListPage />} />
       </Routes>
       <ChatWidget />
+      <CommandPalette />
       <VisitorWidget />
     </BrowserRouter>
   )

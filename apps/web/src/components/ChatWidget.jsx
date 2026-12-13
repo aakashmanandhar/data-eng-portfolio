@@ -363,7 +363,9 @@ function ChatWidget() {
     const mobile = window.matchMedia && window.matchMedia('(max-width: 640px)').matches
     const prev = document.body.style.overflow
     if (mobile) document.body.style.overflow = 'hidden'
+    document.body.classList.add('chat-open')
     return () => {
+      document.body.classList.remove('chat-open')
       document.removeEventListener('keydown', onEsc)
       clearTimeout(focusTimer)
       document.body.style.overflow = prev
