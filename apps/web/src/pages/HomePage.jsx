@@ -15,6 +15,7 @@ import CaseStudiesShowcase from '../components/CaseStudiesShowcase'
 import AdrExplorer from '../components/AdrExplorer'
 import SiteExtras, { HeroStats } from '../components/SiteExtras'
 import PipelineHeartbeat from '../components/PipelineHeartbeat'
+import ThemePicker from '../components/ThemePicker'
 import { CheckCircle2, XCircle, Clock, BarChart3, Sparkles, Newspaper, DollarSign, Globe2, Bot, MessageCircle, FileSearch, Wrench, Github, History, Users, Package, Loader2, Moon, Sun, Linkedin, Mail, Search } from 'lucide-react'
 
 function relativeTime(dateStr) {
@@ -225,6 +226,7 @@ function HomePage() {
           <a href="#about">About</a>
           <a href="#contact">Contact</a>
           <button className="nav-search" onClick={() => window.dispatchEvent(new Event('open-palette'))} aria-label="Search the site (Command K)" title="Search · Ctrl/⌘ K"><Search size={14} /><span className="ns-text">Search</span><kbd>⌘K</kbd></button>
+          <ThemePicker />
           <button className="theme-toggle" onClick={toggleTheme} aria-label={theme === 'light' ? 'Switch to dark mode' : 'Switch to light mode'} title={theme === 'light' ? 'Dark mode' : 'Light mode'}>{theme === 'light' ? <Moon size={16} /> : <Sun size={16} />}</button>
         </div>
       </nav>

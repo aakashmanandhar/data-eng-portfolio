@@ -10,6 +10,7 @@ import {
   X, ListTree, Moon, Sun, Compass, Layers, Target, SearchX,
 } from 'lucide-react'
 import '../App.css'
+import ThemePicker from '../components/ThemePicker'
 
 const API_BASE = import.meta.env.VITE_API_BASE_URL || ''
 
@@ -209,6 +210,7 @@ function CaseStudyDetailPage() {
               <Download size={14} /> <span>PDF</span>
             </a>
           )}
+          <ThemePicker variant="bar" />
           <button type="button" className="cd-icon" onClick={() => setTheme(theme === 'light' ? 'dark' : 'light')}
             aria-label={theme === 'light' ? 'Switch to dark mode' : 'Switch to light mode'}>
             {theme === 'light' ? <Moon size={16} /> : <Sun size={16} />}

@@ -8,6 +8,7 @@ import ChatWidget from './components/ChatWidget'
 import VisitorWidget from './components/VisitorWidget'
 import CommandPalette from './components/CommandPalette'
 import './polish.css'
+import './themes.css'
 
 function App() {
   return (

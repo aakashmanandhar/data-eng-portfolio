@@ -8,6 +8,7 @@ import {
   SECTIONS, STATS, FLOW, GROUPS, PIPELINES, MODEL_CATS, ML_MODELS, CAT_META, PRINCIPLES, STACK
 } from './archData'
 import '../App.css'
+import ThemePicker from '../components/ThemePicker'
 
 const REPO_URL = 'https://github.com/aakashmanandhar/data-eng-portfolio'
 const reduced = () => typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -150,6 +151,7 @@ function ArchitecturePage() {
           <span className="cd-bar-title">How this site works</span>
           <div className="cd-bar-actions">
             <a className="cd-btn sm" href={REPO_URL} target="_blank" rel="noopener noreferrer"><Github size={14} /> <span>Source</span></a>
+            <ThemePicker variant="bar" />
             <button type="button" className="cd-icon" onClick={() => setTheme(theme === 'light' ? 'dark' : 'light')}
               aria-label={theme === 'light' ? 'Switch to dark mode' : 'Switch to light mode'}>
               {theme === 'light' ? <Moon size={16} /> : <Sun size={16} />}

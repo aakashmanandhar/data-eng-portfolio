@@ -19,16 +19,17 @@ body::before {
 
 h1, h2 { text-wrap: balance; }
 
-/* consistent keyboard focus */
+/* consistent keyboard focus (fields that sit inside their own focus ring keep just that ring) */
 a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible {
   outline: 2px solid var(--accent1);
   outline-offset: 2px;
 }
+.ca-input-wrap textarea:focus-visible, .cp-search input:focus-visible { outline: none; }
 
 /* gentle lift on the proof-point tiles and the "now building" card */
 @media (hover: hover) {
   .hs, .now-card { transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease; }
-  .hs:hover, .now-card:hover { transform: translateY(-2px); border-color: color-mix(in srgb, var(--accent1) 45%, var(--border)); box-shadow: 0 10px 24px rgba(37, 99, 235, 0.12); }
+  .hs:hover, .now-card:hover { transform: translateY(-2px); border-color: color-mix(in srgb, var(--accent1) 45%, var(--border)); box-shadow: 0 10px 24px color-mix(in srgb, var(--accent1) 16%, transparent); }
 }
 
 /* floating widgets: back-to-top sits above the chat button, never over the visitor pill */
@@ -186,3 +187,14 @@ body.cp-open .visitor-widget-wrap, body.cp-open .to-top { display: none; }
   .cp-overlay { padding-top: 12px; }
   .cp-panel { max-height: 88vh; }
 }
+
+/* Readable "status green" text on light backgrounds (the raw green is only ~3:1 on white). */
+.hb-overall.ok, .status-text-active { color: color-mix(in srgb, var(--green) 62%, var(--text)); }
+
+/* Architecture page: category-coloured labels and code chips keep their hue but stay readable in both modes. */
+.ar-model em, .ar-pr-card button { color: color-mix(in srgb, var(--c) 62%, var(--text)); }
+.ar-tables code.dim { color: color-mix(in srgb, var(--accent1) 70%, var(--text)); border-color: color-mix(in srgb, var(--accent1) 30%, var(--border)); }
+.ar-tables code.fact { color: color-mix(in srgb, #B45309 55%, var(--text)); }
+
+/* White text on mid-tone accent fills is too faint in dark mode; use the page background colour instead. */
+[data-theme="dark"] .cv-download-btn { color: var(--bg); }

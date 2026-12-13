@@ -1,8 +1,9 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
+import { PALETTES, setPalette } from '../theme'
 import {
   Search, CornerDownLeft, Home, Layers, Briefcase, FolderGit2, FileText, User, Mail, Sparkles,
-  Sun, Moon, Github, Linkedin, BarChart3, ArrowUpRight,
+  Sun, Moon, Palette, Github, Linkedin, BarChart3, ArrowUpRight,
 } from 'lucide-react'
 
 const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '')
@@ -25,6 +26,7 @@ const ITEMS = [
   })),
   { id: 'ask', group: 'Actions', label: 'Ask the AI assistant', hint: 'career, site or live data', icon: Sparkles, kind: 'action', run: 'ask' },
   { id: 'theme', group: 'Actions', label: 'Toggle light / dark theme', icon: Sun, kind: 'action', run: 'theme', kw: 'dark light mode appearance' },
+  ...PALETTES.map((p) => ({ id: `pal-${p.id}`, group: 'Appearance', label: `Theme: ${p.name}`, hint: p.note, icon: Palette, kind: 'action', run: 'palette', palette: p.id, kw: 'colour color theme palette appearance' })),
   { id: 'gh', group: 'Links', label: 'GitHub', hint: 'aakashmanandhar', icon: Github, kind: 'external', url: 'https://github.com/aakashmanandhar' },
   { id: 'li', group: 'Links', label: 'LinkedIn', hint: 'aakashmanandhar', icon: Linkedin, kind: 'external', url: 'https://www.linkedin.com/in/aakashmanandhar/' },
 ]
@@ -109,6 +111,8 @@ export default function CommandPalette() {
       document.documentElement.setAttribute('data-theme', next)
       try { localStorage.setItem('theme', next) } catch { /* ignore */ }
       window.dispatchEvent(new Event('theme-sync'))
+    } else if (item.run === 'palette') {
+      setPalette(item.palette)
     } else if (item.run === 'ask') {
       setTimeout(() => window.dispatchEvent(new Event('open-chat-widget')), 60)
     } else if (item.run === 'ask-q') {
