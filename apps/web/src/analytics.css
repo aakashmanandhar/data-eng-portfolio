@@ -391,9 +391,9 @@ html .va-live-dot:not(:empty) { width: auto; height: auto; background: none; ani
 html[data-theme="dark"] .va-live-dot:not(:empty) { color: #4ade80; }
 html .va-delta.up, html .va-conf.high { color: #166534; }
 html[data-theme="dark"] .va-delta.up, html[data-theme="dark"] .va-conf.high { color: #4ade80; }
-html[data-theme="light"] .cs-cat, html[data-theme="light"] .adx-num, html[data-theme="light"] .adx-sec.decision h5 { color: color-mix(in srgb, var(--c) 52%, var(--text)); }
+html[data-theme="light"] .cs-cat, html[data-theme="light"] .adx-num, html[data-theme="light"] .adx-sec.decision h4 { color: color-mix(in srgb, var(--c) 52%, var(--text)); }
 html .analytics-kicker { color: color-mix(in srgb, var(--accent1) 75%, var(--text)); }
 html .pl-preset.on { color: color-mix(in srgb, var(--accent1) 65%, var(--text)); }
 html .hb-title em { color: var(--muted); opacity: 1; }
 html .pl-guard small { color: var(--muted); opacity: 1; }
-html[data-theme="dark"] .cs-cat, html[data-theme="dark"] .adx-num, html[data-theme="dark"] .adx-sec.decision h5 { color: color-mix(in srgb, var(--c) 58%, var(--text)); }
+html[data-theme="dark"] .cs-cat, html[data-theme="dark"] .adx-num, html[data-theme="dark"] .adx-sec.decision h4 { color: color-mix(in srgb, var(--c) 58%, var(--text)); }

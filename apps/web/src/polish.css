@@ -241,3 +241,8 @@ body.cp-open .visitor-widget-wrap, body.cp-open .to-top { display: none; }
   .nav-links .nav-search, .nav-links .tp-wrap, .nav-links .theme-toggle { order: 5; }
 }
 @media (max-width: 640px) { .nav-links { justify-content: center; } }
+
+/* skip link: visible only while it has keyboard focus */
+.skip-link { position: fixed; top: 10px; left: 10px; z-index: 10000; padding: 10px 16px; border-radius: 10px; font-size: 14px; font-weight: 700; text-decoration: none;
+  color: #fff; background: var(--accent1); box-shadow: 0 8px 24px rgba(0,0,0,.35); transform: translateY(-160%); transition: transform .2s ease; }
+.skip-link:focus, .skip-link:focus-visible { transform: none; outline: 2px solid #fff; outline-offset: 2px; }

@@ -5531,8 +5531,8 @@ a.cv-contact-chip:hover {
 .adx-secs.n1 { grid-template-columns: minmax(0, 1fr); }
 .adx-sec { padding: 12px 14px; background: var(--bg); border: 1px solid var(--border); border-radius: 12px; }
 .adx-sec.decision { background: color-mix(in srgb, var(--c) 6%, var(--bg)); border-color: color-mix(in srgb, var(--c) 40%, var(--border)); }
-.adx-sec h5 { display: flex; align-items: center; gap: 6px; margin-bottom: 6px; font-size: 11px; letter-spacing: .5px; text-transform: uppercase; color: var(--muted); }
-.adx-sec.decision h5 { color: color-mix(in srgb, var(--c) 78%, var(--text)); }
+.adx-sec h4 { display: flex; align-items: center; gap: 6px; margin-bottom: 6px; font-size: 11px; letter-spacing: .5px; text-transform: uppercase; color: var(--muted); }
+.adx-sec.decision h4 { color: color-mix(in srgb, var(--c) 78%, var(--text)); }
 .adx-sec p { font-size: 13px; line-height: 1.6; color: var(--text); white-space: pre-line; overflow-wrap: anywhere; }
 
 @keyframes cs-rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }

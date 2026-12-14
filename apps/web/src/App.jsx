@@ -3,6 +3,7 @@ import { BrowserRouter, Routes, Route } from 'react-router-dom'
 import HomePage from './pages/HomePage'
 import ChatWidget from './components/ChatWidget'
 import VisitorWidget from './components/VisitorWidget'
+import SkipLink from './components/SkipLink'
 import CommandPalette from './components/CommandPalette'
 import FocusMode from './components/FocusMode'
 import './polish.css'
@@ -31,6 +32,7 @@ function App() {
         <Route path="/analytics" element={lz(<AnalyticsPage />)} />
         <Route path="/aakashtodolist" element={lz(<TodoListPage />)} />
       </Routes>
+      <SkipLink />
       <FocusMode />
       <ChatWidget />
       <CommandPalette />

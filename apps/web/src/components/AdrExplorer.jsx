@@ -162,7 +162,7 @@ export default function AdrExplorer({ adrs }) {
                           const SIcon = s.icon
                           return (
                             <section key={s.key} className={s.key === 'decision' ? 'adx-sec decision' : 'adx-sec'}>
-                              <h5><SIcon size={13} /> {s.label}</h5>
+                              <h4><SIcon size={13} /> {s.label}</h4>
                               <p>{a[s.key]}</p>
                             </section>
                           )

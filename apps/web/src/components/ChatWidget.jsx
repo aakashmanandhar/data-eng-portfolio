@@ -373,7 +373,11 @@ function ChatWidget() {
       document.body.classList.remove('chat-open')
       document.removeEventListener('keydown', onEsc)
       clearTimeout(focusTimer)
-      if (opener && opener !== document.body && document.contains(opener) && opener.focus) opener.focus()
+      // the launcher button is unmounted while the chat is open, so look it up again once it is back
+      setTimeout(() => {
+        const el = opener && document.contains(opener) && opener !== document.body ? opener : document.querySelector('.ca-fab')
+        if (el && el.focus) el.focus()
+      }, 60)
       document.body.style.overflow = prev
     }
   }, [isOpen])
