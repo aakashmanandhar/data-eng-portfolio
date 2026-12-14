@@ -265,12 +265,5 @@
 /* tablets: two columns keep every label on one line */
 @media (min-width: 641px) and (max-width: 899px) { .lx-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
-/* entry point to the visitor analytics page (the floating pill is hidden in focus view on small screens) */
-.hx-vis { display: flex; align-items: center; gap: 12px; margin-top: 12px; padding: 12px 14px; border-radius: 16px; border: 1px solid var(--border); background: var(--bg-alt); color: var(--text); text-decoration: none; transition: border-color 0.2s ease, transform 0.2s ease; }
-.hx-vis:hover { border-color: color-mix(in srgb, var(--accent1) 55%, var(--border)); transform: translateY(-1px); }
-.hx-vis-ic { flex: none; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 11px; background: color-mix(in srgb, var(--accent1) 14%, transparent); color: var(--accent1); }
-.hx-vis-t { flex: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.3; }
-.hx-vis-t b { font-size: 14px; font-weight: 700; }
-.hx-vis-t i { font-style: normal; font-size: 12.5px; color: var(--muted); }
 
 .lx-snapshot { display: inline-flex; align-items: center; gap: 7px; justify-self: start; margin: 0; padding: 7px 12px; border-radius: 999px; border: 1px solid var(--border); background: var(--bg-alt); font-size: 12.5px; color: var(--muted); }

@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import {
-  ChevronLeft, ChevronRight, Home, UserRound, Activity, Compass, FlaskConical, FolderKanban, Gavel, Mail, Layers, GitBranch,
+  ChevronLeft, ChevronRight, ChevronUp, Home, UserRound, Activity, Compass, FlaskConical, FolderKanban, Gavel, Mail, Layers, GitBranch,
   Workflow, Brain, Lightbulb, Boxes, Rocket, BookOpen, ArrowRight, Briefcase, Hash, Clock, Sparkles, Globe2, MousePointerClick,
   TrendingUp, CalendarClock, ShieldCheck, Circle, BarChart3
 } from 'lucide-react'
@@ -153,6 +153,8 @@ export default function FocusMode() {
   const [labels, setLabels] = useState([])
   const [active, setActive] = useState(0)
   const [coach, setCoach] = useState(false)
+  const [phone, setPhone] = useState(() => window.matchMedia('(max-width: 640px)').matches)
+  const [menu, setMenu] = useState(false)
   const m = useRef({ screens: [], stage: null, active: 0, lastNav: 0, lastScroll: 0, scrollable: false, go: () => {} })
 
   useEffect(() => {
@@ -161,8 +163,20 @@ export default function FocusMode() {
     const mq = window.matchMedia(NARROW)
     const onMq = () => setNarrow(mq.matches)
     mq.addEventListener('change', onMq)
-    return () => { window.removeEventListener('view-change', onView); mq.removeEventListener('change', onMq) }
+    const pq = window.matchMedia('(max-width: 640px)')
+    const onPq = () => setPhone(pq.matches)
+    pq.addEventListener('change', onPq)
+    return () => { window.removeEventListener('view-change', onView); mq.removeEventListener('change', onMq); pq.removeEventListener('change', onPq) }
   }, [])
+
+  // the screen menu closes on Escape and whenever the screen changes
+  useEffect(() => { setMenu(false) }, [active, pathname])
+  useEffect(() => {
+    if (!menu) return undefined
+    const k = (e) => { if (e.key === 'Escape') setMenu(false) }
+    window.addEventListener('keydown', k)
+    return () => window.removeEventListener('keydown', k)
+  }, [menu])
 
   // One-time hint on touch screens: what a swipe does here.
   useEffect(() => {
@@ -447,21 +461,54 @@ export default function FocusMode() {
       </button>
     )}
     <div className="fs-progress" aria-hidden="true"><i style={{ transform: `scaleX(${(active + 1) / labels.length})` }} /></div>
-    <nav className="fs-dock" aria-label="Screens" data-label={labels[active]}>
-      <button type="button" className="fs-arrow" onClick={() => st.go(active - 1, 'prev')} disabled={active === 0} aria-label="Previous screen"><ChevronLeft size={18} /></button>
-      <ol className="fs-items">
-        {labels.map((l, i) => (
-          <li key={`${l}-${i}`}>
-            <button type="button" className={`fs-item${i === active ? ' on' : ''}`} onClick={() => st.go(i)} aria-label={`${l}, screen ${i + 1} of ${labels.length}`} aria-current={i === active ? 'step' : undefined}>
-              {(() => { const Ic = ICONS[l] || Circle; return <Ic className="fs-ic" size={16} aria-hidden="true" /> })()}
-              <span className="fs-n">{i + 1}</span><span className="fs-t">{l}</span>
-            </button>
-          </li>
-        ))}
-      </ol>
-      <button type="button" className="fs-arrow" onClick={() => st.go(active + 1, 'next')} disabled={active === last} aria-label="Next screen"><ChevronRight size={18} /></button>
-      <span className="fs-sr" role="status" aria-live="polite">{`Screen ${active + 1} of ${labels.length}: ${labels[active]}`}</span>
-    </nav>
+    {phone ? (
+      <>
+        {menu && (
+          <>
+            <button type="button" className="fs-scrim" aria-label="Close screen menu" onClick={() => setMenu(false)} />
+            <ul className="fs-menu" role="menu" aria-label="Go to screen">
+              {labels.map((l, i) => {
+                const Ic = ICONS[l] || Circle
+                return (
+                  <li key={`${l}-${i}`} style={{ '--i': i }}>
+                    <button type="button" role="menuitem" className={`fs-menu-item${i === active ? ' on' : ''}`} onClick={() => { st.go(i); setMenu(false) }}>
+                      <span className="fs-menu-ic"><Ic size={18} aria-hidden="true" /></span><span>{l}</span>
+                    </button>
+                  </li>
+                )
+              })}
+            </ul>
+          </>
+        )}
+        <nav className="fs-dock fs-compact" aria-label="Screens">
+          <button type="button" className="fs-arrow" onClick={() => st.go(active - 1, 'prev')} disabled={active === 0} aria-label="Previous screen"><ChevronLeft size={18} /></button>
+          <button type="button" className="fs-cur" onClick={() => setMenu((v) => !v)} aria-haspopup="menu" aria-expanded={menu} aria-label={`${labels[active]}, screen ${active + 1} of ${labels.length}. Open screen menu`}>
+            {(() => { const Ic = ICONS[labels[active]] || Circle; return <Ic className="fs-ic" size={16} aria-hidden="true" /> })()}
+            <span className="fs-cur-t">{labels[active]}</span>
+            <span className="fs-cur-n">{active + 1}/{labels.length}</span>
+            <ChevronUp className="fs-cur-c" size={14} aria-hidden="true" />
+          </button>
+          <button type="button" className="fs-arrow" onClick={() => st.go(active + 1, 'next')} disabled={active === last} aria-label="Next screen"><ChevronRight size={18} /></button>
+          <span className="fs-sr" role="status" aria-live="polite">{`Screen ${active + 1} of ${labels.length}: ${labels[active]}`}</span>
+        </nav>
+      </>
+    ) : (
+      <nav className="fs-dock" aria-label="Screens" data-label={labels[active]}>
+        <button type="button" className="fs-arrow" onClick={() => st.go(active - 1, 'prev')} disabled={active === 0} aria-label="Previous screen"><ChevronLeft size={18} /></button>
+        <ol className="fs-items">
+          {labels.map((l, i) => (
+            <li key={`${l}-${i}`}>
+              <button type="button" className={`fs-item${i === active ? ' on' : ''}`} onClick={() => st.go(i)} aria-label={`${l}, screen ${i + 1} of ${labels.length}`} aria-current={i === active ? 'step' : undefined}>
+                {(() => { const Ic = ICONS[l] || Circle; return <Ic className="fs-ic" size={16} aria-hidden="true" /> })()}
+                <span className="fs-n">{i + 1}</span><span className="fs-t">{l}</span>
+              </button>
+            </li>
+          ))}
+        </ol>
+        <button type="button" className="fs-arrow" onClick={() => st.go(active + 1, 'next')} disabled={active === last} aria-label="Next screen"><ChevronRight size={18} /></button>
+        <span className="fs-sr" role="status" aria-live="polite">{`Screen ${active + 1} of ${labels.length}: ${labels[active]}`}</span>
+      </nav>
+    )}
     </>
   )
 }
