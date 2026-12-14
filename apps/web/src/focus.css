@@ -308,3 +308,13 @@ body.chat-open .fs-menu, body.cp-open .fs-menu, body.chat-open .fs-scrim, body.c
 @keyframes fs-menu-in { from { opacity: 0; transform: translateY(14px) scale(0.98); } }
 @keyframes fs-menu-item { from { opacity: 0; transform: translateY(8px); } }
 @media (prefers-reduced-motion: reduce) { .fs-scrim, .fs-menu, .fs-menu li { animation: none; } .fs-cur-c { transition: none; } }
+
+/* readable type inside focus screens: the CV timeline and case-study cards were set for the scrolling layout */
+@media (min-width: 900px) {
+  html[data-view="focus"][data-fs-ready] .cv-entry-title { font-size: 17px; }
+  html[data-view="focus"][data-fs-ready] .cv-entry-subtitle { font-size: 14px; }
+  html[data-view="focus"][data-fs-ready] .cv-entry-meta { font-size: 12.5px; }
+  html[data-view="focus"][data-fs-ready] .cv-entry-highlights { font-size: 14.5px; line-height: 1.62; }
+  html[data-view="focus"][data-fs-ready] .cv-skill-pill { font-size: 11.5px; }
+  html[data-view="focus"][data-fs-ready] .cs-pill { font-size: 11px; }
+}

@@ -167,6 +167,7 @@
   .hx-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 26px; }
   .hx-card { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 26px 18px 20px; border-radius: 22px; }
   .hx-card .hx-name { margin-top: 16px; align-self: auto; }
+  .hx-card .hx-status { align-self: center; }
   .hx-tech { gap: 7px; }
 }
 @media (max-width: 380px) {

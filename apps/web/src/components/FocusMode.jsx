@@ -19,7 +19,14 @@ import { getView } from '../view'
 
 const NARROW = '(max-width: 959px)'
 const q = (s) => document.querySelector(s)
-const minZoom = () => (window.innerWidth <= 640 ? 0.9 : 0.8) // phones keep text larger and scroll inside the panel instead
+const minZoom = () => (window.innerWidth <= 640 ? 0.9 : 0.88) // keep text readable: below this the screen scrolls inside its own panel
+// Roomy windows scale a short screen UP (never past this) so text is not tiny on a big display.
+const maxZoomUp = () => {
+  const w = window.innerWidth
+  const h = window.innerHeight
+  if (w < 700 || h < 560) return 1
+  return w < 1000 ? 1.06 : w < 1280 ? 1.12 : w < 1600 ? 1.22 : 1.32
+}
 
 function definitions(path, narrow) {
   if (path === '/') {
@@ -101,6 +108,7 @@ function clearMarks() {
     ;['data-fs-screen', 'data-fs-active', 'data-fs-variant', 'data-fs-stage'].forEach((a) => e.removeAttribute(a))
     e.style.zoom = ''
     e.style.maxHeight = ''
+    e.style.width = ''
   })
 }
 
@@ -213,7 +221,7 @@ export default function FocusMode() {
     const fit = () => {
       const cur = st.screens[st.active]
       if (!cur || !st.stage) return
-      cur.els.forEach((e) => { e.style.zoom = ''; e.style.maxHeight = '' })
+      cur.els.forEach((e) => { e.style.zoom = ''; e.style.maxHeight = ''; e.style.width = '' })
       root.setAttribute('data-fs-measure', '')
       const cs = getComputedStyle(st.stage)
       const inner = st.stage.clientHeight - (parseFloat(cs.paddingTop) || 0) - (parseFloat(cs.paddingBottom) || 0)
@@ -230,9 +238,27 @@ export default function FocusMode() {
       root.removeAttribute('data-fs-measure')
       let z = 1
       if (avail > 0 && natural > avail) z = Math.max(minZoom(), avail / natural)
-      if (z < 1) cur.els.forEach((e) => { e.style.zoom = String(z) })
+      if (avail > 0 && natural < avail * 0.96 && maxZoomUp() > 1) {
+        // grow to fill the height; the width is divided by the zoom so the screen still ends exactly at the window edge
+        const apply = (v) => cur.els.forEach((e) => { e.style.zoom = String(v); e.style.width = `${100 / v}%` })
+        const visual = () => {
+          root.setAttribute('data-fs-measure', '')
+          let h = 0
+          cur.els.forEach((e) => { e.style.flex = 'none'; h += e.getBoundingClientRect().height; e.style.flex = '' })
+          root.removeAttribute('data-fs-measure')
+          return h
+        }
+        z = Math.min(maxZoomUp(), (avail * 0.95) / natural)
+        for (let k = 0; k < 4 && z > 1.01; k += 1) {
+          apply(z)
+          const h = visual()
+          if (h <= avail * 0.965) break
+          z = Math.max(1, z * ((avail * 0.95) / h))
+        }
+        if (z <= 1.01) { z = 1; cur.els.forEach((e) => { e.style.zoom = ''; e.style.width = '' }) }
+      } else if (z < 1) cur.els.forEach((e) => { e.style.zoom = String(z) })
       if (cur.els.length === 1 && avail > 0) cur.els[0].style.maxHeight = `${Math.floor(avail / z)}px`
-      st.scrollable = natural * z > avail + 2
+      st.scrollable = z <= 1 && natural * z > avail + 2
       cur.els.forEach(cue)
     }
     const scheduleFit = () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(fit) }
@@ -264,6 +290,7 @@ export default function FocusMode() {
         e.removeAttribute('data-fs-variant')
         e.style.zoom = ''
         e.style.maxHeight = ''
+        e.style.width = ''
       })
       const cur = st.screens[st.active]
       cur.els.forEach((e) => {
