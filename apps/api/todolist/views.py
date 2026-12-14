@@ -1,4 +1,6 @@
 import os
+import hmac
+from config.throttles import TodoVerifyThrottle
 from datetime import date, timedelta
 
 from django.utils import timezone
@@ -29,18 +31,19 @@ class HasTodoToken(BasePermission):
         if not expected:
             return False
         provided = request.headers.get("X-Todo-Token", "")
-        return provided == expected
+        return hmac.compare_digest(provided.encode(), expected.encode())
 
 
 class TodoVerifyView(APIView):
     """No permission class here on purpose - this IS the password check.
     Everything else requires the same token via HasTodoToken."""
     permission_classes = []
+    throttle_classes = [TodoVerifyThrottle]
 
     def post(self, request):
         expected = os.environ.get("TODO_ACCESS_TOKEN")
-        provided = request.data.get("token", "")
-        if expected and provided == expected:
+        provided = str(request.data.get("token", ""))
+        if expected and hmac.compare_digest(provided.encode(), expected.encode()):
             return Response({"ok": True})
         return Response({"ok": False, "error": "Incorrect password"}, status=401)
 

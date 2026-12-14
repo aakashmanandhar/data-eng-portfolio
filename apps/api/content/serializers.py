@@ -38,6 +38,12 @@ class ContactMessageSerializer(serializers.ModelSerializer):
     class Meta:
         model = ContactMessage
         fields = ['id', 'name', 'email', 'message', 'created_at', 'is_read']
+        read_only_fields = ['id', 'created_at', 'is_read']
+        extra_kwargs = {
+            'name': {'max_length': 120},
+            'email': {'max_length': 254},
+            'message': {'max_length': 4000},
+        }
 
 
 class PlatformSerializer(serializers.ModelSerializer):

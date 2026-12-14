@@ -23,7 +23,13 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # See https://docs.djangoproject.com/en/6.0/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-_(fo0cikjyk+vz7b5uwm(s$(06h79@+57a-g-dj0w@eipbtmdx'
+# Set DJANGO_SECRET_KEY in the server's secrets .env (never in git). The fallback below is the key that used to be
+# committed, so it must be treated as public: it only keeps the site running until the real key is set.
+_FALLBACK_KEY = 'django-insecure-_(fo0cikjyk+vz7b5uwm(s$(06h79@+57a-g-dj0w@eipbtmdx'
+SECRET_KEY = os.environ.get('DJANGO_SECRET_KEY') or _FALLBACK_KEY
+if SECRET_KEY == _FALLBACK_KEY and os.environ.get('DJANGO_DEBUG', 'False') != 'True':
+    import warnings
+    warnings.warn('DJANGO_SECRET_KEY is not set: running on the old public fallback key. Set it and restart.')
 
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = os.environ.get("DJANGO_DEBUG", "False") == "True"
@@ -33,6 +39,17 @@ ALLOWED_HOSTS = ['aakashmanandhar.tech', 'www.aakashmanandhar.tech', '142.91.101
 CSRF_TRUSTED_ORIGINS = ['https://aakashmanandhar.tech', 'https://www.aakashmanandhar.tech']
 
 SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
+
+# Cookies and transport: the site is HTTPS-only behind Cloudflare, so only send cookies over HTTPS and tell browsers to stay on HTTPS.
+if not DEBUG:
+    SESSION_COOKIE_SECURE = True
+    CSRF_COOKIE_SECURE = True
+    SECURE_HSTS_SECONDS = 15768000  # 6 months; no includeSubDomains, no preload
+SESSION_COOKIE_SAMESITE = 'Lax'
+CSRF_COOKIE_SAMESITE = 'Lax'
+SECURE_CONTENT_TYPE_NOSNIFF = True
+SECURE_REFERRER_POLICY = 'strict-origin-when-cross-origin'
+X_FRAME_OPTIONS = 'DENY'
 
 
 # Application definition
@@ -70,8 +87,6 @@ CORS_ALLOWED_ORIGINS = [
     "http://142.91.101.89",
     "https://aakashmanandhar.tech",
     "https://www.aakashmanandhar.tech",
-    "http://aakashmanandhar.tech",
-    "http://www.aakashmanandhar.tech",
 ]
 
 from corsheaders.defaults import default_headers
@@ -159,6 +174,11 @@ STORAGES = {
     "staticfiles": {
         "BACKEND": "whitenoise.storage.CompressedManifestStaticFilesStorage",
     },
+}
+
+# JSON only: turns off DRF's browsable HTML API, which would otherwise expose forms for every public endpoint.
+REST_FRAMEWORK = {
+    'DEFAULT_RENDERER_CLASSES': ['rest_framework.renderers.JSONRenderer'],
 }
 
 EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'

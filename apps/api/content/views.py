@@ -1,6 +1,8 @@
 from rest_framework import generics
 from django.core.mail import EmailMultiAlternatives
 import os
+from html import escape
+from config.throttles import ContactHourlyThrottle, ContactDailyThrottle
 from rest_framework.permissions import AllowAny
 from rest_framework.authentication import SessionAuthentication
 from .models import CaseStudy, BlogPost, ADR, ProfileStatus, ContactMessage, Platform
@@ -58,6 +60,8 @@ class ContactMessageCreateView(generics.CreateAPIView):
     queryset = ContactMessage.objects.all()
     authentication_classes = [CsrfExemptSessionAuthentication]
     permission_classes = [AllowAny]
+    # the form sends an automatic reply to whatever address is typed in, so it must not be usable as a mail cannon
+    throttle_classes = [ContactHourlyThrottle, ContactDailyThrottle]
 
     def perform_create(self, serializer):
         instance = serializer.save()
@@ -80,12 +84,12 @@ class ContactMessageCreateView(generics.CreateAPIView):
                 </td></tr>
                 <tr><td style="height:3px; background:linear-gradient(90deg,#2563EB,#06B6D4,#F97316,#DB2777);"></td></tr>
                 <tr><td style="padding:32px 36px;">
-                  <h2 style="margin:0 0 16px; font-size:20px; color:#131A2B;">Hi {instance.name},</h2>
+                  <h2 style="margin:0 0 16px; font-size:20px; color:#131A2B;">Hi {escape(instance.name)},</h2>
                   <p style="margin:0 0 20px; font-size:15px; line-height:1.6; color:#475569;">
                     Thanks for reaching out! I've received your message and will get back to you soon.
                   </p>
                   <div style="background:#f7f9fc; border-left:3px solid #2563EB; border-radius:6px; padding:14px 18px; margin-bottom:24px;">
-                    <p style="margin:0; font-size:13px; color:#64748B; font-style:italic; line-height:1.6;">"{instance.message}"</p>
+                    <p style="margin:0; font-size:13px; color:#64748B; font-style:italic; line-height:1.6;">"{escape(instance.message)}"</p>
                   </div>
                   <p style="margin:0; font-size:14px; color:#131A2B;">
                     — Aakash Manandhar<br>

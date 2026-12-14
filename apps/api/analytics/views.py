@@ -11,6 +11,7 @@ from .serializers import PipelineRunSerializer
 from django.utils import timezone
 from datetime import timedelta
 from .models import VisitorSession
+from config.throttles import HeartbeatThrottle
 from .visitor_tracking import ONLINE_SECONDS, get_analytics, record_heartbeat
 
 
@@ -215,6 +216,7 @@ class AIAdoptionForecastView(APIView):
 
 class VisitorHeartbeatView(APIView):
     """Anonymous heartbeat: see visitor_tracking.record_heartbeat for exactly what is (and is not) stored."""
+    throttle_classes = [HeartbeatThrottle]
     def post(self, request):
         if not record_heartbeat(request):
             return Response({"error": "session_id required"}, status=400)
