@@ -4,6 +4,8 @@ import HomePage from './pages/HomePage'
 import ChatWidget from './components/ChatWidget'
 import VisitorWidget from './components/VisitorWidget'
 import SkipLink from './components/SkipLink'
+import NotFound from './components/NotFound'
+import ErrorBoundary from './components/ErrorBoundary'
 import CommandPalette from './components/CommandPalette'
 import FocusMode from './components/FocusMode'
 import './polish.css'
@@ -24,6 +26,7 @@ const lz = (el) => <Suspense fallback={fallback}>{el}</Suspense>
 function App() {
   return (
     <BrowserRouter>
+      <ErrorBoundary>
       <Routes>
         <Route path="/" element={<HomePage />} />
         <Route path="/case-studies/:slug" element={lz(<CaseStudyDetailPage />)} />
@@ -31,7 +34,9 @@ function App() {
         <Route path="/career" element={lz(<CareerPage />)} />
         <Route path="/analytics" element={lz(<AnalyticsPage />)} />
         <Route path="/aakashtodolist" element={lz(<TodoListPage />)} />
+        <Route path="*" element={<NotFound />} />
       </Routes>
+      </ErrorBoundary>
       <SkipLink />
       <FocusMode />
       <ChatWidget />

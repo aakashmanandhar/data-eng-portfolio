@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /aakashtodolist
+
+Sitemap: https://aakashmanandhar.tech/sitemap.xml

@@ -122,6 +122,13 @@ function BodySilhouette({ bmi, label, color }) {
 }
 
 function TodoListPage() {
+  useEffect(() => {
+    const m = document.createElement('meta')
+    m.name = 'robots'
+    m.content = 'noindex,nofollow'
+    document.head.appendChild(m)
+    return () => m.remove()
+  }, [])
   const [token, setToken] = useState(null)
   const [today, setToday] = useState(null)
   const [summary, setSummary] = useState(null)
