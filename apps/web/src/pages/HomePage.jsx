@@ -28,15 +28,8 @@ function HomePage() {
   const [status, setStatus] = useState('active')
   const [heroOpen, setHeroOpen] = useState(false)
   const [nowBuilding, setNowBuilding] = useState('')
-  const [country, setCountry] = useState('Australia')
   const [caseStudies, setCaseStudies] = useState([])
   const [adrs, setAdrs] = useState([])
-  const [jobMarketData, setJobMarketData] = useState({})
-  const [jobCountsByCountry, setJobCountsByCountry] = useState({})
-  const [toolUsageData, setToolUsageData] = useState({})
-  const [toolRespondentCounts, setToolRespondentCounts] = useState({})
-  const [preferredGlobal, setPreferredGlobal] = useState([])
-  const [lastRefreshed, setLastRefreshed] = useState(null)
   const [contactForm, setContactForm] = useState({ name: '', email: '', message: '' })
   const [contactStatus, setContactStatus] = useState(null)
   const [sending, setSending] = useState(false)
@@ -45,9 +38,11 @@ function HomePage() {
   const [headlineMain, setHeadlineMain] = useState('Architecting the data infrastructure behind reliable pipelines.')
   const [subtext, setSubtext] = useState('I build production-grade ETL/ELT pipelines, and I run a live end-to-end pipeline.')
   const [theme, setTheme] = useState(() => localStorage.getItem('theme') || (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'))
-  const [pipelineRuns, setPipelineRuns] = useState([])
   const [activeSlide, setActiveSlide] = useState(0)
+  const [pipelineRuns, setPipelineRuns] = useState([])
   const [githubPipelineRuns, setGithubPipelineRuns] = useState([])
+  const [salaryPipelineRuns, setSalaryPipelineRuns] = useState([])
+  const [aiAgentPipelineRuns, setAiAgentPipelineRuns] = useState([])
   // arriving from another page: honour #section links, otherwise start at the top
   useEffect(() => {
     const hash = window.location.hash
@@ -60,32 +55,29 @@ function HomePage() {
     }, 150)
     return () => clearTimeout(t)
   }, [])
-  const [salaryPipelineRuns, setSalaryPipelineRuns] = useState([])
-  const [aiAgentPipelineRuns, setAiAgentPipelineRuns] = useState([])
   useEffect(() => {
     fetch(`${API_BASE}/api/pipeline-runs/?pipeline=github_trends`)
       .then((res) => res.json())
       .then(setGithubPipelineRuns)
-      .catch((err) => console.error('Failed to load pipeline runs:', err))
+      .catch(() => {})
   }, [])
   useEffect(() => {
     fetch(`${API_BASE}/api/pipeline-runs/?pipeline=salary_pipeline`)
       .then((res) => res.json())
       .then(setSalaryPipelineRuns)
-      .catch((err) => console.error('Failed to load salary pipeline runs:', err))
+      .catch(() => {})
   }, [])
   useEffect(() => {
     fetch(`${API_BASE}/api/pipeline-runs/?pipeline=ai_dataeng_trends`)
       .then((res) => res.json())
       .then(setAiAgentPipelineRuns)
-      .catch((err) => console.error('Failed to load AI agent pipeline runs:', err))
+      .catch(() => {})
   }, [])
-
   useEffect(() => {
     fetch(`${API_BASE}/api/pipeline-runs/?pipeline=job_market`)
       .then((res) => res.json())
-      .then((data) => setPipelineRuns(data))
-      .catch((err) => console.error('Failed to load pipeline runs:', err))
+      .then(setPipelineRuns)
+      .catch(() => {})
   }, [])
 
   useEffect(() => {
@@ -114,54 +106,6 @@ function HomePage() {
       .then((res) => res.json())
       .then((data) => setAdrs(data))
       .catch((err) => console.error('Failed to load ADRs:', err))
-  }, [])
-
-  useEffect(() => {
-    fetch(`${API_BASE}/api/job-market/`)
-      .then((res) => res.json())
-      .then((rows) => {
-        const grouped = {}
-        const totals = {}
-        rows.forEach((row) => {
-          if (!grouped[row.country_name]) grouped[row.country_name] = {}
-          grouped[row.country_name][row.seniority_level] = row.adzuna_salary_usd
-          totals[row.country_name] = (totals[row.country_name] || 0) + (row.job_count || 0)
-        })
-        setJobMarketData(grouped)
-        setJobCountsByCountry(totals)
-      })
-      .catch((err) => console.error('Failed to load job market data:', err))
-
-    fetch(`${API_BASE}/api/tool-usage/`)
-      .then((res) => res.json())
-      .then((rows) => {
-        const grouped = {}
-        const respondentCounts = {}
-        rows.forEach((row) => {
-          if (!grouped[row.country]) grouped[row.country] = []
-          if (grouped[row.country].length < 5) {
-            grouped[row.country].push([row.tool_name, row.usage_count])
-          }
-          respondentCounts[row.country] = row.respondent_count
-        })
-        setToolUsageData(grouped)
-        setToolRespondentCounts(respondentCounts)
-      })
-      .catch((err) => console.error('Failed to load tool usage data:', err))
-  }, [])
-
-  useEffect(() => {
-    fetch(`${API_BASE}/api/tool-preference-global/`)
-      .then((res) => res.json())
-      .then((rows) => setPreferredGlobal(rows.slice(0, 10)))
-      .catch((err) => console.error('Failed to load global tool preferences:', err))
-  }, [])
-
-  useEffect(() => {
-    fetch(`${API_BASE}/api/last-refreshed/`)
-      .then((res) => res.json())
-      .then((data) => setLastRefreshed(data.last_refreshed))
-      .catch((err) => console.error('Failed to load last refreshed time:', err))
   }, [])
 
   useEffect(() => {
@@ -195,7 +139,7 @@ function HomePage() {
       } else {
         setContactStatus('error')
       }
-    } catch (err) {
+    } catch {
       setContactStatus('error')
     } finally {
       setSending(false)

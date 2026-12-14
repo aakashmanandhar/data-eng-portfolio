@@ -1,5 +1,5 @@
 import ViewToggle from '../components/ViewToggle'
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { Download, Loader2 } from 'lucide-react'
 import CareerAbout from '../components/CareerAbout'
@@ -9,6 +9,11 @@ import '../App.css'
 const API_BASE = import.meta.env.VITE_API_BASE_URL || ''
 
 function CareerPage() {
+  useEffect(() => {
+    const prev = document.title
+    document.title = 'Career | Aakash Manandhar'
+    return () => { document.title = prev }
+  }, [])
   const [data, setData] = useState(null)
   const [downloading, setDownloading] = useState(false)
 

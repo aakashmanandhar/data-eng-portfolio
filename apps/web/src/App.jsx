@@ -1,10 +1,6 @@
 import { lazy, Suspense } from 'react'
 import { BrowserRouter, Routes, Route } from 'react-router-dom'
 import HomePage from './pages/HomePage'
-import CaseStudyDetailPage from './pages/CaseStudyDetailPage'
-import ArchitecturePage from './pages/ArchitecturePage'
-import CareerPage from './pages/CareerPage'
-import TodoListPage from './pages/TodoListPage'
 import ChatWidget from './components/ChatWidget'
 import VisitorWidget from './components/VisitorWidget'
 import CommandPalette from './components/CommandPalette'
@@ -16,17 +12,24 @@ import './focus.css'
 import './analytics.css'
 
 const AnalyticsPage = lazy(() => import('./pages/AnalyticsPage'))
+const CaseStudyDetailPage = lazy(() => import('./pages/CaseStudyDetailPage'))
+const ArchitecturePage = lazy(() => import('./pages/ArchitecturePage'))
+const CareerPage = lazy(() => import('./pages/CareerPage'))
+const TodoListPage = lazy(() => import('./pages/TodoListPage'))
+
+const fallback = <div className="va-route-fallback" aria-busy="true" />
+const lz = (el) => <Suspense fallback={fallback}>{el}</Suspense>
 
 function App() {
   return (
     <BrowserRouter>
       <Routes>
         <Route path="/" element={<HomePage />} />
-        <Route path="/case-studies/:slug" element={<CaseStudyDetailPage />} />
-        <Route path="/architecture" element={<ArchitecturePage />} />
-        <Route path="/career" element={<CareerPage />} />
-        <Route path="/analytics" element={<Suspense fallback={<div className="va-route-fallback" aria-busy="true" />}><AnalyticsPage /></Suspense>} />
-        <Route path="/aakashtodolist" element={<TodoListPage />} />
+        <Route path="/case-studies/:slug" element={lz(<CaseStudyDetailPage />)} />
+        <Route path="/architecture" element={lz(<ArchitecturePage />)} />
+        <Route path="/career" element={lz(<CareerPage />)} />
+        <Route path="/analytics" element={lz(<AnalyticsPage />)} />
+        <Route path="/aakashtodolist" element={lz(<TodoListPage />)} />
       </Routes>
       <FocusMode />
       <ChatWidget />
