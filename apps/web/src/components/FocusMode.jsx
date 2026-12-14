@@ -260,6 +260,9 @@ export default function FocusMode() {
       if (cur.els.length === 1 && avail > 0) cur.els[0].style.maxHeight = `${Math.floor(avail / z)}px`
       st.scrollable = z <= 1 && natural * z > avail + 2
       cur.els.forEach(cue)
+      // the entrance animation briefly pushes cards below the fold: check again once it has settled so the "more below" fade is not left on
+      clearTimeout(st.cueTimer)
+      st.cueTimer = setTimeout(() => { cur.els.forEach(cue); st.cueTimer = setTimeout(() => cur.els.forEach(cue), 900) }, 700)
     }
     const scheduleFit = () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(fit) }
 

@@ -565,3 +565,17 @@ html[data-view="focus"][data-fs-ready] .cv-contact-chip{font-size:14px}
 html[data-view="focus"][data-fs-ready] .cv-entry-title{font-size:19px}
 html[data-view="focus"][data-fs-ready] .cv-entry-highlights li{font-size:15.5px;line-height:1.6}
 }
+
+/* footer shares the content container so its edges line up with the sections above */
+@media (min-width: 900px) {
+  html[data-view="focus"][data-fs-ready] .site-footer .foot-main,
+  html[data-view="focus"][data-fs-ready] .site-footer .foot-note { max-width: none; }
+}
+@media (min-width: 1360px) {
+  html[data-view="focus"][data-fs-ready] .site-footer .foot-main,
+  html[data-view="focus"][data-fs-ready] .site-footer .foot-note { max-width: 1200px; }
+}
+@media (min-width: 1700px) {
+  html[data-view="focus"][data-fs-ready] .site-footer .foot-main,
+  html[data-view="focus"][data-fs-ready] .site-footer .foot-note { max-width: 1360px; }
+}
