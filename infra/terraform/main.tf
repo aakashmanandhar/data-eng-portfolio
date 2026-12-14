@@ -9,6 +9,8 @@ terraform {
 
 provider "docker" {}
 
+# Every published port is bound to 127.0.0.1: the host nginx (and an SSH tunnel) reach the services, the internet does not.
+
 resource "docker_network" "portfolio_net" {
   name = "portfolio_net"
 }
@@ -40,6 +42,7 @@ resource "docker_container" "postgres" {
   ports {
     internal = 5432
     external = 5433
+    ip       = "127.0.0.1"
   }
 
   volumes {
@@ -76,11 +79,13 @@ resource "docker_container" "jenkins" {
   ports {
     internal = 8080
     external = 8080
+    ip       = "127.0.0.1"
   }
 
   ports {
     internal = 50000
     external = 50000
+    ip       = "127.0.0.1"
   }
 
   volumes {
@@ -130,6 +135,7 @@ resource "docker_container" "django" {
   ports {
     internal = 8000
     external = 8000
+    ip       = "127.0.0.1"
   }
 
   volumes {
@@ -163,6 +169,7 @@ resource "docker_container" "react" {
   ports {
     internal = 5173
     external = 5173
+    ip       = "127.0.0.1"
   }
 
 }
@@ -217,6 +224,7 @@ resource "docker_container" "airflow" {
   ports {
     internal = 8080
     external = 8081
+    ip       = "127.0.0.1"
   }
   volumes {
     host_path      = "${abspath(path.module)}/../../pipeline/airflow/dags"
