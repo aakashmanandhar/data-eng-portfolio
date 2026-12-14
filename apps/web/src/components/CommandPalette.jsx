@@ -77,8 +77,28 @@ export default function CommandPalette() {
     setQuery('')
     setActive(0)
     document.body.classList.add('cp-open')
+    const opener = document.activeElement
     const t = setTimeout(() => inputRef.current && inputRef.current.focus(), 30)
-    return () => { clearTimeout(t); document.body.classList.remove('cp-open') }
+    // Esc closes from anywhere in the dialog; Tab stays inside it (modal)
+    const onKey = (e) => {
+      if (e.key === 'Escape') { e.preventDefault(); setOpen(false); return }
+      if (e.key !== 'Tab') return
+      const panel = document.querySelector('.cp-panel')
+      if (!panel) return
+      const f = [...panel.querySelectorAll('input, button, [tabindex]:not([tabindex="-1"])')].filter((el) => !el.disabled && el.offsetParent !== null)
+      if (!f.length) return
+      const first = f[0], last = f[f.length - 1]
+      if (!panel.contains(document.activeElement)) { e.preventDefault(); first.focus() }
+      else if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus() }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus() }
+    }
+    document.addEventListener('keydown', onKey)
+    return () => {
+      clearTimeout(t)
+      document.removeEventListener('keydown', onKey)
+      document.body.classList.remove('cp-open')
+      if (opener && opener !== document.body && document.contains(opener) && opener.focus) opener.focus()
+    }
   }, [open])
 
   const results = useMemo(() => {

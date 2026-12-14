@@ -40,7 +40,7 @@ function CareerPage() {
   }
 
   return (
-    <div className="detail-page">
+    <main className="detail-page">
       <div className="cv-page-top-row">
         <Link to="/" className="back-link">← Back to portfolio</Link>
         <button
@@ -61,7 +61,7 @@ function CareerPage() {
       <CareerAbout profile={data?.profile} expertise={data?.expertise} achievements={data?.achievements} />
       <CareerStats data={data} />
       <CareerTimeline onDataLoaded={setData} />
-    </div>
+    </main>
   )
 }
 

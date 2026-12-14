@@ -363,6 +363,7 @@ function ChatWidget() {
     if (!isOpen) return undefined
     const onEsc = (e) => { if (e.key === 'Escape') setIsOpen(false) }
     document.addEventListener('keydown', onEsc)
+    const opener = document.activeElement
     const focusTimer = setTimeout(() => inputRef.current && inputRef.current.focus(), 80)
     const mobile = window.matchMedia && window.matchMedia('(max-width: 640px)').matches
     const prev = document.body.style.overflow
@@ -372,6 +373,7 @@ function ChatWidget() {
       document.body.classList.remove('chat-open')
       document.removeEventListener('keydown', onEsc)
       clearTimeout(focusTimer)
+      if (opener && opener !== document.body && document.contains(opener) && opener.focus) opener.focus()
       document.body.style.overflow = prev
     }
   }, [isOpen])
