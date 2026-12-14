@@ -151,7 +151,10 @@ function HomePage() {
     <>
       <SiteExtras />
       <nav className="nav">
-        <Link to="/" className="nav-logo" aria-label="Aakash Manandhar, home" title="Aakash Manandhar" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>
+        <Link to="/" className="nav-logo" aria-label="Aakash Manandhar, home" title="Aakash Manandhar" onClick={(e) => {
+          if (document.documentElement.hasAttribute('data-fs-ready')) { e.preventDefault(); window.dispatchEvent(new CustomEvent('focus-goto', { detail: { hash: '#root > .hx' } })) }
+          else window.scrollTo({ top: 0, behavior: 'smooth' })
+        }}>
           <img src="/favicon.svg" alt="" width="36" height="36" />
         </Link>
         <div className="nav-links">
