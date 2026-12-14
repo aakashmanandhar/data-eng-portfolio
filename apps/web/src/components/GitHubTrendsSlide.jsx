@@ -3,10 +3,6 @@ import { BarChart, Bar, LineChart, Line, XAxis, YAxis, Tooltip, ResponsiveContai
 
 const API_BASE = import.meta.env.VITE_API_BASE_URL || ''
 
-const COHORT_LABELS = {
-  ai: 'AI Data Engineering',
-  traditional: 'Traditional Data Engineering',
-}
 const COHORT_COLORS = {
   ai: '#8B5CF6',
   traditional: '#2563EB',
@@ -54,15 +50,7 @@ function GitHubTrendsSlide() {
   const [platforms, setPlatforms] = useState([])
   const [orgs, setOrgs] = useState([])
   const [forecast, setForecast] = useState([])
-  const [githubPipelineRuns, setGithubPipelineRuns] = useState([])
   const [cohortTrend, setCohortTrend] = useState([])
-
-  useEffect(() => {
-    fetch(`${API_BASE}/api/pipeline-runs/?pipeline=github_trends`)
-      .then((res) => res.json())
-      .then(setGithubPipelineRuns)
-      .catch((err) => console.error('Failed to load pipeline runs:', err))
-  }, [])
 
   useEffect(() => {
     fetch(`${API_BASE}/api/ai-adoption-forecast/`)
@@ -195,8 +183,6 @@ const buildForecastChartData = (trend, forecastData) => {
 
   const aiStars = aiRepos.reduce((sum, r) => sum + r.stars, 0)
   const traditionalStars = traditionalRepos.reduce((sum, r) => sum + r.stars, 0)
-  const aiLeadPct = traditionalStars > 0 ? Math.round(((aiStars - traditionalStars) / traditionalStars) * 100) : 0
-  const leader = aiStars >= traditionalStars ? 'ai' : 'traditional'
 
   const cohortChartData = [
     { cohort: 'ai', label: 'AI-Native', stars: aiStars },

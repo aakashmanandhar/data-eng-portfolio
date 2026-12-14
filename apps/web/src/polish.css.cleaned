@@ -1,0 +1,254 @@
+/* Design polish layer. Loaded after App.css so it can refine without touching it. */
+
+html{ scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html{ scroll-behavior: auto; } }
+
+::selection{ background: color-mix(in srgb, var(--accent1) 28%, transparent); }
+
+/* quiet ambient glow behind the whole site */
+body::before{
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(60% 46% at 88% -6%, color-mix(in srgb, var(--accent1) 13%, transparent), transparent 70%),
+    radial-gradient(48% 38% at 0% 6%, color-mix(in srgb, var(--accent2) 10%, transparent), transparent 70%);
+}
+
+h1, h2{ text-wrap: balance; }
+
+/* consistent keyboard focus (fields that sit inside their own focus ring keep just that ring) */
+a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible{
+  outline: 2px solid var(--accent1);
+  outline-offset: 2px;
+}
+.ca-input-wrap textarea:focus-visible, .cp-search input:focus-visible{ outline: none; }
+
+/* gentle lift on the proof-point tiles and the "now building" card */
+@media (hover: hover) {
+  .hs{ transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease; }
+  .hs:hover{ transform: translateY(-2px); border-color: color-mix(in srgb, var(--accent1) 45%, var(--border)); box-shadow: 0 10px 24px color-mix(in srgb, var(--accent1) 16%, transparent); }
+}
+
+/* floating widgets: back-to-top sits above the chat button, never over the visitor pill */
+.to-top{ left: auto; right: 29px; bottom: 90px; }
+/* while the "Ask about Aakash's work" hint is showing, tuck back-to-top beside the chat button instead of under the hint */
+body:has(.ca-hook) .to-top{ right: 188px; bottom: 29px; }
+@media (max-width: 640px) {
+  .to-top{ right: 21px; bottom: calc(80px + env(safe-area-inset-bottom)); }
+  body:has(.ca-hook) .to-top{ right: 80px; bottom: 21px; }
+  .visitor-widget-wrap{ bottom: calc(12px + env(safe-area-inset-bottom)); }
+}
+@media (max-width: 380px) {
+  /* no room beside the chat button on very small phones: hide it until the hint is dismissed */
+  body:has(.ca-hook) .to-top{ opacity: 0; pointer-events: none; }
+}
+
+/* ---------- nav search button ---------- */
+.nav-search{
+  display: inline-flex; align-items: center; gap: 8px;
+  height: 32px; padding: 0 10px; border-radius: 9px;
+  font: inherit; font-size: 12.5px; color: var(--muted);
+  background: var(--bg-alt); border: 1px solid var(--border); cursor: pointer;
+  transition: color 0.15s, border-color 0.15s;
+}
+.nav-search:hover{ color: var(--accent1); border-color: var(--accent1); }
+.nav-search kbd{ font: 600 10.5px/1 inherit; font-family: inherit; padding: 3px 5px; border-radius: 5px; border: 1px solid var(--border); background: var(--bg); color: var(--muted); }
+@media (max-width: 850px) { .nav-search .ns-text, .nav-search kbd{ display: none; } .nav-search{ width: 32px; padding: 0; justify-content: center; } }
+
+/* ---------- command palette ---------- */
+.cp-overlay{
+  position: fixed; inset: 0; z-index: 2000;
+  display: flex; justify-content: center; align-items: flex-start;
+  padding: 12vh 16px 16px;
+  background: rgba(8, 12, 24, 0.55);
+  -webkit-backdrop-filter: blur(5px); backdrop-filter: blur(5px);
+  animation: cp-fade 0.14s ease;
+}
+.cp-panel{
+  width: 100%; max-width: 580px; max-height: min(520px, 76vh);
+  display: flex; flex-direction: column; overflow: hidden;
+  background: var(--bg-alt); color: var(--text);
+  border: 1px solid var(--border); border-radius: 16px;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.35);
+  animation: cp-pop 0.16s ease;
+}
+.cp-search{ display: flex; align-items: center; gap: 10px; padding: 14px 16px; border-bottom: 1px solid var(--border); color: var(--muted); }
+.cp-search input{ flex: 1; min-width: 0; border: none; outline: none; background: transparent; color: var(--text); font: inherit; font-size: 15px; }
+.cp-search input::placeholder{ color: var(--muted); }
+.cp-search input:focus-visible{ outline: none; }
+.cp-esc, .cp-foot kbd{ font: 600 10.5px/1 inherit; font-family: inherit; padding: 3px 6px; border-radius: 5px; border: 1px solid var(--border); background: var(--bg); color: var(--muted); }
+.cp-list{ overflow-y: auto; padding: 6px 8px 8px; }
+.cp-group{ padding: 10px 10px 4px; font-size: 10.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.cp-item{
+  width: 100%; display: flex; align-items: center; gap: 10px;
+  padding: 9px 10px; border: none; border-radius: 10px; cursor: pointer;
+  background: transparent; color: var(--text); font: inherit; font-size: 14px; text-align: left;
+}
+.cp-item.on{ background: color-mix(in srgb, var(--accent1) 12%, transparent); }
+.cp-ico{ display: grid; place-items: center; width: 28px; height: 28px; border-radius: 8px; flex: none; color: var(--accent1); background: var(--bg); border: 1px solid var(--border); }
+.cp-item.on .cp-ico{ background: linear-gradient(120deg, var(--accent1), var(--accent2)); border-color: transparent; color: #fff; }
+.cp-label{ flex: none; max-width: 60%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
+.cp-hint{ flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12.5px; color: var(--muted); }
+.cp-go{ color: var(--muted); margin-left: auto; flex: none; }
+.cp-empty{ padding: 22px 12px; text-align: center; font-size: 13px; color: var(--muted); }
+.cp-foot{ display: flex; gap: 14px; align-items: center; padding: 9px 14px; border-top: 1px solid var(--border); font-size: 11.5px; color: var(--muted); }
+.cp-foot span{ display: inline-flex; align-items: center; gap: 4px; }
+.cp-foot-right{ margin-left: auto; }
+@media (max-width: 640px) {
+  .cp-overlay{ padding-top: calc(env(safe-area-inset-top) + 10vh); }
+  .cp-search input{ font-size: 16px; }
+  .cp-foot span:not(.cp-foot-right){ display: none; }
+  .cp-foot-right{ margin-left: 0; }
+}
+body.cp-open .visitor-widget-wrap, body.cp-open .to-top{ display: none; }
+@keyframes cp-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes cp-pop { from { opacity: 0; transform: translateY(-8px) scale(0.985); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .cp-overlay, .cp-panel{ animation: none; } }
+
+/* ---------- pipeline heartbeat ---------- */
+.hb{ max-width: 1100px; margin: 6px auto 8px; padding: 0 40px; }
+.hb-head{ display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px 12px; margin-bottom: 10px; }
+.hb-title{ display: inline-flex; align-items: center; gap: 6px; font-size: 11.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.hb-title svg{ color: var(--accent1); }
+.hb-title em{ font-style: normal; font-weight: 500; letter-spacing: 0; text-transform: none; opacity: 0.8; }
+.hb-overall{ display: inline-flex; align-items: center; gap: 7px; font-size: 12px; font-weight: 600; color: var(--muted); }
+.hb-overall i{ width: 8px; height: 8px; border-radius: 50%; background: var(--muted); }
+.hb-overall.ok{ color: var(--green); }
+.hb-overall.ok i{ background: var(--green); animation: hb-pulse 2.2s ease-out infinite; }
+.hb-overall.warn{ color: #D97706; }
+.hb-overall.warn i{ background: #D97706; }
+.hb-grid{ display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.hb-card{ padding: 11px 13px 12px; border: 1px solid var(--border); border-radius: 12px; background: var(--bg-alt); min-width: 0; }
+.hb-row{ display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 9px; }
+.hb-name{ display: inline-flex; align-items: center; gap: 7px; font-size: 12.5px; font-weight: 650; color: var(--text); min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hb-dot{ width: 7px; height: 7px; border-radius: 50%; flex: none; background: var(--muted); }
+.hb-card.ok .hb-dot{ background: var(--green); }
+.hb-card.bad .hb-dot{ background: #DC2626; }
+.hb-time{ font-size: 11px; color: var(--muted); white-space: nowrap; }
+.hb-bars{ display: flex; align-items: flex-end; gap: 3px; height: 20px; }
+.hb-bar{ flex: 1; min-width: 0; height: 100%; border-radius: 3px; background: var(--border); opacity: 0.9; }
+.hb-bar.ok{ background: var(--green); opacity: 0.85; }
+.hb-bar.bad{ background: #DC2626; }
+.hb-bar:last-child{ opacity: 1; box-shadow: 0 0 0 1.5px color-mix(in srgb, var(--bg-alt) 85%, transparent), 0 0 0 2.5px color-mix(in srgb, var(--accent1) 50%, transparent); }
+@keyframes hb-pulse { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--green) 55%, transparent); } 70%, 100% { box-shadow: 0 0 0 7px transparent; } }
+@media (max-width: 850px) { .hb{ padding: 0 24px; } .hb-grid{ grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 480px) { .hb{ padding: 0 16px; } .hb-grid{ gap: 8px; } .hb-card{ padding: 10px 11px 11px; } .hb-title em{ display: none; } }
+@media (prefers-reduced-motion: reduce) { .hb-overall.ok i{ animation: none; } }
+
+/* =====================================================================
+   Responsive & touch refinements
+   ===================================================================== */
+
+/* Touch-friendly hit areas for small controls (visuals stay the same size). */
+@media (max-width: 850px), (pointer: coarse) {
+  .nav-links a, .foot-links a{ display: inline-flex; align-items: center; min-height: 36px; }
+  .nav-links a:not(.nav-link-highlight){ padding-inline: 4px; }
+  .nav-links a.nav-active::after{ bottom: 3px; left: 4px; right: 4px; }
+  .nav-link-highlight{ min-height: 34px; }
+  .theme-toggle, .nav-search{ min-width: 36px; min-height: 36px; }
+  .platforms-trigger{ min-height: 36px; }
+  .back-link, .cv-contact-chip, .cd-btn.sm{ display: inline-flex; align-items: center; min-height: 36px; }
+  .ar-pr-card > button{ min-height: 36px; }
+  
+  .sx-empty button{ min-height: 34px; }
+  .carousel-caption button{ min-height: 34px; padding-inline: 10px; }
+  .carousel-dot{ position: relative; }
+  .carousel-dot::before{ content: ''; position: absolute; inset: -10px -4px; }
+}
+
+/* Tablet: keep the nav tidy and the proof-point tiles centred like on phones. */
+@media (min-width: 601px) and (max-width: 850px) {
+  .nav{ gap: 10px; padding-left: 20px; padding-right: 20px; }
+  .nav-logo{ margin-right: 4px; flex: none; }
+  .nav-links{ gap: 6px; font-size: 12.5px; flex-wrap: wrap; justify-content: flex-end; row-gap: 2px; }
+  .nav-links a:not(.nav-link-highlight){ padding-inline: 3px; }
+}
+@media (max-width: 850px) {
+  .hs{ align-items: center; justify-content: center; text-align: center; padding: 14px 8px; gap: 4px; }
+  .hs b{ font-size: 1.5rem; }
+  .hs span{ font-size: 0.76rem; line-height: 1.25; }
+}
+
+/* Phones: no stretched word gaps in the hero paragraph; readable chip text. */
+@media (max-width: 640px) {
+  
+  
+  .analytics-kicker{ font-size: 11px; }
+  .platforms-count{ font-size: 11px; }
+}
+
+/* Very small phones (iPhone SE / mini, 320-360px). */
+@media (max-width: 360px) {
+  .hero{ padding-left: 14px; padding-right: 14px; }
+  .hs b{ font-size: 1.4rem; }
+  .hb{ padding: 0 14px; }
+  .hb-name{ font-size: 12px; }
+  .cp-overlay{ padding-left: 10px; padding-right: 10px; }
+}
+
+/* Short landscape phones: the palette must stay usable above the keyboard. */
+@media (max-height: 500px) {
+  .cp-overlay{ padding-top: 12px; }
+  .cp-panel{ max-height: 88vh; }
+}
+
+/* Readable "status green" text on light backgrounds (the raw green is only ~3:1 on white). */
+.hb-overall.ok{ color: color-mix(in srgb, var(--green) 62%, var(--text)); }
+
+/* Architecture page: category-coloured labels and code chips keep their hue but stay readable in both modes. */
+.ar-model em, .ar-pr-card button{ color: color-mix(in srgb, var(--c) 62%, var(--text)); }
+.ar-tables code.dim{ color: color-mix(in srgb, var(--accent1) 70%, var(--text)); border-color: color-mix(in srgb, var(--accent1) 30%, var(--border)); }
+.ar-tables code.fact{ color: color-mix(in srgb, #B45309 55%, var(--text)); }
+
+/* White text on mid-tone accent fills is too faint in dark mode; use the page background colour instead. */
+[data-theme="dark"] .cv-download-btn{ color: var(--bg); }
+
+/* Small laptops and tablets in landscape (851-1120px): the nav now carries Search and the theme picker,
+   so tighten it instead of letting it run off the screen. */
+@media (min-width: 851px) and (max-width: 1120px) {
+  .nav{ padding: 16px 24px; gap: 12px; }
+  .nav-links{ gap: 14px; font-size: 13.5px; flex-wrap: wrap; justify-content: flex-end; row-gap: 4px; }
+  .nav-search .ns-text, .nav-search kbd{ display: none; }
+  .nav-search{ width: 34px; min-width: 34px; padding: 0; justify-content: center; }
+}
+
+/* ---------- spacing and alignment refinements ---------- */
+/* hero: three evenly spaced groups instead of a dead gap above the buttons (desktop two-column layout) */
+
+.hb{ margin: 10px auto 26px; }
+/* About and Contact sit side by side on wide screens, in the same 1020px column as everything else */
+@media (min-width: 851px) {
+  .about-contact{ max-width: 1100px; margin: 0 auto; padding: 0 40px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 56px; align-items: start; }
+  .about-contact > section{ max-width: none; margin: 0; padding: 40px 0; }
+  .about-contact .contact-form{ max-width: none; }
+  .about-contact .about-row p{ max-width: 520px; }
+}
+.site-footer .foot-main, .site-footer .foot-note{ max-width: 1020px; }
+@media (max-width: 850px) {
+  /* tablets and phones: links first, then one tidy row of icon buttons instead of an orphaned theme button */
+  .nav-links::after{ content: ''; order: 4; flex-basis: 100%; height: 0; }
+  .nav-links .nav-search, .nav-links .tp-wrap, .nav-links .theme-toggle{ order: 5; }
+}
+@media (max-width: 640px) { .nav-links{ justify-content: center; } }
+
+/* skip link: visible only while it has keyboard focus */
+.skip-link{ position: fixed; top: 10px; left: 10px; z-index: 10000; padding: 10px 16px; border-radius: 10px; font-size: 14px; font-weight: 700; text-decoration: none;
+  color: #fff; background: var(--accent1); box-shadow: 0 8px 24px rgba(0,0,0,.35); transform: translateY(-160%); transition: transform .2s ease; }
+.skip-link:focus, .skip-link:focus-visible{ transform: none; outline: 2px solid #fff; outline-offset: 2px; }
+
+/* 404 and error pages */
+.nf{ min-height: 100vh; display: grid; align-content: center; justify-items: center; gap: 14px; padding: 96px 24px; text-align: center; color: var(--text); }
+.nf-code{ font-size: clamp(88px, 18vw, 168px); line-height: 1; font-weight: 800; letter-spacing: -.04em;
+  background: linear-gradient(135deg, var(--accent1), var(--accent2)); -webkit-background-clip: text; background-clip: text; color: transparent; animation: nf-in .6s cubic-bezier(.2,.8,.2,1) backwards; }
+.nf h1{ margin: 0; font-size: clamp(24px, 4vw, 34px); }
+.nf p{ margin: 0; max-width: 460px; color: var(--muted); line-height: 1.6; }
+.nf-actions{ display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 12px; }
+.nf-btn{ display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px; border-radius: 12px; font: inherit; font-size: 14px; font-weight: 650; text-decoration: none; cursor: pointer;
+  color: var(--text); background: var(--bg-alt); border: 1px solid var(--border); transition: transform .2s ease, border-color .2s ease; }
+.nf-btn:hover{ transform: translateY(-2px); border-color: var(--accent1); }
+.nf-btn.primary{ color: #fff; background: var(--accent1); border-color: transparent; }
+@keyframes nf-in { from { opacity: 0; transform: translateY(14px) scale(.96); } }
+@media (prefers-reduced-motion: reduce) { .nf-code{ animation: none; } .nf-btn{ transition: none; } }

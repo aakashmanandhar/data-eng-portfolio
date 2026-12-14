@@ -7,7 +7,6 @@ import createGlobe from 'cobe'
  * Colours are read from the active theme, so palettes and dark mode just work. Falls back gracefully without WebGL.
  */
 const HOME = [51, 9]
-const reduced = () => typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
 const rgb = (hex, fb) => {
   const m = /^#?([\da-f]{2})([\da-f]{2})([\da-f]{2})$/i.exec((hex || '').trim())

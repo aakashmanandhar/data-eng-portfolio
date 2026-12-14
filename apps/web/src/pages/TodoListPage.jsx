@@ -6,7 +6,7 @@ import {
   Database, Zap, Activity, Scale, Save,
 } from 'lucide-react'
 import {
-  ResponsiveContainer, AreaChart, Area, LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip,
+  ResponsiveContainer, AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip,
   BarChart, Bar, Cell,
 } from 'recharts'
 import '../App.css'
@@ -32,7 +32,7 @@ function blockIcon(name) {
 async function apiFetch(path, token, options = {}) {
   const res = await fetch(`${API_BASE}/api${path}`, {
     ...options,
-    headers: { 'Content-Type': 'application/json', 'X-Todo-Token': token, ...(options.headers || {}) },
+    headers: { 'Content-Type': 'application/json', 'X-Todo-Token': token, ...options.headers },
   })
   if (res.status === 401 || res.status === 403) throw new Error('unauthorized')
   if (!res.ok) throw new Error(`request failed: ${res.status}`)
