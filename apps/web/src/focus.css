@@ -318,3 +318,7 @@ body.chat-open .fs-menu, body.cp-open .fs-menu, body.chat-open .fs-scrim, body.c
   html[data-view="focus"][data-fs-ready] .cv-skill-pill { font-size: 11.5px; }
   html[data-view="focus"][data-fs-ready] .cs-pill { font-size: 11px; }
 }
+
+/* the top bar of the inner pages lines up with the wider focus content */
+@media (min-width: 1360px) { html[data-view="focus"][data-fs-ready] .cd-bar-in { max-width: 1280px; } }
+@media (min-width: 1700px) { html[data-view="focus"][data-fs-ready] .cd-bar-in { max-width: 1440px; } }

@@ -239,8 +239,8 @@ export default function FocusMode() {
       let z = 1
       if (avail > 0 && natural > avail) z = Math.max(minZoom(), avail / natural)
       if (avail > 0 && natural < avail * 0.96 && maxZoomUp() > 1) {
-        // grow to fill the height; the width is divided by the zoom so the screen still ends exactly at the window edge
-        const apply = (v) => cur.els.forEach((e) => { e.style.zoom = String(v); e.style.width = `${100 / v}%` })
+        // grow to fill the height (CSS zoom already keeps width:100% at the window edge)
+        const apply = (v) => cur.els.forEach((e) => { e.style.zoom = String(v) })
         const visual = () => {
           root.setAttribute('data-fs-measure', '')
           let h = 0
