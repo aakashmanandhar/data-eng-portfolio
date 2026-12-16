@@ -5,7 +5,6 @@
 
 /* ---------------------------------------------------------------- floating card */
 .visitor-widget-wrap.vw{ width: auto; left: 20px; bottom: 20px; }
-@keyframes va-shimmer { to { background-position: -200% 0; } }
 @keyframes vw-ping { 0% { transform: scale(1); opacity: .55; } 80%, 100% { transform: scale(3.2); opacity: 0; } }
 
 /* live radar dot: solid core with an expanding ring */
@@ -101,7 +100,7 @@ html[data-theme="dark"] .vw-delta.down{ color: var(--color-warning); }
 .vw-hero, .vw-trend, .vw-tiles, .vw-list li{ animation: vw-rise .5s cubic-bezier(.2,.8,.2,1) backwards; animation-delay: calc(var(--i, 0) * 70ms + 90ms); }
 @keyframes vw-rise { from { opacity: 0; transform: translateY(8px); } }
 .vw-skel{ display: grid; gap: 10px; margin-top: 16px; }
-.vw-skel i{ height: 52px; border-radius: 14px; background: linear-gradient(90deg, var(--border), color-mix(in srgb, var(--border) 40%, transparent), var(--border)); background-size: 200% 100%; animation: va-shimmer 1.3s linear infinite; }
+.vw-skel i{ height: 52px; border-radius: 14px; background: var(--border); } /* shimmer: styles/motion.css */
 
 @media (max-width: 640px) {
   .visitor-widget-wrap.vw{ left: 12px; }
@@ -320,7 +319,7 @@ body:has(.va-page){ overflow-x: clip; }
 .va-error .va-btn{ margin-left: auto; }
 .va-btn{ display: inline-flex; align-items: center; gap: 7px; min-height: 40px; padding: 0 16px; font: inherit; font-size: 13.5px; font-weight: 650; color: var(--color-on-primary); border: 0; border-radius: 12px; cursor: pointer; background: linear-gradient(135deg, var(--accent1), var(--accent2)); }
 .va-skeleton{ padding: clamp(20px, 4vw, 44px) 0; }
-.va-skeleton i{ display: block; margin-bottom: 14px; border-radius: 14px; background: linear-gradient(90deg, var(--border), color-mix(in srgb, var(--border) 40%, transparent), var(--border)); background-size: 200% 100%; animation: va-shimmer 1.3s linear infinite; }
+.va-skeleton i{ display: block; margin-bottom: 14px; border-radius: 14px; background: var(--border); } /* shimmer: styles/motion.css */
 .va-skeleton .va-kpis i{ margin: 0; }
 
 /* ---------------------------------------------------------------- responsive */

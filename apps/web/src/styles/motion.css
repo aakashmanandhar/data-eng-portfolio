@@ -4,25 +4,24 @@
 /* ---------- 1. Hero entrance: the page's one orchestrated moment ----------
    Copy rises in sequence, the profile card follows. The headline only rises (no fade), so the largest
    text paints straight away and the LCP is not held back. Plays once per visit (HeroFlow sets data-hx-seen). */
-@keyframes hx-rise { from { opacity: 0; transform: translateY(14px); } }
-@keyframes hx-lift { from { transform: translateY(16px); } }
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes hx-rise { from { opacity: 0; transform: translateY(14px); } }
+  @keyframes hx-lift { from { transform: translateY(16px); } }
 
-html:not([data-hx-seen]) .hx-copy > *,
-html:not([data-hx-seen]) .hx-side > *,
-html:not([data-hx-seen]) .hx-flow {
-  animation: hx-rise var(--dur-4) var(--ease-out) both;
-}
-html:not([data-hx-seen]) .hx-copy > .hx-title { animation-name: hx-lift; }
-html:not([data-hx-seen]) .hx-copy > :nth-child(2) { animation-delay: calc(var(--stagger) * 1); }
-html:not([data-hx-seen]) .hx-copy > :nth-child(3) { animation-delay: calc(var(--stagger) * 2); }
-html:not([data-hx-seen]) .hx-copy > :nth-child(4) { animation-delay: calc(var(--stagger) * 3); }
-html:not([data-hx-seen]) .hx-copy > :nth-child(5) { animation-delay: calc(var(--stagger) * 4); }
-html:not([data-hx-seen]) .hx-copy > :nth-child(6) { animation-delay: calc(var(--stagger) * 5); }
-html:not([data-hx-seen]) .hx-side > :nth-child(1) { animation-delay: calc(var(--stagger) * 2); }
-html:not([data-hx-seen]) .hx-side > :nth-child(2) { animation-delay: calc(var(--stagger) * 4); }
-html:not([data-hx-seen]) .hx-flow { animation-delay: calc(var(--stagger) * 6); }
-@media (prefers-reduced-motion: reduce) {
-  html .hx-copy > *, html .hx-side > *, html .hx-flow { animation: none; }
+  html:not([data-hx-seen]) .hx-copy > *,
+  html:not([data-hx-seen]) .hx-side > *,
+  html:not([data-hx-seen]) .hx-flow {
+    animation: hx-rise var(--dur-4) var(--ease-out) both;
+  }
+  html:not([data-hx-seen]) .hx-copy > .hx-title { animation-name: hx-lift; }
+  html:not([data-hx-seen]) .hx-copy > :nth-child(2) { animation-delay: calc(var(--stagger) * 1); }
+  html:not([data-hx-seen]) .hx-copy > :nth-child(3) { animation-delay: calc(var(--stagger) * 2); }
+  html:not([data-hx-seen]) .hx-copy > :nth-child(4) { animation-delay: calc(var(--stagger) * 3); }
+  html:not([data-hx-seen]) .hx-copy > :nth-child(5) { animation-delay: calc(var(--stagger) * 4); }
+  html:not([data-hx-seen]) .hx-copy > :nth-child(6) { animation-delay: calc(var(--stagger) * 5); }
+  html:not([data-hx-seen]) .hx-side > :nth-child(1) { animation-delay: calc(var(--stagger) * 2); }
+  html:not([data-hx-seen]) .hx-side > :nth-child(2) { animation-delay: calc(var(--stagger) * 4); }
+  html:not([data-hx-seen]) .hx-flow { animation-delay: calc(var(--stagger) * 6); }
 }
 
 /* ---------- 2. Signature: data flowing out of the hero into the live analytics ---------- */
@@ -96,3 +95,19 @@ html:not([data-hx-seen]) .hx-flow { animation-delay: calc(var(--stagger) * 6); }
   0% { transform: scale(1); opacity: 0.55; }
   75%, 100% { transform: scale(2.8); opacity: 0; }
 }
+
+/* ---------- 5. Loading skeletons: a light sweep that moves (transform only) ---------- */
+.skel-box,
+.vw-skel i,
+.va-skeleton i { position: relative; overflow: hidden; }
+.skel-box::after,
+.vw-skel i::after,
+.va-skeleton i::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--color-text) 7%, transparent), transparent);
+  transform: translateX(-100%);
+  animation: skel-sweep 1.4s linear infinite;
+}
+@keyframes skel-sweep { to { transform: translateX(100%); } }

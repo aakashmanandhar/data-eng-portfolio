@@ -62,7 +62,7 @@ function Img({ src, alt, width, height }) {
   const zoom = useContext(ZoomContext)
   return (
     <img
-      src={src} alt={alt || ''} width={width} height={height} loading="lazy"
+      src={src} alt={alt || ''} width={width} height={height} loading="lazy" decoding="async"
       onClick={(e) => {
         const el = e.currentTarget
         if (el.closest('a') || el.naturalWidth < 200) return
@@ -221,7 +221,7 @@ function CaseStudyDetailPage() {
     return (
       <>
         {Bar}
-        <div className="cd-page">
+        <div className="cd-page" id="main-content" tabIndex={-1}>
           <i className="skel-box" style={{ height: 38, width: '70%' }} />
           <i className="skel-box" style={{ height: 18, width: '90%', marginTop: 14 }} />
           <i className="skel-box" style={{ height: 120, marginTop: 24 }} />
@@ -234,7 +234,7 @@ function CaseStudyDetailPage() {
     return (
       <>
         {Bar}
-        <div className="cd-page">
+        <div className="cd-page" id="main-content" tabIndex={-1}>
           <div className="sx-empty">
             <SearchX size={28} />
             <p>{error || 'Case study not found'}</p>
@@ -255,7 +255,7 @@ function CaseStudyDetailPage() {
   return (
     <ZoomContext.Provider value={setZoom}>
       {Bar}
-      <div className="cd-page">
+      <div className="cd-page" id="main-content" tabIndex={-1}>
         <header className="cd-hero">
           <div className="cd-eyebrow">Case study{cs.is_featured ? ' · Featured' : ''}</div>
           <h1>{cs.title}</h1>

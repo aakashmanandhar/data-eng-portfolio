@@ -124,6 +124,9 @@
 }
 .hx-chip:hover{ transform: translateY(-2px); border-color: color-mix(in srgb, var(--accent1) 50%, var(--border)); }
 .hx-chip img{ width: 55%; height: 55%; object-fit: contain; display: block; }
+/* if an icon fails to load, show the tool's first letters instead of a broken image */
+.hx-chip.is-broken img{ display: none; }
+.hx-chip.is-broken::after{ content: attr(data-initial); font-size: var(--fs-xs); font-weight: var(--fw-semibold); color: var(--color-muted); }
 @container (max-width: 290px) { .hx-tech{ grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 
 .hx-links{ display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; width: 100%; margin-top: 18px; }

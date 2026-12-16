@@ -13,7 +13,7 @@ function NotFound() {
     return () => { document.title = prev; m.remove() }
   }, [])
   return (
-    <main className="nf">
+    <main className="nf" id="main-content" tabIndex={-1}>
       <div className="nf-code" aria-hidden="true">404</div>
       <h1>This page doesn’t exist</h1>
       <p>The link may be old or mistyped. Here is where you can go from here.</p>

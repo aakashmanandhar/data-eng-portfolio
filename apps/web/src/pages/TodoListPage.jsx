@@ -70,7 +70,7 @@ function PasswordGate({ onUnlock }) {
   }
 
   return (
-    <div className="todo-gate-wrap">
+    <div className="todo-gate-wrap" id="main-content" tabIndex={-1}>
       <form className="todo-gate-card" onSubmit={submit}>
         <Lock size={22} className="todo-gate-icon" />
         <h2>Private</h2>
@@ -236,7 +236,7 @@ function TodoListPage() {
 
   if (loading && !today) {
     return (
-      <div className="detail-page todo-page">
+      <div className="detail-page todo-page" id="main-content" tabIndex={-1}>
         <div className="layer-pending">
           <span className="layer-pending-icon">✅</span>
           <div className="layer-pending-title">Loading your day…</div>
@@ -250,7 +250,7 @@ function TodoListPage() {
   const todayPct = todayTotal ? Math.round((todayDone / todayTotal) * 100) : 0
 
   return (
-    <div className="detail-page todo-page">
+    <div className="detail-page todo-page" id="main-content" tabIndex={-1}>
       <div className="cv-page-top-row">
         <Link to="/" className="back-link">← Back to portfolio</Link>
         <button className="todo-logout-btn" onClick={handleLogout}>

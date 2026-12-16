@@ -21,8 +21,8 @@ const CLOUD_ICONS = {
   GCP: '/icons/gcp.svg',
 }
 const PLATFORM_ICONS = {
-  Databricks: 'https://cdn.simpleicons.org/databricks/FF3621',
-  Snowflake: 'https://cdn.simpleicons.org/snowflake/29B5E8',
+  Databricks: '/icons/databricks.svg',
+  Snowflake: '/icons/snowflake.svg',
 }
 
 function EmptyChartState({ icon, title, subtitle }) {

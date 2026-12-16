@@ -40,10 +40,11 @@ function formatDuration(start, end) {
 
 function CompanyMark({ logoUrl, name, kind = 'company' }) {
   const FallbackIcon = kind === 'education' ? GraduationCap : Building
+  const [failed, setFailed] = useState(false) // a logo that fails to load falls back to the icon
   return (
     <div className="cv-mark-wrap">
-      {logoUrl
-        ? <img src={logoUrl} alt={name} className="cv-mark" />
+      {logoUrl && !failed
+        ? <img src={logoUrl} alt={name} className="cv-mark" width="40" height="40" loading="lazy" decoding="async" onError={() => setFailed(true)} />
         : <div className="cv-mark cv-mark-fallback"><FallbackIcon size={18} strokeWidth={2} /></div>}
     </div>
   )

@@ -177,7 +177,7 @@ export default function AnalyticsPage() {
         </div>
       </div>
 
-      <main className="va-page">
+      <main className="va-page" id="main-content" tabIndex={-1}>
         {error && !data && (
           <div className="va-error" role="alert">
             <Activity size={20} /><div><b>Analytics are unavailable right now.</b><p>The data service didn’t answer. Try again in a moment.</p></div>

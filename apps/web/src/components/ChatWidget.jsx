@@ -1,6 +1,5 @@
-import { useState, useEffect, useRef, useCallback } from 'react'
+import { useState, useEffect, useRef, useCallback, lazy, Suspense } from 'react'
 import { useLocation } from 'react-router-dom'
-import ReactMarkdown from 'react-markdown'
 import {
   Sparkles, X, ArrowUp, ArrowUpRight, RotateCcw, Maximize2, Minimize2, Copy, Check,
   Database, FileText, ChevronDown, ExternalLink, User, Layers, BarChart3, Newspaper,
@@ -9,6 +8,8 @@ import {
 import './ChatWidget.css'
 
 const API_BASE = import.meta.env.VITE_API_BASE_URL || ''
+// the markdown renderer loads with the first answer, not with every page
+const ReactMarkdown = lazy(() => import('react-markdown'))
 const STORAGE_KEY = 'ca-chat-v1'
 const HOOK_KEY = 'chat-hook-shown'
 const MAX_LEN = 500
@@ -218,7 +219,7 @@ function AssistantMessage({ msg, isLast, onFollowup, onRetry }) {
       <div className="ca-col">
         <div className="ca-bubble ca-bubble-bot">
           <div className="ca-md">
-            <ReactMarkdown components={markdownComponents}>{normalizeBullets(msg.text)}</ReactMarkdown>
+            <Suspense fallback={<p>{msg.text}</p>}><ReactMarkdown components={markdownComponents}>{normalizeBullets(msg.text)}</ReactMarkdown></Suspense>
           </div>
         </div>
 

@@ -1,19 +1,11 @@
 import '../App.css'
-import { useState, useEffect } from 'react'
+import { useState, useEffect, lazy, Suspense } from 'react'
 import { Link } from 'react-router-dom'
 import Carousel from '../components/Carousel'
-import SalaryTrendsSlide from '../components/SalaryTrendsSlide'
-import GitHubTrendsSlide from '../components/GitHubTrendsSlide'
-import GisAiMapSlide from '../components/GisAiMapSlide'
-import SoSurveySlide from '../components/SoSurveySlide'
-import OrgArchetypeSlide from '../components/OrgArchetypeSlide'
-import OssLandscapeSlide from '../components/OssLandscapeSlide'
-import NewsIntelligenceSlide from '../components/NewsIntelligenceSlide'
-import AIAgentPipelineSlide from '../components/AIAgentPipelineSlide'
 import SiteNav from '../components/SiteNav'
 import CaseStudiesShowcase from '../components/CaseStudiesShowcase'
 import AdrExplorer from '../components/AdrExplorer'
-import SiteExtras, { HeroStats } from '../components/SiteExtras'
+import SiteExtras, { HeroStats, SlideSkeleton } from '../components/SiteExtras'
 import PipelineHeartbeat from '../components/PipelineHeartbeat'
 import HeroFlow from '../components/HeroFlow'
 import PipelineLab from '../components/PipelineLab'
@@ -22,6 +14,17 @@ import { BarChart3, Sparkles, Newspaper, DollarSign, Globe2, Bot, MessageCircle,
 
 
 const API_BASE = import.meta.env.VITE_API_BASE_URL || ''
+
+// The carousel shows one slide at a time, so each slide (and its chart library) loads only when it is first shown.
+const SalaryTrendsSlide = lazy(() => import('../components/SalaryTrendsSlide'))
+const GitHubTrendsSlide = lazy(() => import('../components/GitHubTrendsSlide'))
+const GisAiMapSlide = lazy(() => import('../components/GisAiMapSlide'))
+const SoSurveySlide = lazy(() => import('../components/SoSurveySlide'))
+const OrgArchetypeSlide = lazy(() => import('../components/OrgArchetypeSlide'))
+const OssLandscapeSlide = lazy(() => import('../components/OssLandscapeSlide'))
+const NewsIntelligenceSlide = lazy(() => import('../components/NewsIntelligenceSlide'))
+const AIAgentPipelineSlide = lazy(() => import('../components/AIAgentPipelineSlide'))
+const slideFallback = <SlideSkeleton label="Loading view…" />
 
 function HomePage() {
   const [status, setStatus] = useState('active')
@@ -37,6 +40,15 @@ function HomePage() {
   const [headlineMain, setHeadlineMain] = useState('Architecting the data infrastructure behind reliable pipelines.')
   const [subtext, setSubtext] = useState('I build production-grade ETL/ELT pipelines, and I run a live end-to-end pipeline.')
   const [activeSlide, setActiveSlide] = useState(0)
+  // slides (and their chart libraries) start loading once the carousel is near the screen, not during the first paint
+  const [slidesNear, setSlidesNear] = useState(() => !('IntersectionObserver' in window))
+  useEffect(() => {
+    const el = document.querySelector('.carousel')
+    if (!el || !('IntersectionObserver' in window)) return undefined
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setSlidesNear(true); io.disconnect() } }, { rootMargin: '800px 0px' })
+    io.observe(el)
+    return () => io.disconnect()
+  }, [])
   const [pipelineRuns, setPipelineRuns] = useState([])
   const [githubPipelineRuns, setGithubPipelineRuns] = useState([])
   const [salaryPipelineRuns, setSalaryPipelineRuns] = useState([])
@@ -136,7 +148,7 @@ function HomePage() {
       <SiteExtras />
       <SiteNav />
 
-      <header className="hx">
+      <header className="hx" id="main-content" tabIndex={-1}>
         <div className="hx-bg" aria-hidden="true" />
         <div className="hx-inner">
           <div className="hx-copy">
@@ -181,7 +193,7 @@ function HomePage() {
             <div className="hx-card">
               <div className="hx-ava">
                 {profilePhoto ? (
-                  <img src={profilePhoto} alt="Aakash Manandhar" className="hx-photo" />
+                  <img src={profilePhoto} alt="Aakash Manandhar" className="hx-photo" width="124" height="124" decoding="async" fetchPriority="high" />
                 ) : (
                   <div className="hx-photo hx-initials">AM</div>
                 )}
@@ -192,11 +204,11 @@ function HomePage() {
               <div className="hx-tech" role="list" aria-label="Core tools">
                 {[
                   ['/icons/python.svg', 'Python'], ['/icons/sql.svg', 'PostgreSQL'], ['/icons/azure.svg', 'Microsoft Azure'],
-                  ['/icons/fabric.svg', 'Microsoft Fabric'], ['/icons/dbt.png', 'dbt'], ['https://cdn.simpleicons.org/databricks/FF3621', 'Databricks'],
-                  ['/icons/gcp.svg', 'Google Cloud'], ['https://cdn.simpleicons.org/terraform/844FBA', 'Terraform'], ['https://cdn.simpleicons.org/docker/2496ED', 'Docker'],
-                  ['/icons/airflow.svg', 'Apache Airflow'], ['https://cdn.simpleicons.org/snowflake/29B5E8', 'Snowflake'], ['https://cdn.simpleicons.org/apachespark/E25A1C', 'PySpark (Apache Spark)'],
+                  ['/icons/fabric.svg', 'Microsoft Fabric'], ['/icons/dbt.webp', 'dbt'], ['/icons/databricks.svg', 'Databricks'],
+                  ['/icons/gcp.svg', 'Google Cloud'], ['/icons/terraform.svg', 'Terraform'], ['/icons/docker.svg', 'Docker'],
+                  ['/icons/airflow.svg', 'Apache Airflow'], ['/icons/snowflake.svg', 'Snowflake'], ['/icons/apachespark.svg', 'PySpark (Apache Spark)'],
                 ].map(([src, name]) => (
-                  <span key={name} className="hx-chip" role="listitem" title={name}><img src={src} alt={name} width="22" height="22" loading="lazy" /></span>
+                  <span key={name} className="hx-chip" role="listitem" title={name} data-initial={name.slice(0, 2)}><img src={src} alt={name} width="22" height="22" loading="lazy" decoding="async" onError={(e) => e.currentTarget.parentElement.classList.add('is-broken')} /></span>
                 ))}
               </div>
               <div className="hx-links">
@@ -268,14 +280,14 @@ function HomePage() {
         onSlideChange={setActiveSlide}
         slides={[
           
-          <SalaryTrendsSlide key="salary-trends" />,
-          <GitHubTrendsSlide key="github-trends" />,
-          <GisAiMapSlide key="gis-ai-map" />,
-          <SoSurveySlide key="so-survey" />,
-          <OrgArchetypeSlide key="org-archetype" />,
-          <OssLandscapeSlide key="oss-landscape" />,
-          <NewsIntelligenceSlide key="news-intelligence" />,
-          <AIAgentPipelineSlide key="ai-agent-pipeline" />,
+          slidesNear ? <Suspense key="salary-trends" fallback={slideFallback}><SalaryTrendsSlide /></Suspense> : <SlideSkeleton key="salary-trends" label="Loading view…" />,
+          slidesNear ? <Suspense key="github-trends" fallback={slideFallback}><GitHubTrendsSlide /></Suspense> : <SlideSkeleton key="github-trends" label="Loading view…" />,
+          slidesNear ? <Suspense key="gis-ai-map" fallback={slideFallback}><GisAiMapSlide /></Suspense> : <SlideSkeleton key="gis-ai-map" label="Loading view…" />,
+          slidesNear ? <Suspense key="so-survey" fallback={slideFallback}><SoSurveySlide /></Suspense> : <SlideSkeleton key="so-survey" label="Loading view…" />,
+          slidesNear ? <Suspense key="org-archetype" fallback={slideFallback}><OrgArchetypeSlide /></Suspense> : <SlideSkeleton key="org-archetype" label="Loading view…" />,
+          slidesNear ? <Suspense key="oss-landscape" fallback={slideFallback}><OssLandscapeSlide /></Suspense> : <SlideSkeleton key="oss-landscape" label="Loading view…" />,
+          slidesNear ? <Suspense key="news-intelligence" fallback={slideFallback}><NewsIntelligenceSlide /></Suspense> : <SlideSkeleton key="news-intelligence" label="Loading view…" />,
+          slidesNear ? <Suspense key="ai-agent-pipeline" fallback={slideFallback}><AIAgentPipelineSlide /></Suspense> : <SlideSkeleton key="ai-agent-pipeline" label="Loading view…" />,
         ]}
       />
 

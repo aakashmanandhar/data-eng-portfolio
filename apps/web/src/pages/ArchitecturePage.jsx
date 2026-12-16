@@ -165,7 +165,7 @@ function ArchitecturePage() {
         </div>
       </nav>
 
-      <main className="ar-page">
+      <main className="ar-page" id="main-content" tabIndex={-1}>
         <section className="ar-hero">
           <div className="ar-eyebrow"><Sparkles size={13} /> Platform architecture</div>
           <h1>How this site works</h1>

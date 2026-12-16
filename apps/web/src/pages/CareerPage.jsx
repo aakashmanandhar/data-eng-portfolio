@@ -40,7 +40,7 @@ function CareerPage() {
   }
 
   return (
-    <main className="detail-page">
+    <main className="detail-page" id="main-content" tabIndex={-1}>
       <div className="cv-page-top-row">
         <Link to="/" className="back-link">← Back to portfolio</Link>
         <button

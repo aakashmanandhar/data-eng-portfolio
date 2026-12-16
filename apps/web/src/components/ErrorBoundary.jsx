@@ -8,7 +8,7 @@ class ErrorBoundary extends Component {
   render() {
     if (!this.state.failed) return this.props.children
     return (
-      <main className="nf">
+      <main className="nf" id="main-content" tabIndex={-1}>
         <div className="nf-code" aria-hidden="true">!</div>
         <h1>Something went wrong</h1>
         <p>This part of the page failed to load. Reloading usually fixes it.</p>

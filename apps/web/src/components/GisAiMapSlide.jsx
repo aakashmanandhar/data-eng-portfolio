@@ -1,7 +1,6 @@
 import { useState, useEffect, useMemo } from 'react'
 import { Globe2, Wrench, Target, TrendingUp, Briefcase, Info, X, MapPin, ChevronDown, Sparkles, Github } from 'lucide-react'
 import Globe, { prepareFeatures } from './Globe'
-import 'leaflet/dist/leaflet.css'
 import { COUNTRY_NAMES } from '../utils/countryNames'
 const API_BASE = import.meta.env.VITE_API_BASE_URL || ''
 

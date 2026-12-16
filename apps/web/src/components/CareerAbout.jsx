@@ -19,7 +19,7 @@ function CareerAbout({ profile, expertise, achievements }) {
       <div className="cv-about-header">
         <div className="cv-about-photo-wrap">
           {hasHeadshot ? (
-            <img src={profile.headshot} alt={STATIC_CONTACT.name} className="cv-about-photo" />
+            <img src={profile.headshot} alt={STATIC_CONTACT.name} className="cv-about-photo" decoding="async" />
           ) : (
             <div className="cv-about-photo cv-about-photo-fallback">
               {STATIC_CONTACT.name.split(' ').map(n => n[0]).join('')}
