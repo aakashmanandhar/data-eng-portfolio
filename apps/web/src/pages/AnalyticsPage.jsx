@@ -6,7 +6,7 @@ import {
 } from 'lucide-react'
 import '../App.css'
 import '../analytics.css'
-import ThemePicker from '../components/ThemePicker'
+import { useTheme, toggleTheme } from '../theme'
 import ViewToggle from '../components/ViewToggle'
 import GlobeView from '../components/analytics/Globe'
 import { BarList, Donut, Heatmap, Sparkline, TrendChart, fmtDur, fmtInt } from '../components/analytics/charts'
@@ -127,16 +127,11 @@ const COLLECTED = ['Country (from the edge)', 'Device class and referrer host', 
 const NOT_COLLECTED = ['IP address', 'Exact location, name or email', 'Cross-site tracking or ad cookies', 'Anything from the private to-do page']
 
 export default function AnalyticsPage() {
-  const [theme, setTheme] = useState(() => localStorage.getItem('theme') || (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'))
+  const theme = useTheme()
   const [data, setData] = useState(null)
   const [error, setError] = useState(false)
   const [spin, setSpin] = useState(() => !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches))
   const [loadedAt, setLoadedAt] = useState(null)
-
-  useEffect(() => {
-    document.documentElement.setAttribute('data-theme', theme)
-    try { localStorage.setItem('theme', theme) } catch { /* private mode */ }
-  }, [theme])
 
   useEffect(() => {
     window.scrollTo(0, 0)
@@ -173,9 +168,8 @@ export default function AnalyticsPage() {
           <Link to="/" className="cd-back"><ArrowLeft size={15} /> <span>Portfolio</span></Link>
           <span className="cd-bar-title">Visitor analytics</span>
           <div className="cd-bar-actions">
-            <ThemePicker variant="bar" />
             <ViewToggle variant="bar" />
-            <button type="button" className="cd-icon" onClick={() => setTheme(theme === 'light' ? 'dark' : 'light')}
+            <button type="button" className="cd-icon" onClick={toggleTheme}
               aria-label={theme === 'light' ? 'Switch to dark mode' : 'Switch to light mode'}>
               {theme === 'light' ? <Moon size={16} /> : <Sun size={16} />}
             </button>

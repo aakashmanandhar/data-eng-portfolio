@@ -91,7 +91,7 @@ html[data-theme="dark"] .vw-delta.down{ color: #fbbf24; }
 @keyframes vw-grow { from { transform: scaleX(0); } }
 .vw-list b{ text-align: right; font-weight: 800; font-variant-numeric: tabular-nums; }
 
-.vw-cta{ display: flex; align-items: center; gap: 8px; margin-top: 16px; padding: 11px 14px; border-radius: 14px; font-size: 13px; font-weight: 700; color: #fff;
+.vw-cta{ display: flex; align-items: center; gap: 8px; margin-top: 16px; padding: 11px 14px; border-radius: 14px; font-size: 13px; font-weight: 700; color: var(--color-on-primary);
   background: linear-gradient(135deg, color-mix(in srgb, var(--accent1) 92%, #000), color-mix(in srgb, var(--accent2) 80%, var(--accent1)));
   box-shadow: 0 10px 22px -12px color-mix(in srgb, var(--accent1) 80%, transparent); transition: transform .2s ease, filter .2s ease; }
 .vw-cta svg:last-child{ margin-left: auto; transition: transform .2s ease; }
@@ -138,7 +138,7 @@ body:has(.va-page){ overflow-x: clip; }
 .va-live b{ font-variant-numeric: tabular-nums; }
 .va-live-dot{ width: 8px; height: 8px; border-radius: 50%; background: #22c55e; animation: va-pulse 2s infinite; flex: none; }
 .va-live-cc{ display: inline-flex; gap: 4px; }
-.va-live-cc i, .va-chips li i, .va-cc{ font-style: normal; font-size: 10.5px; font-weight: 700; letter-spacing: 0.04em; padding: 2px 7px; border-radius: 999px; color: #fff; background: linear-gradient(135deg, var(--accent1), var(--accent2)); }
+.va-live-cc i, .va-chips li i, .va-cc{ font-style: normal; font-size: 10.5px; font-weight: 700; letter-spacing: 0.04em; padding: 2px 7px; border-radius: 999px; color: var(--color-on-primary); background: linear-gradient(135deg, var(--accent1), var(--accent2)); }
 .va-live small{ color: var(--muted); font-size: 12px; }
 
 .va-kpis{ display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 24px; }
@@ -148,7 +148,7 @@ body:has(.va-page){ overflow-x: clip; }
 .va-kpi > header{ display: flex; align-items: center; gap: 8px; font-size: 12.5px; font-weight: 600; color: var(--muted); min-width: 0; }
 .va-kpi > header > span:nth-child(2){ white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
 .va-kpi > header .va-delta{ margin-left: auto; }
-.va-kpi-ic{ display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 9px; flex: none; color: #fff; background: linear-gradient(135deg, var(--accent1), var(--accent2)); }
+.va-kpi-ic{ display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 9px; flex: none; color: var(--color-on-primary); background: linear-gradient(135deg, var(--accent1), var(--accent2)); }
 .va-kpi-v{ margin-top: 10px; font-size: clamp(1.7rem, 3vw, 2.15rem); line-height: 1; font-weight: 800; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
 .va-kpi-v small{ margin-left: 2px; font-size: 0.55em; font-weight: 700; color: var(--muted); }
 .va-kpi > p{ margin: 7px 0 0; font-size: 12.5px; line-height: 1.4; color: var(--muted); }
@@ -302,7 +302,7 @@ body:has(.va-page){ overflow-x: clip; }
 .va-steps{ list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; counter-reset: s; }
 .va-steps li{ position: relative; padding: 16px; background: var(--bg-alt); border: 1px solid var(--border); border-radius: 18px; }
 .va-steps li:not(:last-child)::after{ content: ''; position: absolute; top: 33px; right: -13px; width: 14px; height: 2px; background: linear-gradient(90deg, var(--accent1), var(--accent2)); opacity: 0.7; }
-.va-step-ic{ display: inline-grid; place-items: center; width: 36px; height: 36px; border-radius: 11px; color: #fff; background: linear-gradient(135deg, var(--accent1), var(--accent2)); }
+.va-step-ic{ display: inline-grid; place-items: center; width: 36px; height: 36px; border-radius: 11px; color: var(--color-on-primary); background: linear-gradient(135deg, var(--accent1), var(--accent2)); }
 .va-steps b{ display: flex; align-items: center; gap: 8px; margin-top: 12px; font-size: 14.5px; }
 .va-steps b em{ font-style: normal; font-size: 11px; font-weight: 700; color: var(--muted); padding: 1px 7px; border: 1px solid var(--border); border-radius: 99px; }
 .va-steps p{ margin: 7px 0 0; font-size: 12.5px; line-height: 1.55; color: var(--muted); }
@@ -319,7 +319,7 @@ body:has(.va-page){ overflow-x: clip; }
 .va-error{ display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin: 40px 0; padding: 20px; border: 1px solid var(--border); border-radius: 18px; background: var(--bg-alt); }
 .va-error p{ margin: 3px 0 0; font-size: 13px; color: var(--muted); }
 .va-error .va-btn{ margin-left: auto; }
-.va-btn{ display: inline-flex; align-items: center; gap: 7px; min-height: 40px; padding: 0 16px; font: inherit; font-size: 13.5px; font-weight: 650; color: #fff; border: 0; border-radius: 12px; cursor: pointer; background: linear-gradient(135deg, var(--accent1), var(--accent2)); }
+.va-btn{ display: inline-flex; align-items: center; gap: 7px; min-height: 40px; padding: 0 16px; font: inherit; font-size: 13.5px; font-weight: 650; color: var(--color-on-primary); border: 0; border-radius: 12px; cursor: pointer; background: linear-gradient(135deg, var(--accent1), var(--accent2)); }
 .va-skeleton{ padding: clamp(20px, 4vw, 44px) 0; }
 .va-skeleton i{ display: block; margin-bottom: 14px; border-radius: 14px; background: linear-gradient(90deg, var(--border), color-mix(in srgb, var(--border) 40%, transparent), var(--border)); background-size: 200% 100%; animation: va-shimmer 1.3s linear infinite; }
 .va-skeleton .va-kpis i{ margin: 0; }

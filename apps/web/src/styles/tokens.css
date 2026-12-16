@@ -1,0 +1,140 @@
+/* Design tokens: the single source for colour, type, spacing, layout, radius, depth and motion.
+   Dark is the default; [data-theme="light"] overrides only what differs.
+   Every text/background pair used below meets WCAG AA (ratios noted where they matter). */
+
+:root {
+  color-scheme: dark;
+
+  /* Grey ramp: 10 cool neutrals, light to dark */
+  --gray-0: #F7F8FA;
+  --gray-1: #EEF0F4;
+  --gray-2: #DDE1E8;
+  --gray-3: #C2C8D3;
+  --gray-4: #A3ACBC;
+  --gray-5: #7D8798;
+  --gray-6: #525B6B;
+  --gray-7: #2A3242;
+  --gray-8: #151B26;
+  --gray-9: #0E121A;
+
+  /* Semantic colour, dark theme */
+  --color-bg: var(--gray-9);
+  --color-surface: var(--gray-8);
+  --color-raised: #1C2330;
+  --color-text: #E8ECF3;            /* 15.8:1 on bg */
+  --color-muted: var(--gray-4);     /* 8.2:1 on bg, 6.9:1 on raised */
+  --color-line: var(--gray-7);
+  --color-primary: #8C9BFF;         /* indigo, 7.4:1 on bg */
+  --color-on-primary: var(--gray-9);/* 7.4:1 on primary */
+  --color-primary-2: #7385F5;       /* deeper indigo for gradients and hovers, 5.7:1 on bg */
+  --color-secondary: #F2B35B;       /* amber, live/signal states only, 10.2:1 on bg */
+  --color-success: #4ADE80;
+  --color-warning: var(--color-secondary);
+  --color-danger: #F87171;
+  --color-focus: var(--color-primary);
+
+  /* Type */
+  --font-sans: "Schibsted Grotesk Variable", "Schibsted Grotesk", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --fs-xs: 0.8125rem;                                    /* 13px */
+  --fs-sm: clamp(0.875rem, 0.85rem + 0.1vw, 0.9375rem);  /* 14 to 15 */
+  --fs-base: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);    /* 16 to 17 */
+  --fs-lg: clamp(1.125rem, 1.05rem + 0.35vw, 1.25rem);   /* 18 to 20 */
+  --fs-xl: clamp(1.375rem, 1.2rem + 0.8vw, 1.75rem);     /* 22 to 28 */
+  --fs-2xl: clamp(1.75rem, 1.4rem + 1.6vw, 2.5rem);      /* 28 to 40 */
+  --fs-3xl: clamp(2.25rem, 1.6rem + 3vw, 3.75rem);       /* 36 to 60 */
+  --fs-display: clamp(2.5rem, 1.6rem + 4.4vw, 4.75rem);  /* 40 to 76 */
+  --lh-tight: 1.1;
+  --lh-snug: 1.25;
+  --lh-body: 1.6;
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-semibold: 600;
+  --fw-bold: 700;
+  --measure: 65ch;
+
+  /* Spacing: 4px base */
+  --space-1: 0.25rem;  /* 4 */
+  --space-2: 0.5rem;   /* 8 */
+  --space-3: 0.75rem;  /* 12 */
+  --space-4: 1rem;     /* 16 */
+  --space-5: 1.5rem;   /* 24 */
+  --space-6: 2rem;     /* 32 */
+  --space-7: 3rem;     /* 48 */
+  --space-8: 4rem;     /* 64 */
+  --space-9: 6rem;     /* 96 */
+  --space-10: 8rem;    /* 128 */
+  --space-section: clamp(4rem, 2.5rem + 6vw, 8rem);
+  --gutter: clamp(1rem, 0.5rem + 2.5vw, 2.5rem);
+
+  /* Layout. Breakpoints for reference (media queries cannot read variables):
+     sm 480px, md 768px, lg 1024px, xl 1280px, 2xl 1536px */
+  --container: 77.5rem; /* 1240px */
+  --tap: 44px;
+
+  /* Radius */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-full: 999px;
+
+  /* Depth */
+  --shadow-1: 0 1px 2px rgb(0 0 0 / 0.3);
+  --shadow-2: 0 8px 24px -8px rgb(0 0 0 / 0.45);
+  --shadow-3: 0 24px 56px -16px rgb(0 0 0 / 0.55);
+  --z-base: 0;
+  --z-raised: 10;
+  --z-sticky: 100;
+  --z-overlay: 200;
+  --z-modal: 300;
+  --z-toast: 400;
+
+  /* Motion */
+  --dur-1: 150ms;
+  --dur-2: 220ms;
+  --dur-3: 450ms;
+  --dur-4: 650ms;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --stagger: 60ms;
+
+  /* Legacy names used across the existing stylesheets. They now point at the tokens,
+     so the whole site picks up the new palette before each section is restyled. */
+  --bg: var(--color-bg);
+  --bg-alt: var(--color-surface);
+  --text: var(--color-text);
+  --text-secondary: var(--color-muted);
+  --muted: var(--color-muted);
+  --border: var(--color-line);
+  --accent1: var(--color-primary);
+  --accent2: var(--color-primary-2); /* was the gradient partner; amber stays reserved for live/signal */
+  --green: var(--color-success);
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+  --color-bg: var(--gray-0);
+  --color-surface: #FFFFFF;
+  --color-raised: var(--gray-1);
+  --color-text: #121722;            /* 16.9:1 on bg */
+  --color-muted: var(--gray-6);     /* 6.4:1 on bg */
+  --color-line: var(--gray-2);
+  --color-primary: #3346D3;         /* 6.7:1 on bg */
+  --color-on-primary: #FFFFFF;      /* 7.1:1 on primary */
+  --color-primary-2: #4A5BDD;       /* 5.2:1 on bg */
+  --color-secondary: #9A5800;       /* 5.2:1 on bg */
+  --color-success: #15803D;
+  --color-danger: #B91C1C;
+  --shadow-1: 0 1px 2px rgb(18 23 34 / 0.06);
+  --shadow-2: 0 8px 24px -10px rgb(18 23 34 / 0.18);
+  --shadow-3: 0 24px 56px -18px rgb(18 23 34 / 0.25);
+}
+
+/* One place for reduced motion: every animation and transition becomes instant. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

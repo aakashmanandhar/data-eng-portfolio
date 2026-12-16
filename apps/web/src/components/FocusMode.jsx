@@ -383,7 +383,7 @@ export default function FocusMode() {
     const onWheel = (e) => {
       if (!ready() || overlayOpen() || typing(e.target)) return
       if (Math.abs(e.deltaY) < 24 || Math.abs(e.deltaY) < Math.abs(e.deltaX)) return
-      if (e.target.closest && e.target.closest('.ca-panel, .cp-overlay, .platforms-panel, .tp-pop')) return
+      if (e.target.closest && e.target.closest('.ca-panel, .cp-overlay, .platforms-panel')) return
       const now = Date.now()
       if (now - st.lastNav < 700) return
       for (let n = e.target; n && n !== document.body; n = n.parentElement) {
@@ -419,7 +419,7 @@ export default function FocusMode() {
         }
         return
       }
-      if (target.closest && target.closest('.platforms-panel, .tp-pop, input, textarea, [data-fs-noswipe]')) return
+      if (target.closest && target.closest('.platforms-panel, input, textarea, [data-fs-noswipe]')) return
       for (let n = target; n && n !== document.body; n = n.parentElement) {
         if (n.nodeType === 1 && /(auto|scroll)/.test(getComputedStyle(n).overflowX) && n.scrollWidth > n.clientWidth + 1) return
       }

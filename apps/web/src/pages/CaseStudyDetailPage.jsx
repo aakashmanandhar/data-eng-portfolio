@@ -10,7 +10,7 @@ import {
   X, ListTree, Moon, Sun, Compass, Layers, Target, SearchX,
 } from 'lucide-react'
 import '../App.css'
-import ThemePicker from '../components/ThemePicker'
+import { useTheme, toggleTheme } from '../theme'
 import ViewToggle from '../components/ViewToggle'
 
 const API_BASE = import.meta.env.VITE_API_BASE_URL || ''
@@ -106,7 +106,7 @@ function CaseStudyDetailPage() {
   const [all, setAll] = useState([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState(null)
-  const [theme, setTheme] = useState(() => localStorage.getItem('theme') || (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'))
+  const theme = useTheme()
   const [zoom, setZoom] = useState(null)
   const [toc, setToc] = useState([])
   const [active, setActive] = useState('')
@@ -114,11 +114,6 @@ function CaseStudyDetailPage() {
   const [copied, setCopied] = useState(false)
   const bar = useRef(null)
   const bodyRef = useRef(null)
-
-  useEffect(() => {
-    document.documentElement.setAttribute('data-theme', theme)
-    try { localStorage.setItem('theme', theme) } catch { /* private mode */ }
-  }, [theme])
 
   useEffect(() => {
     setLoading(true)
@@ -211,9 +206,8 @@ function CaseStudyDetailPage() {
               <Download size={14} /> <span>PDF</span>
             </a>
           )}
-          <ThemePicker variant="bar" />
             <ViewToggle variant="bar" />
-          <button type="button" className="cd-icon" onClick={() => setTheme(theme === 'light' ? 'dark' : 'light')}
+          <button type="button" className="cd-icon" onClick={toggleTheme}
             aria-label={theme === 'light' ? 'Switch to dark mode' : 'Switch to light mode'}>
             {theme === 'light' ? <Moon size={16} /> : <Sun size={16} />}
           </button>

@@ -1,11 +1,11 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
-import { PALETTES, setPalette } from '../theme'
+import { toggleTheme } from '../theme'
 import { setView } from '../view'
 import { Maximize2, Rows3, Globe2 } from 'lucide-react'
 import {
   Search, CornerDownLeft, Home, Layers, Briefcase, FolderGit2, FileText, User, Mail, Sparkles,
-  FlaskConical, Sun, Moon, Palette, Github, Linkedin, BarChart3, ArrowUpRight,
+  FlaskConical, Sun, Moon, Github, Linkedin, BarChart3, ArrowUpRight,
 } from 'lucide-react'
 
 const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '')
@@ -30,7 +30,6 @@ const ITEMS = [
   })),
   { id: 'ask', group: 'Actions', label: 'Ask the AI assistant', hint: 'career, site or live data', icon: Sparkles, kind: 'action', run: 'ask' },
   { id: 'theme', group: 'Actions', label: 'Toggle light / dark theme', icon: Sun, kind: 'action', run: 'theme', kw: 'dark light mode appearance' },
-  ...PALETTES.map((p) => ({ id: `pal-${p.id}`, group: 'Appearance', label: `Theme: ${p.name}`, hint: p.note, icon: Palette, kind: 'action', run: 'palette', palette: p.id, kw: 'colour color theme palette appearance' })),
   { id: 'view-focus', group: 'Appearance', label: 'View: Focus (one screen at a time)', hint: 'no page scrolling', icon: Maximize2, kind: 'action', run: 'view', view: 'focus', kw: 'view focus presentation fullscreen no scroll screens' },
   { id: 'view-classic', group: 'Appearance', label: 'View: Classic (scrolling pages)', hint: 'the normal layout', icon: Rows3, kind: 'action', run: 'view', view: 'classic', kw: 'view classic scroll normal' },
   { id: 'gh', group: 'Links', label: 'GitHub', hint: 'aakashmanandhar', icon: Github, kind: 'external', url: 'https://github.com/aakashmanandhar' },
@@ -134,12 +133,7 @@ export default function CommandPalette() {
     } else if (item.kind === 'external') {
       window.open(item.url, '_blank', 'noopener,noreferrer')
     } else if (item.run === 'theme') {
-      const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'
-      document.documentElement.setAttribute('data-theme', next)
-      try { localStorage.setItem('theme', next) } catch { /* ignore */ }
-      window.dispatchEvent(new Event('theme-sync'))
-    } else if (item.run === 'palette') {
-      setPalette(item.palette)
+      toggleTheme()
     } else if (item.run === 'view') {
       setView(item.view)
     } else if (item.run === 'ask') {

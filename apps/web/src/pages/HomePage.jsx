@@ -15,7 +15,7 @@ import CaseStudiesShowcase from '../components/CaseStudiesShowcase'
 import AdrExplorer from '../components/AdrExplorer'
 import SiteExtras, { HeroStats } from '../components/SiteExtras'
 import PipelineHeartbeat from '../components/PipelineHeartbeat'
-import ThemePicker from '../components/ThemePicker'
+import { useTheme, toggleTheme } from '../theme'
 import ViewToggle from '../components/ViewToggle'
 import PipelineLab from '../components/PipelineLab'
 import { ArrowRight as HxArrow, ChevronDown as HxChevron } from 'lucide-react'
@@ -37,7 +37,7 @@ function HomePage() {
   const [profilePhoto, setProfilePhoto] = useState(null)
   const [headlineMain, setHeadlineMain] = useState('Architecting the data infrastructure behind reliable pipelines.')
   const [subtext, setSubtext] = useState('I build production-grade ETL/ELT pipelines, and I run a live end-to-end pipeline.')
-  const [theme, setTheme] = useState(() => localStorage.getItem('theme') || (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'))
+  const theme = useTheme()
   const [activeSlide, setActiveSlide] = useState(0)
   const [pipelineRuns, setPipelineRuns] = useState([])
   const [githubPipelineRuns, setGithubPipelineRuns] = useState([])
@@ -78,20 +78,6 @@ function HomePage() {
       .then((res) => res.json())
       .then(setPipelineRuns)
       .catch(() => {})
-  }, [])
-
-  useEffect(() => {
-    document.documentElement.setAttribute('data-theme', theme)
-    localStorage.setItem('theme', theme)
-  }, [theme])
-
-  const toggleTheme = () => setTheme(theme === 'light' ? 'dark' : 'light')
-
-  // the command palette can switch the theme too
-  useEffect(() => {
-    const sync = () => { const t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark') setTheme(t) }
-    window.addEventListener('theme-sync', sync)
-    return () => window.removeEventListener('theme-sync', sync)
   }, [])
 
   useEffect(() => {
@@ -167,7 +153,6 @@ function HomePage() {
           <a href="#about">About</a>
           <a href="#contact">Contact</a>
           <button className="nav-search" onClick={() => window.dispatchEvent(new Event('open-palette'))} aria-label="Search the site (Command K)" title="Search · Ctrl/⌘ K"><Search size={14} /><span className="ns-text">Search</span><kbd>⌘K</kbd></button>
-          <ThemePicker />
           <button className="theme-toggle" onClick={toggleTheme} aria-label={theme === 'light' ? 'Switch to dark mode' : 'Switch to light mode'} title={theme === 'light' ? 'Dark mode' : 'Light mode'}>{theme === 'light' ? <Moon size={16} /> : <Sun size={16} />}</button>
           <ViewToggle />
         </div>

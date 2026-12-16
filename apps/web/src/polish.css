@@ -89,7 +89,7 @@ body:has(.ca-hook) .to-top{ right: 188px; bottom: 29px; }
 }
 .cp-item.on{ background: color-mix(in srgb, var(--accent1) 12%, transparent); }
 .cp-ico{ display: grid; place-items: center; width: 28px; height: 28px; border-radius: 8px; flex: none; color: var(--accent1); background: var(--bg); border: 1px solid var(--border); }
-.cp-item.on .cp-ico{ background: linear-gradient(120deg, var(--accent1), var(--accent2)); border-color: transparent; color: #fff; }
+.cp-item.on .cp-ico{ background: linear-gradient(120deg, var(--accent1), var(--accent2)); border-color: transparent; color: var(--color-on-primary); }
 .cp-label{ flex: none; max-width: 60%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
 .cp-hint{ flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12.5px; color: var(--muted); }
 .cp-go{ color: var(--muted); margin-left: auto; flex: none; }
@@ -230,13 +230,13 @@ body.cp-open .visitor-widget-wrap, body.cp-open .to-top{ display: none; }
 @media (max-width: 850px) {
   /* tablets and phones: links first, then one tidy row of icon buttons instead of an orphaned theme button */
   .nav-links::after{ content: ''; order: 4; flex-basis: 100%; height: 0; }
-  .nav-links .nav-search, .nav-links .tp-wrap, .nav-links .theme-toggle{ order: 5; }
+  .nav-links .nav-search, .nav-links .theme-toggle{ order: 5; }
 }
 @media (max-width: 640px) { .nav-links{ justify-content: center; } }
 
 /* skip link: visible only while it has keyboard focus */
 .skip-link{ position: fixed; top: 10px; left: 10px; z-index: 10000; padding: 10px 16px; border-radius: 10px; font-size: 14px; font-weight: 700; text-decoration: none;
-  color: #fff; background: var(--accent1); box-shadow: 0 8px 24px rgba(0,0,0,.35); transform: translateY(-160%); transition: transform .2s ease; }
+  color: var(--color-on-primary); background: var(--accent1); box-shadow: 0 8px 24px rgba(0,0,0,.35); transform: translateY(-160%); transition: transform .2s ease; }
 .skip-link:focus, .skip-link:focus-visible{ transform: none; outline: 2px solid #fff; outline-offset: 2px; }
 
 /* 404 and error pages */
@@ -249,6 +249,6 @@ body.cp-open .visitor-widget-wrap, body.cp-open .to-top{ display: none; }
 .nf-btn{ display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px; border-radius: 12px; font: inherit; font-size: 14px; font-weight: 650; text-decoration: none; cursor: pointer;
   color: var(--text); background: var(--bg-alt); border: 1px solid var(--border); transition: transform .2s ease, border-color .2s ease; }
 .nf-btn:hover{ transform: translateY(-2px); border-color: var(--accent1); }
-.nf-btn.primary{ color: #fff; background: var(--accent1); border-color: transparent; }
+.nf-btn.primary{ color: var(--color-on-primary); background: var(--accent1); border-color: transparent; }
 @keyframes nf-in { from { opacity: 0; transform: translateY(14px) scale(.96); } }
 @media (prefers-reduced-motion: reduce) { .nf-code{ animation: none; } .nf-btn{ transition: none; } }

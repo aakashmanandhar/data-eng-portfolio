@@ -1,22 +1,8 @@
-:root {
-  --bg: #F7F9FC;
-  --bg-alt: #FFFFFF;
-  --text: #131A2B;
-  --muted: #586579;
-  --accent1: #2563EB;
-  --accent2: #06B6D4;
-  --border: #E5EAF2;
-  --green: #16A34A;
-}
-[data-theme="dark"] {
-  --bg: #0B1220;
-  --bg-alt: #111A2C;
-  --text: #EAF1FB;
-  --muted: #8B97AC;
-  --border: #223049;
-  --accent1: #5B8DEF;
-  --accent2: #22D3EE;
-}
+/* Fonts are self-hosted from npm (no third-party request). The variable file covers weights 400-900. */
+@import "@fontsource-variable/schibsted-grotesk/wght.css";
+@import "@fontsource/ibm-plex-mono/400.css";
+@import "@fontsource/ibm-plex-mono/500.css";
+@import "./styles/tokens.css";
 
 * {
   box-sizing: border-box;
@@ -24,8 +10,34 @@
   padding: 0;
 }
 
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
 body {
-  background: var(--bg);
-  color: var(--text);
-  font-family: -apple-system, "Segoe UI", Roboto, sans-serif;
-  transition: background 0.2s, color 0.2s;}
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  font-size: var(--fs-base);
+  line-height: var(--lh-body);
+  font-optical-sizing: auto;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  transition: background-color var(--dur-2) var(--ease-out), color var(--dur-2) var(--ease-out);
+}
+
+code, kbd, pre, samp {
+  font-family: var(--font-mono);
+}
+
+::selection {
+  background: color-mix(in srgb, var(--color-primary) 30%, transparent);
+  color: var(--color-text);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}

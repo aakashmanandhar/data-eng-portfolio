@@ -8,7 +8,7 @@ import {
   SECTIONS, STATS, FLOW, GROUPS, PIPELINES, MODEL_CATS, ML_MODELS, CAT_META, PRINCIPLES, STACK
 } from './archData'
 import '../App.css'
-import ThemePicker from '../components/ThemePicker'
+import { useTheme, toggleTheme } from '../theme'
 import ViewToggle from '../components/ViewToggle'
 
 const REPO_URL = 'https://github.com/aakashmanandhar/data-eng-portfolio'
@@ -45,7 +45,7 @@ function SectionHead({ id, eyebrow, title, sub, right }) {
 }
 
 function ArchitecturePage() {
-  const [theme, setTheme] = useState(() => localStorage.getItem('theme') || (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'))
+  const theme = useTheme()
   const [scrolled, setScrolled] = useState(false)
   const [activeSec, setActiveSec] = useState('')
   const [flowIdx, setFlowIdx] = useState(0)
@@ -58,11 +58,6 @@ function ArchitecturePage() {
   const [openP, setOpenP] = useState({})
   const progress = useRef(null)
   const flowRef = useRef(null)
-
-  useEffect(() => {
-    document.documentElement.setAttribute('data-theme', theme)
-    try { localStorage.setItem('theme', theme) } catch { /* private mode */ }
-  }, [theme])
 
   useEffect(() => {
     window.scrollTo(0, 0)
@@ -152,9 +147,8 @@ function ArchitecturePage() {
           <span className="cd-bar-title">How this site works</span>
           <div className="cd-bar-actions">
             <a className="cd-btn sm" href={REPO_URL} target="_blank" rel="noopener noreferrer"><Github size={14} /> <span>Source</span></a>
-            <ThemePicker variant="bar" />
             <ViewToggle variant="bar" />
-            <button type="button" className="cd-icon" onClick={() => setTheme(theme === 'light' ? 'dark' : 'light')}
+            <button type="button" className="cd-icon" onClick={toggleTheme}
               aria-label={theme === 'light' ? 'Switch to dark mode' : 'Switch to light mode'}>
               {theme === 'light' ? <Moon size={16} /> : <Sun size={16} />}
             </button>
