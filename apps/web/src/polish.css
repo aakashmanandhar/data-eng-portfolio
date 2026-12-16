@@ -109,7 +109,7 @@ body.cp-open .visitor-widget-wrap, body.cp-open .to-top{ display: none; }
 @media (prefers-reduced-motion: reduce) { .cp-overlay, .cp-panel{ animation: none; } }
 
 /* ---------- pipeline heartbeat ---------- */
-.hb{ max-width: 1100px; margin: 6px auto 8px; padding: 0 40px; }
+.hb{ max-width: var(--container-outer); margin: 6px auto 8px; padding: 0 var(--gutter); }
 .hb-head{ display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px 12px; margin-bottom: 10px; }
 .hb-title{ display: inline-flex; align-items: center; gap: 6px; font-size: 11.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
 .hb-title svg{ color: var(--accent1); }
@@ -134,8 +134,8 @@ body.cp-open .visitor-widget-wrap, body.cp-open .to-top{ display: none; }
 .hb-bar.bad{ background: #DC2626; }
 .hb-bar:last-child{ opacity: 1; box-shadow: 0 0 0 1.5px color-mix(in srgb, var(--bg-alt) 85%, transparent), 0 0 0 2.5px color-mix(in srgb, var(--accent1) 50%, transparent); }
 @keyframes hb-pulse { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--green) 55%, transparent); } 70%, 100% { box-shadow: 0 0 0 7px transparent; } }
-@media (max-width: 850px) { .hb{ padding: 0 24px; } .hb-grid{ grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 480px) { .hb{ padding: 0 16px; } .hb-grid{ gap: 8px; } .hb-card{ padding: 10px 11px 11px; } .hb-title em{ display: none; } }
+@media (max-width: 850px) { .hb-grid{ grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 480px) { .hb-grid{ gap: 8px; } .hb-card{ padding: 10px 11px 11px; } .hb-title em{ display: none; } }
 @media (prefers-reduced-motion: reduce) { .hb-overall.ok i{ animation: none; } }
 
 /* =====================================================================
@@ -161,7 +161,7 @@ body.cp-open .visitor-widget-wrap, body.cp-open .to-top{ display: none; }
 
 /* Tablet: keep the nav tidy and the proof-point tiles centred like on phones. */
 @media (min-width: 601px) and (max-width: 850px) {
-  .nav{ gap: 10px; padding-left: 20px; padding-right: 20px; }
+  .nav{ gap: 10px; }
   .nav-logo{ margin-right: 4px; flex: none; }
   .nav-links{ gap: 6px; font-size: 12.5px; flex-wrap: wrap; justify-content: flex-end; row-gap: 2px; }
   .nav-links a:not(.nav-link-highlight){ padding-inline: 3px; }
@@ -184,7 +184,6 @@ body.cp-open .visitor-widget-wrap, body.cp-open .to-top{ display: none; }
 @media (max-width: 360px) {
   .hero{ padding-left: 14px; padding-right: 14px; }
   .hs b{ font-size: 1.4rem; }
-  .hb{ padding: 0 14px; }
   .hb-name{ font-size: 12px; }
   .cp-overlay{ padding-left: 10px; padding-right: 10px; }
 }
@@ -209,7 +208,7 @@ body.cp-open .visitor-widget-wrap, body.cp-open .to-top{ display: none; }
 /* Small laptops and tablets in landscape (851-1120px): the nav now carries Search and the theme picker,
    so tighten it instead of letting it run off the screen. */
 @media (min-width: 851px) and (max-width: 1120px) {
-  .nav{ padding: 16px 24px; gap: 12px; }
+  .nav{ padding-block: 16px; gap: 12px; }
   .nav-links{ gap: 14px; font-size: 13.5px; flex-wrap: wrap; justify-content: flex-end; row-gap: 4px; }
   .nav-search .ns-text, .nav-search kbd{ display: none; }
   .nav-search{ width: 34px; min-width: 34px; padding: 0; justify-content: center; }
@@ -219,14 +218,14 @@ body.cp-open .visitor-widget-wrap, body.cp-open .to-top{ display: none; }
 /* hero: three evenly spaced groups instead of a dead gap above the buttons (desktop two-column layout) */
 
 .hb{ margin: 10px auto 26px; }
-/* About and Contact sit side by side on wide screens, in the same 1020px column as everything else */
+/* About and Contact sit side by side on wide screens, in the same container as everything else */
 @media (min-width: 851px) {
-  .about-contact{ max-width: 1100px; margin: 0 auto; padding: 0 40px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 56px; align-items: start; }
+  .about-contact{ max-width: var(--container-outer); margin: 0 auto; padding: 0 var(--gutter); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 56px; align-items: start; }
   .about-contact > section{ max-width: none; margin: 0; padding: 40px 0; }
   .about-contact .contact-form{ max-width: none; }
   .about-contact .about-row p{ max-width: 520px; }
 }
-.site-footer .foot-main, .site-footer .foot-note{ max-width: 1020px; }
+.site-footer .foot-main, .site-footer .foot-note{ max-width: none; }
 @media (max-width: 850px) {
   /* tablets and phones: links first, then one tidy row of icon buttons instead of an orphaned theme button */
   .nav-links::after{ content: ''; order: 4; flex-basis: 100%; height: 0; }

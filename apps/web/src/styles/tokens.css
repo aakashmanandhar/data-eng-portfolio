@@ -69,7 +69,9 @@
 
   /* Layout. Breakpoints for reference (media queries cannot read variables):
      sm 480px, md 768px, lg 1024px, xl 1280px, 2xl 1536px */
-  --container: 77.5rem; /* 1240px */
+  --container: 77.5rem; /* 1240px of content */
+  --container-outer: calc(var(--container) + 2 * var(--gutter)); /* a capped block: content plus its gutters */
+  --container-pad: max(var(--gutter), calc((100% - var(--container)) / 2)); /* inline padding for full-width bars */
   --tap: 44px;
 
   /* Radius */

@@ -150,7 +150,7 @@ body.chat-open .fs-dock, body.cp-open .fs-dock{ display: none; }
 
 /* phones + tablets: row 1 = logo left, tools right; row 2 = three equal links spanning the full width */
 @media (max-width: 850px) {
-  html[data-view="focus"][data-fs-ready] .nav{ display: flex; flex-flow: row wrap; align-items: center; justify-content: flex-start; gap: 8px; padding: 10px 14px 10px; }
+  html[data-view="focus"][data-fs-ready] .nav{ display: flex; flex-flow: row wrap; align-items: center; justify-content: flex-start; gap: 8px; padding: 10px var(--container-pad); }
   html[data-view="focus"][data-fs-ready] .nav-links{ display: contents; }
   html[data-view="focus"][data-fs-ready] .nav-logo{ order: 0; margin-right: auto; }
   html[data-view="focus"][data-fs-ready] .nav .nav-search,
@@ -204,27 +204,7 @@ html[data-view="focus"][data-fs-ready] [data-fs-active] [data-fs-i]{ animation: 
   .fs-progress i{ transition: none; }
 }
 
-/* wide windows: use the room instead of leaving wide gutters */
-@media (min-width: 1360px) {
-  html[data-view="focus"][data-fs-ready] .lx,
-  html[data-view="focus"][data-fs-ready] .carousel,
-  html[data-view="focus"][data-fs-ready] .pl,
-  html[data-view="focus"][data-fs-ready] .case-studies-section,
-  html[data-view="focus"][data-fs-ready] .adr-section,
-  html[data-view="focus"][data-fs-ready] .about-contact,
-  html[data-view="focus"][data-fs-ready] .ar-page,
-  html[data-view="focus"][data-fs-ready] .hx-inner{ max-width: 1280px; }
-}
-@media (min-width: 1700px) {
-  html[data-view="focus"][data-fs-ready] .lx,
-  html[data-view="focus"][data-fs-ready] .carousel,
-  html[data-view="focus"][data-fs-ready] .pl,
-  html[data-view="focus"][data-fs-ready] .case-studies-section,
-  html[data-view="focus"][data-fs-ready] .adr-section,
-  html[data-view="focus"][data-fs-ready] .about-contact,
-  html[data-view="focus"][data-fs-ready] .ar-page,
-  html[data-view="focus"][data-fs-ready] .hx-inner{ max-width: 1440px; }
-}
+/* wide windows: focus view uses the same container as the classic site (tokens.css), so no width overrides here */
 
 /* visitor analytics shortcut: the mirror of the Ask AI button, shown where the floating visitor pill is hidden */
 .fs-vis{ display: none; }
@@ -516,16 +496,4 @@ html[data-view="focus"][data-fs-ready] .cv-entry-title{font-size:19px}
 html[data-view="focus"][data-fs-ready] .cv-entry-highlights li{font-size:15.5px;line-height:1.6}
 }
 
-/* footer shares the content container so its edges line up with the sections above */
-@media (min-width: 900px) {
-  html[data-view="focus"][data-fs-ready] .site-footer .foot-main,
-  html[data-view="focus"][data-fs-ready] .site-footer .foot-note{ max-width: none; }
-}
-@media (min-width: 1360px) {
-  html[data-view="focus"][data-fs-ready] .site-footer .foot-main,
-  html[data-view="focus"][data-fs-ready] .site-footer .foot-note{ max-width: 1200px; }
-}
-@media (min-width: 1700px) {
-  html[data-view="focus"][data-fs-ready] .site-footer .foot-main,
-  html[data-view="focus"][data-fs-ready] .site-footer .foot-note{ max-width: 1360px; }
-}
+/* the footer shares the content container through tokens.css, so it needs no focus-specific widths */

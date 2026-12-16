@@ -118,7 +118,7 @@ html[data-theme="dark"] .vw-delta.down{ color: #fbbf24; }
 
 /* ---------------------------------------------------------------- page shell */
 body:has(.va-page){ overflow-x: clip; }
-.va-page{ max-width: 1160px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 40px) 72px; color: var(--text); }
+.va-page{ max-width: var(--container-outer); margin: 0 auto; padding: 0 var(--gutter) 72px; color: var(--text); }
 .va-eyebrow{ display: inline-flex; align-items: center; gap: 7px; font-size: 12px; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: color-mix(in srgb, var(--accent1) 85%, var(--text)); }
 
 .va-hero{ position: relative; isolation: isolate; padding: clamp(20px, 4vw, 44px) 0 clamp(8px, 2vw, 20px); }
