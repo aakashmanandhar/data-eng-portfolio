@@ -1,0 +1,123 @@
+/* Sections and surfaces: the space between sections, section headings, and the card family.
+   Loaded after every other stylesheet (App.jsx), so these shared rules win over the older one-off values. */
+
+:root { --section-y: clamp(3.5rem, 2.25rem + 4vw, 6rem); }
+
+/* ---------- 1. Rhythm: each home section starts one --section-y below the one before ---------- */
+.lx { padding-top: var(--section-y); }
+.pl { margin: 0 auto; padding-top: var(--section-y); }
+.case-studies-section,
+.adr-section,
+.about-section,
+.contact-section { padding-top: var(--section-y); padding-bottom: 0; }
+@media (min-width: 851px) {
+  .about-contact > section { padding: var(--section-y) 0 0; }
+}
+.site-footer { margin-top: var(--section-y); }
+
+/* ---------- 2. Section headings: one title size and one lede style everywhere ---------- */
+.section-title,
+.lx-title h2,
+.pl-head h2 {
+  margin: 0;
+  font-size: var(--fs-2xl);
+  line-height: var(--lh-tight);
+  letter-spacing: -0.02em;
+  font-weight: var(--fw-bold);
+  color: var(--color-text);
+  text-wrap: balance;
+}
+.lx-title h2,
+.pl-head h2 { margin-top: var(--space-3); }
+.lx-title p,
+.pl-head p,
+.sx-sub {
+  max-width: 60ch;
+  margin: var(--space-3) 0 0;
+  font-size: var(--fs-base);
+  line-height: var(--lh-body);
+  color: var(--color-muted);
+  text-wrap: pretty;
+}
+.pl-head,
+.sx-head { margin-bottom: var(--space-6); }
+.about-section > .section-title,
+.contact-section > .section-title { margin-bottom: var(--space-5); }
+.about-row p { max-width: 60ch; font-size: var(--fs-base); line-height: var(--lh-body); }
+
+/* ---------- 3. Card family: two radius tiers ---------- */
+/* panels group content */
+.hx-card,
+.hx-stats,
+.pl-panel,
+.gx-card,
+.adx-card,
+.cs-card,
+.cs-hero { border-radius: var(--radius-lg); }
+/* tiles and controls sit inside panels or act on them */
+.hb-card,
+.salary-kpi-tile,
+.agent-kpi-tile,
+.gx-kpi,
+.lx-tab,
+.hx-chip,
+.hx-btn,
+.hx-links a { border-radius: var(--radius-md); }
+
+/* interactive cards lift on hover, on devices that can hover */
+.cs-card,
+.cs-hero,
+.lx-tab,
+.hx-btn,
+.hx-chip {
+  transition:
+    transform var(--dur-2) var(--ease-out),
+    box-shadow var(--dur-2) var(--ease-out),
+    border-color var(--dur-2) var(--ease-out),
+    background-color var(--dur-2) var(--ease-out);
+}
+@media (hover: hover) {
+  .cs-card:hover,
+  .cs-hero:hover { transform: translateY(-2px); box-shadow: var(--shadow-2); }
+}
+@media (hover: none) {
+  .cs-card:hover, .cs-hero:hover, .lx-tab:hover, .hx-btn:hover, .hx-chip:hover { transform: none; box-shadow: none; }
+}
+
+/* ---------- 4. Contact form: 44px+ fields, 16px text (no zoom on iOS), visible focus ---------- */
+.contact-form { gap: var(--space-3); }
+.contact-form input,
+.contact-form textarea {
+  min-height: var(--tap);
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+  font-size: max(16px, var(--fs-base));
+  transition: border-color var(--dur-1) var(--ease-out), box-shadow var(--dur-1) var(--ease-out);
+}
+.contact-form textarea { min-height: 128px; resize: vertical; }
+.contact-form input::placeholder,
+.contact-form textarea::placeholder { color: var(--color-muted); opacity: 1; }
+.contact-form input:hover,
+.contact-form textarea:hover { border-color: color-mix(in srgb, var(--color-primary) 35%, var(--color-line)); }
+.contact-form input:focus-visible,
+.contact-form textarea:focus-visible {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-primary) 28%, transparent);
+}
+.contact-form button {
+  min-height: 48px;
+  border-radius: var(--radius-md);
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  font-size: var(--fs-base);
+  font-weight: var(--fw-semibold);
+  transition: background-color var(--dur-1) var(--ease-out);
+}
+.contact-form button:hover { background: color-mix(in srgb, var(--color-primary) 88%, var(--color-text)); }
+.contact-form button:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.contact-form button:disabled { opacity: 0.6; cursor: progress; }

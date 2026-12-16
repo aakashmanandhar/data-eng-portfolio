@@ -7,7 +7,7 @@
 
 /* White text sits on this gradient in both themes, so it is a fixed pair of
    colours (not the theme accents, which turn light in dark mode). */
-.ca-fab, .ca-bubble-user, .ca-send{ --ca-grad: linear-gradient(120deg, #2563EB, #0E7490); }
+.ca-fab, .ca-bubble-user, .ca-send{ --ca-grad: linear-gradient(120deg, var(--color-primary-2), #0E7490); }
 
 /* ---------- floating button + nudge ---------- */
 .ca-fab{
@@ -27,10 +27,10 @@
   font: 600 14px/1 inherit;
   font-family: inherit;
   cursor: pointer;
-  box-shadow: 0 10px 28px rgba(37, 99, 235, 0.4);
+  box-shadow: 0 10px 28px color-mix(in srgb, var(--color-primary) 40%, transparent);
   transition: transform 0.18s ease, box-shadow 0.18s ease;
 }
-.ca-fab:hover{ transform: translateY(-2px); box-shadow: 0 14px 34px rgba(37, 99, 235, 0.5); }
+.ca-fab:hover{ transform: translateY(-2px); box-shadow: 0 14px 34px color-mix(in srgb, var(--color-primary) 50%, transparent); }
 .ca-fab:focus-visible{ outline: 3px solid var(--accent2); outline-offset: 3px; }
 /* phones: stepped aside while the hero's Talk to Assistant button is visible (ChatWidget.jsx) */
 .ca-fab, .ca-hook{ transition: opacity var(--dur-2) var(--ease-out), transform var(--dur-2) var(--ease-out), box-shadow var(--dur-2) var(--ease-out), visibility 0s linear 0s; }
@@ -157,7 +157,7 @@
 /* ---------- welcome ---------- */
 .ca-welcome{ display: flex; flex-direction: column; gap: 16px; animation: ca-rise 0.3s ease both; }
 .ca-hero{ text-align: center; padding: 6px 8px 0; }
-.ca-hero-mark{ border-radius: 15px; box-shadow: 0 10px 26px rgba(37, 99, 235, 0.3); }
+.ca-hero-mark{ border-radius: 15px; box-shadow: 0 10px 26px color-mix(in srgb, var(--color-primary) 30%, transparent); }
 .ca-hero h2{ margin: 12px 0 5px; font-size: 18px; font-weight: 750; letter-spacing: -0.02em; }
 .ca-hero p{ margin: 0 auto; max-width: 330px; font-size: 13px; line-height: 1.5; color: var(--muted); }
 
@@ -238,8 +238,8 @@
 }
 .ca-bubble-error{
   padding: 11px 14px;
-  background: rgba(220, 38, 38, 0.07);
-  border: 1px solid rgba(220, 38, 38, 0.35);
+  background: color-mix(in srgb, var(--color-danger) 7%, transparent);
+  border: 1px solid color-mix(in srgb, var(--color-danger) 35%, transparent);
   border-radius: 4px 16px 16px 16px;
 }
 .ca-bubble-error p{ margin: 0; }

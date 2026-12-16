@@ -33,6 +33,15 @@
   --color-danger: #F87171;
   --color-focus: var(--color-primary);
 
+  /* Categories (case studies, ADRs): one hue each, AA as text on surface in both themes */
+  --cat-ai: #B49CFF;
+  --cat-stream: #FF8A80;
+  --cat-cloud: #4FD3EA;
+  --cat-orch: #F2B35B;
+  --cat-infra: #4ADE80;
+  --cat-web: #8C9BFF;
+  --color-on-cat: var(--gray-9);   /* text on a filled category colour */
+
   /* Type */
   --font-sans: "Schibsted Grotesk Variable", "Schibsted Grotesk", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
@@ -126,6 +135,13 @@
   --color-secondary: #9A5800;       /* 5.2:1 on bg */
   --color-success: #15803D;
   --color-danger: #B91C1C;
+  --cat-ai: #6B46D9;
+  --cat-stream: #C0322B;
+  --cat-cloud: #0A7489;
+  --cat-orch: #9A5800;
+  --cat-infra: #15803D;
+  --cat-web: #3346D3;
+  --color-on-cat: #FFFFFF;
   --shadow-1: 0 1px 2px rgb(18 23 34 / 0.06);
   --shadow-2: 0 8px 24px -10px rgb(18 23 34 / 0.18);
   --shadow-3: 0 24px 56px -18px rgb(18 23 34 / 0.25);

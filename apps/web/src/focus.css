@@ -249,7 +249,7 @@ body.chat-open .fs-coach, body.cp-open .fs-coach{ display: none; }
 }
 .fs-menu-ic{ flex: none; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 10px; color: var(--accent1); background: color-mix(in srgb, var(--accent1) 13%, transparent); }
 .fs-menu-item.on{ color: var(--color-on-primary); background: linear-gradient(110deg, var(--accent1), var(--accent2)); }
-.fs-menu-item.on .fs-menu-ic{ color: #fff; background: rgba(255, 255, 255, 0.2); }
+.fs-menu-item.on .fs-menu-ic{ color: var(--color-on-primary); background: color-mix(in srgb, var(--color-on-primary) 16%, transparent); }
 .fs-menu-item:focus-visible{ outline: 2px solid var(--accent1); outline-offset: 2px; }
 body.chat-open .fs-menu, body.cp-open .fs-menu, body.chat-open .fs-scrim, body.cp-open .fs-scrim{ display: none; }
 @keyframes fs-fade { from { opacity: 0; } }

@@ -1,8 +1,8 @@
 /* Pipeline Lab. Uses the site's theme tokens, so it follows every palette and both modes. */
 .pl{
   --pl-ok: color-mix(in srgb, var(--green) 62%, var(--text));
-  --pl-warn: color-mix(in srgb, #B45309 62%, var(--text));
-  --pl-bad: color-mix(in srgb, #DC2626 60%, var(--text));
+  --pl-warn: color-mix(in srgb, var(--color-warning) 62%, var(--text));
+  --pl-bad: color-mix(in srgb, var(--color-danger) 60%, var(--text));
   --pl-grad: linear-gradient(110deg, var(--accent1), var(--accent2));
   max-width: var(--container-outer); margin: 28px auto 8px; padding: 28px var(--gutter) 8px;
 }

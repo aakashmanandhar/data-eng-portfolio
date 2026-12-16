@@ -9,18 +9,18 @@ import {
 // Categories are derived from each case study's tech_stack, so adding a new
 // case study in Django admin automatically files it under the right filter.
 const CATS = [
-  { key: 'ai', label: 'AI / ML', icon: Brain, color: '#8B5CF6',
+  { key: 'ai', label: 'AI / ML', icon: Brain, color: 'var(--cat-ai)',
     words: ['scikit-learn', 'mlflow', 'lightgbm', 'gemini', 'vertex', 'pgvector', 'sentence-transformers', 'feast'] },
-  { key: 'stream', label: 'Streaming', icon: Radio, color: '#EF4444', words: ['kafka'] },
-  { key: 'cloud', label: 'Cloud & Lakehouse', icon: Cloud, color: '#06B6D4',
+  { key: 'stream', label: 'Streaming', icon: Radio, color: 'var(--cat-stream)', words: ['kafka'] },
+  { key: 'cloud', label: 'Cloud & Lakehouse', icon: Cloud, color: 'var(--cat-cloud)',
     words: ['databricks', 'unity catalog', 'delta lake', 'bigquery', 'gcp', 'cloudflare'] },
-  { key: 'orch', label: 'Orchestration', icon: Workflow, color: '#F59E0B',
+  { key: 'orch', label: 'Orchestration', icon: Workflow, color: 'var(--cat-orch)',
     words: ['airflow', 'jenkins', 'github actions', 'lakeflow', 'asset bundles', 'cloud build'] },
-  { key: 'web', label: 'Full-stack', icon: Globe, color: '#2563EB',
+  { key: 'web', label: 'Full-stack', icon: Globe, color: 'var(--cat-web)',
     words: ['react', 'django', 'fastapi', 'flask', 'vite', 'typescript'] },
-  { key: 'infra', label: 'Infrastructure', icon: Server, color: '#10B981', words: ['terraform', 'docker', 'nginx'] },
+  { key: 'infra', label: 'Infrastructure', icon: Server, color: 'var(--cat-infra)', words: ['terraform', 'docker', 'nginx'] },
 ]
-const FALLBACK = { key: 'other', label: 'Platform', icon: Layers, color: '#2563EB', words: [] }
+const FALLBACK = { key: 'other', label: 'Platform', icon: Layers, color: 'var(--cat-web)', words: [] }
 
 const TABS = [
   { key: 'problem', label: 'Problem', icon: Target },
@@ -201,7 +201,7 @@ export default function CaseStudiesShowcase({ caseStudies }) {
     <>
       <div className="sx-head">
         <div>
-          <div className="eyebrow">Case Studies</div>
+          <h2 className="section-title">Case Studies</h2>
           <p className="sx-sub">Real systems I designed and shipped. Filter by stack, or open a quick view without leaving the page.</p>
         </div>
         <span className="sx-count">{items.length} {items.length === 1 ? 'project' : 'projects'}</span>

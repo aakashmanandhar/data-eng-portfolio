@@ -291,14 +291,14 @@ function HomePage() {
 
       <div className="about-contact">
       <section className="about-section" id="about">
-        <div className="eyebrow">About</div>
+        <h2 className="section-title">About</h2>
         <div className="about-row">
           <p>{aboutText}</p>
         </div>
       </section>
 
       <section className="contact-section" id="contact">
-        <div className="eyebrow">Contact</div>
+        <h2 className="section-title">Contact</h2>
         <form className="contact-form" onSubmit={handleContactSubmit}>
           <input
             type="text"

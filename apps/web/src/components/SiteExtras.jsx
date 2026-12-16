@@ -10,7 +10,7 @@ const SPY = [
   ['#contact', '#contact'],
 ]
 // headings only: the content itself is never hidden behind an animation
-const REVEAL = '.lx-head, .pl-head, .sx-head, .about-section > .eyebrow, .contact-section > .eyebrow'
+const REVEAL = '.lx-head, .pl-head, .sx-head, .about-section > .section-title, .contact-section > .section-title'
 
 /** Scroll progress bar, nav scroll-spy, back-to-top button and scroll-reveal, in one place. */
 export default function SiteExtras() {

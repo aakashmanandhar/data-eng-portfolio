@@ -108,11 +108,11 @@
   font-size: 12.5px; font-weight: 650; border: 1px solid var(--border); background: var(--bg);
 }
 .hx-status i{ width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
-.hx-status.is-active{ color: color-mix(in srgb, var(--green, #16A34A) 62%, var(--text)); }
-.hx-status.is-active i{ background: var(--green, #16A34A); } /* live ring: styles/motion.css */
+.hx-status.is-active{ color: color-mix(in srgb, var(--green, var(--color-success)) 62%, var(--text)); }
+.hx-status.is-active i{ background: var(--green, var(--color-success)); } /* live ring: styles/motion.css */
 .hx-status.is-offline{ color: var(--muted); }
-.hx-status.is-dnd{ color: #B91C1C; }
-.hx-status.is-dnd i{ background: #EF4444; }
+.hx-status.is-dnd{ color: var(--color-danger); }
+.hx-status.is-dnd i{ background: var(--color-danger); }
 
 .hx-tech{
   display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; width: 100%;
@@ -142,7 +142,7 @@
 .hx-now-ic{ flex: none; width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center; color: var(--color-on-primary); background: linear-gradient(135deg, var(--accent1), var(--accent2)); }
 .hx-now > div{ min-width: 0; }
 .hx-now-label{ display: inline-flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: color-mix(in srgb, var(--accent1) 80%, var(--text)); }
-.hx-now-label i{ width: 7px; height: 7px; border-radius: 50%; background: var(--green, #16A34A); }
+.hx-now-label i{ width: 7px; height: 7px; border-radius: 50%; background: var(--green, var(--color-success)); }
 .hx-now p{ margin: 3px 0 0; font-size: 14px; line-height: 1.45; color: var(--text); }
 
 /* ---------- responsive ---------- */
@@ -220,7 +220,7 @@
 .lx-tab:hover{ transform: translateY(-2px); border-color: color-mix(in srgb, var(--accent1) 55%, var(--border)); box-shadow: 0 12px 24px -16px color-mix(in srgb, var(--accent1) 55%, transparent); }
 .lx-tab:focus-visible{ outline: 2px solid var(--accent1); outline-offset: 2px; }
 .lx-tab.on{ color: var(--color-on-primary); border-color: transparent; background: linear-gradient(110deg, var(--accent1), var(--accent2)); box-shadow: 0 14px 26px -14px color-mix(in srgb, var(--accent1) 75%, transparent); }
-.lx-tab.on svg{ color: #fff; }
+.lx-tab.on svg{ color: var(--color-on-primary); }
 
 @media (max-width: 850px) {
   .lx-head{ grid-template-columns: minmax(0, 1fr); gap: 18px; }

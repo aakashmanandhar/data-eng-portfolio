@@ -13,6 +13,7 @@ import './themes.css'
 import './hero.css'
 import './focus.css'
 import './analytics.css'
+import './styles/surfaces.css'
 
 const AnalyticsPage = lazy(() => import('./pages/AnalyticsPage'))
 const CaseStudyDetailPage = lazy(() => import('./pages/CaseStudyDetailPage'))

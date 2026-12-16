@@ -6,16 +6,16 @@ import {
 
 // Category comes from the ADR title, so new ADRs are filed automatically.
 const CATS = [
-  { key: 'infra', label: 'Infrastructure', icon: Server, color: '#10B981',
+  { key: 'infra', label: 'Infrastructure', icon: Server, color: 'var(--cat-infra)',
     words: ['self-hosted', 'hosted', 'warehouse', 'terraform', 'docker', 'cloud', 'managed'] },
-  { key: 'ai', label: 'AI & ML', icon: Brain, color: '#8B5CF6',
+  { key: 'ai', label: 'AI & ML', icon: Brain, color: 'var(--cat-ai)',
     words: ['gemini', 'openai', 'rag', 'llm', 'embedding', 'model', 'forecast'] },
-  { key: 'orch', label: 'Orchestration', icon: Workflow, color: '#F59E0B',
+  { key: 'orch', label: 'Orchestration', icon: Workflow, color: 'var(--cat-orch)',
     words: ['airflow', 'jenkins', 'dag', 'orchestrat', 'schedul'] },
-  { key: 'data', label: 'Data Design', icon: Database, color: '#06B6D4',
+  { key: 'data', label: 'Data Design', icon: Database, color: 'var(--cat-cloud)',
     words: ['bronze', 'silver', 'gold', 'layer', 'append', 'time-series', 'data source', 'pypi', 'github', 'count', 'schema', 'revert'] },
 ]
-const FALLBACK = { key: 'general', label: 'Architecture', icon: Layers, color: '#2563EB', words: [] }
+const FALLBACK = { key: 'general', label: 'Architecture', icon: Layers, color: 'var(--cat-web)', words: [] }
 
 const SECTIONS = [
   { key: 'context', label: 'Context', icon: Compass },
@@ -93,7 +93,7 @@ export default function AdrExplorer({ adrs }) {
     <>
       <div className="sx-head">
         <div>
-          <div className="eyebrow">Architecture Decisions</div>
+          <h2 className="section-title">Architecture Decisions</h2>
           <p className="sx-sub">The why behind the stack: each decision with its context and trade-offs. Newest first.</p>
         </div>
         <span className="sx-count">{items.length} {items.length === 1 ? 'decision' : 'decisions'}</span>
