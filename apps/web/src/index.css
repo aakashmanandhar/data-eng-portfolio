@@ -4,6 +4,7 @@
 @import "@fontsource/ibm-plex-mono/500.css";
 @import "./styles/tokens.css";
 @import "./styles/nav.css";
+@import "./styles/motion.css";
 
 * {
   box-sizing: border-box;

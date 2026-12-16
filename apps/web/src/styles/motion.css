@@ -1,0 +1,98 @@
+/* Motion. Durations and easing come from tokens.css, and the reduced-motion rule there makes all of this instant.
+   Only transform and opacity are animated, so nothing here triggers layout or paint work per frame. */
+
+/* ---------- 1. Hero entrance: the page's one orchestrated moment ----------
+   Copy rises in sequence, the profile card follows. The headline only rises (no fade), so the largest
+   text paints straight away and the LCP is not held back. Plays once per visit (HeroFlow sets data-hx-seen). */
+@keyframes hx-rise { from { opacity: 0; transform: translateY(14px); } }
+@keyframes hx-lift { from { transform: translateY(16px); } }
+
+html:not([data-hx-seen]) .hx-copy > *,
+html:not([data-hx-seen]) .hx-side > *,
+html:not([data-hx-seen]) .hx-flow {
+  animation: hx-rise var(--dur-4) var(--ease-out) both;
+}
+html:not([data-hx-seen]) .hx-copy > .hx-title { animation-name: hx-lift; }
+html:not([data-hx-seen]) .hx-copy > :nth-child(2) { animation-delay: calc(var(--stagger) * 1); }
+html:not([data-hx-seen]) .hx-copy > :nth-child(3) { animation-delay: calc(var(--stagger) * 2); }
+html:not([data-hx-seen]) .hx-copy > :nth-child(4) { animation-delay: calc(var(--stagger) * 3); }
+html:not([data-hx-seen]) .hx-copy > :nth-child(5) { animation-delay: calc(var(--stagger) * 4); }
+html:not([data-hx-seen]) .hx-copy > :nth-child(6) { animation-delay: calc(var(--stagger) * 5); }
+html:not([data-hx-seen]) .hx-side > :nth-child(1) { animation-delay: calc(var(--stagger) * 2); }
+html:not([data-hx-seen]) .hx-side > :nth-child(2) { animation-delay: calc(var(--stagger) * 4); }
+html:not([data-hx-seen]) .hx-flow { animation-delay: calc(var(--stagger) * 6); }
+@media (prefers-reduced-motion: reduce) {
+  html .hx-copy > *, html .hx-side > *, html .hx-flow { animation: none; }
+}
+
+/* ---------- 2. Signature: data flowing out of the hero into the live analytics ---------- */
+.hx-flow {
+  max-width: var(--container-outer);
+  margin: clamp(28px, 4vw, 48px) auto 0;
+  padding: 0 var(--gutter);
+}
+.hx-flow-lanes {
+  display: grid;
+  grid-template-rows: repeat(3, 10px);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+}
+.hx-lane { position: relative; overflow: hidden; }
+.hx-lane::before {
+  content: '';
+  position: absolute;
+  inset: 50% 0 auto;
+  height: 1px;
+  background: color-mix(in srgb, var(--color-primary) 22%, var(--color-line));
+}
+/* each packet is a full-lane strip with the packet drawn at its right end; moving the strip moves the packet */
+.hx-pkt {
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  animation: hx-flow var(--d, 8s) linear var(--delay, 0s) infinite;
+  will-change: transform;
+}
+.hx-pkt::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  right: 0;
+  width: 22px;
+  height: 3px;
+  margin-top: -1px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, transparent, var(--color-primary));
+}
+.hx-pkt.is-signal::after { width: 30px; background: linear-gradient(90deg, transparent, var(--color-secondary)); }
+@keyframes hx-flow { from { transform: translateX(-100%); } to { transform: translateX(4%); } }
+.hx-flow.is-paused .hx-pkt { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) { .hx-pkt { display: none; } }
+@media (max-width: 640px) { .hx-flow-lanes { grid-template-rows: repeat(3, 8px); } }
+
+/* ---------- 3. Scroll reveal: section headings only (SiteExtras adds .rv, then .in) ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .rv { opacity: 0; transform: translateY(12px); transition: opacity var(--dur-4) var(--ease-out), transform var(--dur-4) var(--ease-out); }
+  .rv.in { opacity: 1; transform: none; }
+}
+
+/* ---------- 4. Live indicators: a ring that grows and fades (transform + opacity only) ---------- */
+.hx-status.is-active i,
+.hb-overall.ok i,
+.platforms-pulse,
+.va-live-dot:empty { position: relative; }
+.hx-status.is-active i::after,
+.hb-overall.ok i::after,
+.platforms-pulse::after,
+.va-live-dot:empty::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: inherit;
+  animation: live-ping 2.4s var(--ease-out) infinite;
+}
+@keyframes live-ping {
+  0% { transform: scale(1); opacity: 0.55; }
+  75%, 100% { transform: scale(2.8); opacity: 0; }
+}

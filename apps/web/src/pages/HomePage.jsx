@@ -15,6 +15,7 @@ import CaseStudiesShowcase from '../components/CaseStudiesShowcase'
 import AdrExplorer from '../components/AdrExplorer'
 import SiteExtras, { HeroStats } from '../components/SiteExtras'
 import PipelineHeartbeat from '../components/PipelineHeartbeat'
+import HeroFlow from '../components/HeroFlow'
 import PipelineLab from '../components/PipelineLab'
 import { ArrowRight as HxArrow, ChevronDown as HxChevron } from 'lucide-react'
 import { BarChart3, Sparkles, Newspaper, DollarSign, Globe2, Bot, MessageCircle, FileSearch, Wrench, Github, History, Users, Package, Loader2, Linkedin, Mail } from 'lucide-react'
@@ -215,6 +216,7 @@ function HomePage() {
             )}
           </aside>
         </div>
+        <HeroFlow />
       </header>
 
       <section className="lx" aria-labelledby="lx-h">

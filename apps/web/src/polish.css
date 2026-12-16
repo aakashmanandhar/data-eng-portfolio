@@ -106,7 +106,7 @@ body.cp-open .visitor-widget-wrap, body.cp-open .to-top{ display: none; }
 .hb-overall{ display: inline-flex; align-items: center; gap: 7px; font-size: 12px; font-weight: 600; color: var(--muted); }
 .hb-overall i{ width: 8px; height: 8px; border-radius: 50%; background: var(--muted); }
 .hb-overall.ok{ color: var(--green); }
-.hb-overall.ok i{ background: var(--green); animation: hb-pulse 2.2s ease-out infinite; }
+.hb-overall.ok i{ background: var(--green); } /* live ring: styles/motion.css */
 .hb-overall.warn{ color: #D97706; }
 .hb-overall.warn i{ background: #D97706; }
 .hb-grid{ display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
@@ -122,10 +122,8 @@ body.cp-open .visitor-widget-wrap, body.cp-open .to-top{ display: none; }
 .hb-bar.ok{ background: var(--green); opacity: 0.85; }
 .hb-bar.bad{ background: #DC2626; }
 .hb-bar:last-child{ opacity: 1; box-shadow: 0 0 0 1.5px color-mix(in srgb, var(--bg-alt) 85%, transparent), 0 0 0 2.5px color-mix(in srgb, var(--accent1) 50%, transparent); }
-@keyframes hb-pulse { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--green) 55%, transparent); } 70%, 100% { box-shadow: 0 0 0 7px transparent; } }
 @media (max-width: 850px) { .hb-grid{ grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 480px) { .hb-grid{ gap: 8px; } .hb-card{ padding: 10px 11px 11px; } .hb-title em{ display: none; } }
-@media (prefers-reduced-motion: reduce) { .hb-overall.ok i{ animation: none; } }
 
 /* =====================================================================
    Responsive & touch refinements
