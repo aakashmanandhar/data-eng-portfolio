@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef, useCallback } from 'react'
+import { useLocation } from 'react-router-dom'
 import ReactMarkdown from 'react-markdown'
 import {
   Sparkles, X, ArrowUp, ArrowUpRight, RotateCcw, Maximize2, Minimize2, Copy, Check,
@@ -298,6 +299,24 @@ function Typing({ stage }) {
 
 function ChatWidget() {
   const [isOpen, setIsOpen] = useState(false)
+  const { pathname } = useLocation()
+  // On phones the floating button steps aside while the hero's own "Talk to Assistant" button is on screen,
+  // so it never covers the first screen; it comes back as soon as that button scrolls away.
+  const [tucked, setTucked] = useState(false)
+  useEffect(() => {
+    if (pathname !== '/' || !('IntersectionObserver' in window)) return undefined
+    const phone = window.matchMedia('(max-width: 640px)')
+    let io
+    const t = setTimeout(() => {
+      const cta = document.querySelector('.hx-cta')
+      if (!cta) return
+      io = new IntersectionObserver(([e]) => {
+        setTucked(e.isIntersecting && phone.matches && document.documentElement.getAttribute('data-view') !== 'focus')
+      })
+      io.observe(cta)
+    }, 0)
+    return () => { clearTimeout(t); if (io) io.disconnect(); setTucked(false) }
+  }, [pathname])
   const [expanded, setExpanded] = useState(false)
   const [messages, setMessages] = useState(loadSaved)
   const [input, setInput] = useState('')
@@ -486,7 +505,7 @@ function ChatWidget() {
   return (
     <>
       {showHook && !isOpen && (
-        <div className="ca-hook" role="status">
+        <div className={'ca-hook' + (tucked ? ' is-tucked' : '')} role="status">
           <button type="button" className="ca-hook-body" onClick={() => { setIsOpen(true); setShowHook(false) }}>
             <Sparkles size={14} />
             <span>Ask about Aakash’s work, this site, or the live data behind it.</span>
@@ -498,7 +517,7 @@ function ChatWidget() {
       )}
 
       {!isOpen && (
-        <button type="button" className="ca-fab" aria-label="Open AI assistant"
+        <button type="button" className={'ca-fab' + (tucked ? ' is-tucked' : '')} aria-label="Open AI assistant"
                 onClick={() => { setIsOpen(true); setShowHook(false) }}>
           <Sparkles size={20} />
           <span className="ca-fab-label">Ask AI</span>

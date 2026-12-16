@@ -51,7 +51,7 @@ html[data-view="focus"][data-fs-ready] .site-footer:not([data-fs-screen]){ displ
 html[data-view="focus"][data-fs-ready] .rv,
 html[data-view="focus"][data-fs-ready] .ar-rv{ opacity: 1 !important; transform: none !important; transition: none !important; }
 html[data-view="focus"][data-fs-ready] .cd-bar{ position: relative; top: auto; }
-html[data-view="focus"][data-fs-ready] .nav{ position: relative; }
+html[data-view="focus"][data-fs-ready] .nav{ position: relative; } /* focus screens fill the window, so the bar doesn't stick */
 
 /* compact the content so most screens fit without scaling */
 html[data-view="focus"][data-fs-ready] .hx{ padding-block: clamp(10px, 2.2dvh, 28px); }
@@ -74,10 +74,6 @@ html[data-view="focus"][data-fs-ready] .visitor-widget-wrap{ display: none; }
 @media (min-width: 1100px) { html[data-view="focus"][data-fs-ready] .visitor-widget-wrap{ display: block; } }
 body.chat-open .fs-dock, body.cp-open .fs-dock{ display: none; }
 
-/* phones: nav shrinks to one tidy row because the dock replaces the section links */
-@media (max-width: 850px) {
-  html[data-view="focus"][data-fs-ready] .nav-links > a[href^="#"]{ display: none; }
-}
 
 /* ---------- the dock ---------- */
 .fs-dock{
@@ -137,41 +133,15 @@ body.chat-open .fs-dock, body.cp-open .fs-dock{ display: none; }
 
 /* the view button in the nav and bars */
 .view-toggle.on{ color: var(--accent1); border-color: var(--accent1); }
-@media (max-width: 850px) {
-  .nav-links .view-toggle{ order: 5; }
-}
 
-/* phones: a tighter dock and a one-row nav so more of each screen is visible */
+/* phones: a tighter dock so more of each screen is visible */
 @media (max-width: 640px) {
   .fs-item{ min-width: 18px; padding: 0; flex: 0 1 auto; }
   .fs-item.on{ flex: none; padding: 0 11px; }
   .fs-items{ gap: 0; }
 }
 
-/* phones + tablets: row 1 = logo left, tools right; row 2 = three equal links spanning the full width */
-@media (max-width: 850px) {
-  html[data-view="focus"][data-fs-ready] .nav{ display: flex; flex-flow: row wrap; align-items: center; justify-content: flex-start; gap: 8px; padding: 10px var(--container-pad); }
-  html[data-view="focus"][data-fs-ready] .nav-links{ display: contents; }
-  html[data-view="focus"][data-fs-ready] .nav-logo{ order: 0; margin-right: auto; }
-  html[data-view="focus"][data-fs-ready] .nav .nav-search,
-  html[data-view="focus"][data-fs-ready] .nav .theme-toggle{ order: 1; margin: 0; }
-  html[data-view="focus"][data-fs-ready] .nav .nav-links::after{ display: none; }
-  html[data-view="focus"][data-fs-ready] .nav::after{ content: ''; order: 2; flex: 0 0 100%; height: 0; }
-  html[data-view="focus"][data-fs-ready] .nav .nav-links > a,
-  html[data-view="focus"][data-fs-ready] .nav .platforms-menu{ order: 3; flex: 0 0 calc((100% - 16px) / 3); width: calc((100% - 16px) / 3); box-sizing: border-box; min-width: 0; display: flex; align-items: center; justify-content: center; text-align: center; margin: 0; }
-  html[data-view="focus"][data-fs-ready] .nav .platforms-menu > button,
-  html[data-view="focus"][data-fs-ready] .nav .platforms-menu > a{ width: 100%; justify-content: center; }
-  html[data-view="focus"][data-fs-ready] .nav .nav-links > a{ min-height: 38px; }
-  html[data-view="focus"][data-fs-ready] .nav .nav-links > a[href^="#"]{ display: none; }
-}
-
-@media (max-width: 850px) {
-  html[data-view="focus"][data-fs-ready] .nav .nav-links > a:not(.nav-link-highlight):not([href^="#"]){ border: 1px solid var(--border); border-radius: 999px; background: color-mix(in srgb, var(--border) 18%, transparent); color: var(--text-secondary, inherit); font-weight: 500; }
-}
-@media (max-width: 430px) {
-  html[data-view="focus"][data-fs-ready] .nav .platforms-menu > button{ padding-left: 8px; padding-right: 8px; gap: 5px; }
-  html[data-view="focus"][data-fs-ready] .nav .platforms-menu svg{ display: none; }
-}
+/* the site nav is one compact bar with a drawer on tablets and phones in both views (styles/nav.css) */
 
 /* visitor analytics page: tighter hero and section spacing so each screen fits */
 html[data-view="focus"][data-fs-ready] .va-hero{ padding: 6px 0 2px; }
@@ -297,9 +267,6 @@ body.chat-open .fs-menu, body.cp-open .fs-menu, body.chat-open .fs-scrim, body.c
   html[data-view="focus"][data-fs-ready] .cs-pill{ font-size: 11px; }
 }
 
-/* the top bar of the inner pages lines up with the wider focus content */
-@media (min-width: 1360px) { html[data-view="focus"][data-fs-ready] .cd-bar-in{ max-width: 1280px; } }
-@media (min-width: 1700px) { html[data-view="focus"][data-fs-ready] .cd-bar-in{ max-width: 1440px; } }
 
 /* ---- Focus type scale: larger readable text for data screens on desktop (generated) ---- */
 @media (min-width:900px){

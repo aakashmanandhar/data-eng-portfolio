@@ -32,6 +32,12 @@
 }
 .ca-fab:hover{ transform: translateY(-2px); box-shadow: 0 14px 34px rgba(37, 99, 235, 0.5); }
 .ca-fab:focus-visible{ outline: 3px solid var(--accent2); outline-offset: 3px; }
+/* phones: stepped aside while the hero's Talk to Assistant button is visible (ChatWidget.jsx) */
+.ca-fab, .ca-hook{ transition: opacity var(--dur-2) var(--ease-out), transform var(--dur-2) var(--ease-out), box-shadow var(--dur-2) var(--ease-out), visibility 0s linear 0s; }
+.ca-fab.is-tucked, .ca-hook.is-tucked{
+  opacity: 0; transform: translateY(12px) scale(0.92); pointer-events: none;
+  visibility: hidden; transition: opacity var(--dur-2) var(--ease-out), transform var(--dur-2) var(--ease-out), visibility 0s linear var(--dur-2);
+}
 
 .ca-hook{
   position: fixed;

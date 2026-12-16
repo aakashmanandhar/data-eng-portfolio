@@ -1,38 +1,14 @@
 import { useEffect, useRef, useState } from 'react'
-import { ChevronDown, ArrowUpRight, Layers, Database, Cpu, Brain, BarChart3, Workflow, Cloud, Globe2, Rocket } from 'lucide-react'
-
-const API_BASE = import.meta.env.VITE_API_BASE_URL || ''
-
-const ICONS = {
-  layers: Layers, database: Database, cpu: Cpu, brain: Brain, chart: BarChart3,
-  workflow: Workflow, cloud: Cloud, globe: Globe2, rocket: Rocket,
-}
-
-function PlatformIcon({ p, Fallback }) {
-  const [failed, setFailed] = useState(false)
-  const base = (p.url || '').replace(/\/+$/, '')
-  const src = p.icon_url || (base ? `${base}/favicon.svg?v=${Math.floor(Date.now() / 3600000)}` : '')
-  if (!src || failed) return <span className="platforms-item-icon"><Fallback size={18} /></span>
-  return (
-    <span className="platforms-item-icon has-logo">
-      <img src={src} alt="" width="34" height="34" loading="lazy" onError={() => setFailed(true)} />
-    </span>
-  )
-}
+import { ChevronDown, ArrowUpRight, Layers } from 'lucide-react'
+import { PLATFORM_ICONS as ICONS, usePlatforms } from './platformsData'
+import PlatformIcon from './PlatformIcon'
 
 function PlatformsMenu() {
-  const [platforms, setPlatforms] = useState([])
+  const platforms = usePlatforms()
   const [open, setOpen] = useState(false)
   const [mobileTop, setMobileTop] = useState(null)
   const wrapRef = useRef(null)
   const closeTimer = useRef(null)
-
-  useEffect(() => {
-    fetch(`${API_BASE}/api/platforms/`)
-      .then(r => (r.ok ? r.json() : []))
-      .then(d => setPlatforms(Array.isArray(d) ? d : []))
-      .catch(() => setPlatforms([]))
-  }, [])
 
   useEffect(() => {
     if (!open) return

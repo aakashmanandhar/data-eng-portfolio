@@ -10,16 +10,14 @@ import OrgArchetypeSlide from '../components/OrgArchetypeSlide'
 import OssLandscapeSlide from '../components/OssLandscapeSlide'
 import NewsIntelligenceSlide from '../components/NewsIntelligenceSlide'
 import AIAgentPipelineSlide from '../components/AIAgentPipelineSlide'
-import PlatformsMenu from '../components/PlatformsMenu'
+import SiteNav from '../components/SiteNav'
 import CaseStudiesShowcase from '../components/CaseStudiesShowcase'
 import AdrExplorer from '../components/AdrExplorer'
 import SiteExtras, { HeroStats } from '../components/SiteExtras'
 import PipelineHeartbeat from '../components/PipelineHeartbeat'
-import { useTheme, toggleTheme } from '../theme'
-import ViewToggle from '../components/ViewToggle'
 import PipelineLab from '../components/PipelineLab'
 import { ArrowRight as HxArrow, ChevronDown as HxChevron } from 'lucide-react'
-import { BarChart3, Sparkles, Newspaper, DollarSign, Globe2, Bot, MessageCircle, FileSearch, Wrench, Github, History, Users, Package, Loader2, Moon, Sun, Linkedin, Mail, Search } from 'lucide-react'
+import { BarChart3, Sparkles, Newspaper, DollarSign, Globe2, Bot, MessageCircle, FileSearch, Wrench, Github, History, Users, Package, Loader2, Linkedin, Mail } from 'lucide-react'
 
 
 const API_BASE = import.meta.env.VITE_API_BASE_URL || ''
@@ -37,7 +35,6 @@ function HomePage() {
   const [profilePhoto, setProfilePhoto] = useState(null)
   const [headlineMain, setHeadlineMain] = useState('Architecting the data infrastructure behind reliable pipelines.')
   const [subtext, setSubtext] = useState('I build production-grade ETL/ELT pipelines, and I run a live end-to-end pipeline.')
-  const theme = useTheme()
   const [activeSlide, setActiveSlide] = useState(0)
   const [pipelineRuns, setPipelineRuns] = useState([])
   const [githubPipelineRuns, setGithubPipelineRuns] = useState([])
@@ -136,27 +133,7 @@ function HomePage() {
   return (
     <>
       <SiteExtras />
-      <nav className="nav">
-        <Link to="/" className="nav-logo" aria-label="Aakash Manandhar, home" title="Aakash Manandhar" onClick={(e) => {
-          if (document.documentElement.hasAttribute('data-fs-ready')) { e.preventDefault(); window.dispatchEvent(new CustomEvent('focus-goto', { detail: { hash: '#root > .hx' } })) }
-          else window.scrollTo({ top: 0, behavior: 'smooth' })
-        }}>
-          <img src="/favicon.svg" alt="" width="36" height="36" />
-        </Link>
-        <div className="nav-links">
-          <a href="#projects">Projects</a>
-          <a href="#explorer" onClick={(e) => { e.preventDefault(); window.dispatchEvent(new CustomEvent('carousel-jump', { detail: { index: 2 } })) }}>Explorer</a>
-          <Link to="/architecture">Architecture</Link>
-          <PlatformsMenu />
-          <Link to="/career" className="nav-link-highlight">Career</Link>
-          <a href="#adrs">ADRs</a>
-          <a href="#about">About</a>
-          <a href="#contact">Contact</a>
-          <button className="nav-search" onClick={() => window.dispatchEvent(new Event('open-palette'))} aria-label="Search the site (Command K)" title="Search · Ctrl/⌘ K"><Search size={14} /><span className="ns-text">Search</span><kbd>⌘K</kbd></button>
-          <button className="theme-toggle" onClick={toggleTheme} aria-label={theme === 'light' ? 'Switch to dark mode' : 'Switch to light mode'} title={theme === 'light' ? 'Dark mode' : 'Light mode'}>{theme === 'light' ? <Moon size={16} /> : <Sun size={16} />}</button>
-          <ViewToggle />
-        </div>
-      </nav>
+      <SiteNav />
 
       <header className="hx">
         <div className="hx-bg" aria-hidden="true" />

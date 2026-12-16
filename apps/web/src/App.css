@@ -1,27 +1,4 @@
-.nav{
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 20px var(--container-pad);
-  border-bottom: 1px solid var(--border);
-}
-.nav strong{
-  font-size: 16px;
-}
-.nav-links{
-  display: flex;
-  align-items: center;
-  gap: 24px;
-  font-size: 14px;
-  color: var(--muted);
-}
-.nav-links a{
-  color: var(--muted);
-  text-decoration: none;
-}
-.nav-links a:hover{
-  color: var(--accent1);
-}
+/* site navigation: styles/nav.css */
 
 .hero{
   display: grid;
@@ -208,7 +185,9 @@ footer a:hover{
   padding: 56px 40px;
 }
 .back-link{
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap);
   color: var(--muted);
   font-size: 13px;
   margin-bottom: 24px;
@@ -259,28 +238,9 @@ footer a:hover{
   100% { box-shadow: 0 0 0 0 rgba(22, 163, 74, 0); }
 }
 
-.theme-toggle{
-  background: var(--bg-alt);
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  width: 28px;
-  height: 28px;
-  font-size: 14px;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
 
 /* ===== Responsive: Tablet (≤850px) ===== */
 @media (max-width: 850px) {
-  .nav{
-    padding-block: 16px;
-  }
-  .nav-links{
-    gap: 14px;
-    font-size: 13px;
-  }
   .hero{
     grid-template-columns: 1fr;
     padding: 40px 24px 20px;
@@ -387,18 +347,6 @@ footer a:hover{
   }
   .github-trends-slide .org-card-grid{
     grid-template-columns: 1fr;
-  }
-  .nav{
-    padding-block: 14px;
-    flex-direction: column;
-    align-items: center;
-    gap: 10px;
-  }
-  .nav-links{
-    gap: 10px;
-    font-size: 11px;
-    flex-wrap: wrap;
-    justify-content: center;
   }
   .hero{
     padding: 32px 16px 16px;
@@ -2911,21 +2859,6 @@ a.cv-contact-chip:hover{
   }
 }
 
-/* --- Career nav highlight --- */
-.nav-link-highlight{
-  background: linear-gradient(100deg, var(--accent1), var(--accent2));
-  color: var(--color-on-primary) !important;
-  padding: 5px 12px;
-  border-radius: 20px;
-  font-weight: 700;
-  font-size: 13px;
-  transition: transform 0.15s ease, box-shadow 0.15s ease;
-}
-
-.nav-link-highlight:hover{
-  transform: translateY(-1px);
-  box-shadow: 0 6px 16px -8px color-mix(in srgb, var(--accent1) 50%, black);
-}
 
 /* --- About card restructure: full-width sections below header --- */
 .cv-about-header{
@@ -3469,34 +3402,16 @@ a.cv-contact-chip:hover{
 .platforms-trigger{
   display: inline-flex;
   align-items: center;
-  gap: 7px;
+  gap: var(--space-2);
   font: inherit;
-  font-size: 13px;
-  font-weight: 700;
-  color: var(--text);
   cursor: pointer;
-  padding: 5px 10px 5px 12px;
-  border-radius: 20px;
-  border: 1.5px solid transparent;
-  background:
-    linear-gradient(var(--bg-alt), var(--bg-alt)) padding-box,
-    linear-gradient(100deg, var(--accent1), var(--accent2), #8B5CF6, var(--accent1)) border-box;
-  background-size: 100% 100%, 300% 100%;
-  box-shadow:
-    0 0 0 3px color-mix(in srgb, var(--accent1) 12%, transparent),
-    0 6px 18px -6px color-mix(in srgb, var(--accent1) 55%, transparent);
-  animation: platforms-border 4s linear infinite;
-  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  border: 0;
+  background: transparent;
 }
-@keyframes platforms-border { to { background-position: 0 0, 300% 0; } }
+/* in the bar it reads as one more link; the live dot and the count carry the emphasis (sizes in styles/nav.css) */
 .platforms-trigger:hover,
-.platforms-trigger-open{
-  transform: translateY(-1px);
-  box-shadow:
-    0 0 0 4px color-mix(in srgb, var(--accent1) 20%, transparent),
-    0 10px 22px -8px color-mix(in srgb, var(--accent1) 70%, transparent);
-}
-.platforms-trigger:focus-visible{ outline: 2px solid var(--accent1); outline-offset: 3px; }
+.platforms-trigger-open{ color: var(--color-text); background: var(--color-raised); }
+.platforms-trigger:focus-visible{ outline: 2px solid var(--color-focus); outline-offset: 0; }
 .platforms-count{
   min-width: 18px;
   height: 18px;
@@ -3703,14 +3618,9 @@ a.cv-contact-chip:hover{
     max-height: calc(100dvh - var(--platforms-top, 120px) - 16px);
     overflow-y: auto;
   }
-  .platforms-trigger{ font-size: 11px; padding: 4px 8px 4px 10px; }
 }
 
 /* --- platforms: nav positioning, in-between widths, dark mode --- */
-.nav{ position: relative; }
-@media (min-width: 481px) and (max-width: 850px) {
-  .nav-links{ flex: 1 1 0; min-width: 0; flex-wrap: wrap; justify-content: flex-end; row-gap: 8px; }
-}
 [data-theme="dark"] .platforms-panel{
   box-shadow:
     0 1px 0 rgba(255, 255, 255, 0.06) inset,
@@ -4119,14 +4029,6 @@ a.cv-contact-chip:hover{
 .to-top{ position: fixed; left: 16px; bottom: 16px; z-index: 90; width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; color: var(--text); background: color-mix(in srgb, var(--bg-alt) 92%, transparent); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); border: 1px solid var(--border); box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15); cursor: pointer; opacity: 0; transform: translateY(10px); pointer-events: none; transition: opacity 0.25s, transform 0.25s, color 0.15s, border-color 0.15s; }
 .to-top.show{ opacity: 1; transform: none; pointer-events: auto; }
 .to-top:hover{ color: var(--accent1); border-color: var(--accent1); }
-.nav-links a{ position: relative; transition: color 0.15s; }
-.nav-links a.nav-active{ color: var(--accent1); font-weight: 600; }
-.nav-links a.nav-active::after{ content: ''; position: absolute; left: 0; right: 0; bottom: -6px; height: 2px; border-radius: 2px; background: var(--accent1); }
-.theme-toggle{ display: inline-grid; place-items: center; }
-@media (min-width: 900px) {
-  html{ scroll-padding-top: 76px; }
-  .nav{ position: sticky; top: 0; z-index: 60; background: color-mix(in srgb, var(--bg) 88%, transparent); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
-}
 
 .carousel-caption{ display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 6px 14px; margin-top: 8px; font-size: 12px; color: var(--muted); }
 .carousel-caption b{ color: var(--text); }
@@ -4179,11 +4081,16 @@ a.cv-contact-chip:hover{
 .cd-bar-in{ max-width: var(--container-outer); margin: 0 auto; padding: 10px var(--gutter); display: flex; align-items: center; gap: 14px; }
 .cd-back{ display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; color: var(--muted); text-decoration: none; padding: 6px 10px 6px 8px; border-radius: 999px; border: 1px solid var(--border); background: var(--bg-alt); flex: none; }
 .cd-back:hover{ color: var(--accent1); border-color: var(--accent1); }
+.cd-back, .cd-bar .cd-btn.sm{ position: relative; min-height: 36px; }
+.cd-back::before, .cd-bar .cd-btn.sm::before{ content: ''; position: absolute; inset: -4px; } /* 44px hit area */
 .cd-bar-title{ flex: 1; min-width: 0; font-size: 13.5px; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; opacity: 0; transform: translateY(4px); transition: opacity 0.2s, transform 0.2s; }
 .cd-bar.scrolled .cd-bar-title{ opacity: 1; transform: none; }
 .cd-bar-actions{ display: flex; align-items: center; gap: 8px; margin-left: auto; flex: none; }
-.cd-icon{ width: 34px; height: 34px; display: grid; place-items: center; color: var(--text); background: var(--bg-alt); border: 1px solid var(--border); border-radius: 50%; cursor: pointer; }
-.cd-icon:hover{ color: var(--accent1); border-color: var(--accent1); }
+/* page-bar icons match the site nav: 44px ghost buttons */
+.cd-icon{ width: var(--tap); height: var(--tap); display: grid; place-items: center; flex: none; padding: 0; color: var(--color-muted); background: transparent; border: 1px solid transparent; border-radius: var(--radius-md); cursor: pointer; transition: color var(--dur-1) var(--ease-out), background-color var(--dur-1) var(--ease-out); }
+.cd-icon:hover{ color: var(--color-text); background: var(--color-raised); }
+.cd-icon:focus-visible{ outline: 2px solid var(--color-focus); outline-offset: 0; }
+.cd-icon.view-toggle.on{ color: var(--color-primary); }
 .cd-progress{ height: 2px; }
 .cd-progress i{ display: block; height: 100%; transform-origin: left; transform: scaleX(0); background: linear-gradient(90deg, var(--accent1), var(--accent2)); }
 
@@ -4290,7 +4197,7 @@ a.cv-contact-chip:hover{
   .cd-pn{ grid-template-columns: minmax(0, 1fr); }
   .cd-body{ font-size: 15px; }
   .cd-back span{ display: none; }
-  .cd-back{ padding: 7px; }
+  .cd-back{ width: var(--tap); height: var(--tap); padding: 0; justify-content: center; }
 }
 @media (prefers-reduced-motion: reduce) { .cd-zoom{ animation: none; } .cd-bar-title{ transition: none; } }
 
@@ -4465,11 +4372,6 @@ a.cv-contact-chip:hover{
   .ar-node, .ar-model, .ar-pl-item{ transition: none; }
 }
 
-/* theme-toggle contrast */
-.theme-toggle{ color: var(--text); transition: color 0.15s, border-color 0.15s, transform 0.15s; }
-.theme-toggle:hover{ color: var(--accent1); border-color: var(--accent1); transform: rotate(14deg); }
-.theme-toggle:focus-visible{ outline: 2px solid var(--accent1); outline-offset: 2px; }
-[data-theme="dark"] .theme-toggle{ color: #FBBF24; }
 
 /* hero: pin the Now Building card to the bottom so it lines up with the action buttons */
 
@@ -4559,11 +4461,6 @@ a.cv-contact-chip:hover{
 @media (max-width: 480px) { .nx-kpi-sent{ grid-column: 1 / -1; } }
 
 /* Nav logo (nav-logo) */
-.nav-logo{ display: inline-flex; align-items: center; line-height: 0; border-radius: 10px; transition: transform 0.15s ease; }
-.nav-logo img{ width: 36px; height: 36px; display: block; border-radius: 9px; box-shadow: 0 6px 14px -8px rgba(10, 82, 245, 0.6); }
-.nav-logo:hover{ transform: translateY(-1px); }
-.nav-logo:focus-visible{ outline: 2px solid var(--accent1); outline-offset: 3px; }
-@media (max-width: 700px) { .nav-logo img{ width: 32px; height: 32px; } }
 
 /* Platform logos (has-logo) */
 .platforms-item-icon.has-logo{ background: none; border: none; padding: 0; }
