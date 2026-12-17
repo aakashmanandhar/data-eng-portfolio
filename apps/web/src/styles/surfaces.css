@@ -160,3 +160,9 @@
   transform: translateY(-1px);
 }
 .platforms-item-arrow { color: var(--accent1); flex-shrink: 0; }
+
+/* page top bars on the narrowest phones (320px) */
+@media (max-width: 359px) {
+  .cd-bar-in { gap: 8px; }
+  .cd-bar-actions { gap: 2px; }
+}

@@ -387,3 +387,9 @@ body.nav-drawer-open .fs-vis { visibility: hidden; }
 .pp-chip:hover { background: var(--color-raised); }
 .pp-chip:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
 .pp-chip.on { border-color: var(--color-primary); box-shadow: inset 0 0 0 1px var(--color-primary); }
+
+/* small laptops / tablets in landscape: tighten link padding so the tools never leave the screen */
+@media (min-width: 1024px) and (max-width: 1199px) {
+  .nav-links > a,
+  .nav-links .platforms-trigger { padding: 0 var(--space-2); }
+}
