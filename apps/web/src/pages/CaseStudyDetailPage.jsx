@@ -12,6 +12,7 @@ import {
 import '../App.css'
 import { useTheme, toggleTheme } from '../theme'
 import ViewToggle from '../components/ViewToggle'
+import PalettePicker from '../components/PalettePicker'
 
 const API_BASE = import.meta.env.VITE_API_BASE_URL || ''
 
@@ -206,6 +207,7 @@ function CaseStudyDetailPage() {
               <Download size={14} /> <span>PDF</span>
             </a>
           )}
+            <PalettePicker variant="bar" />
             <ViewToggle variant="bar" />
           <button type="button" className="cd-icon" onClick={toggleTheme}
             aria-label={theme === 'light' ? 'Switch to dark mode' : 'Switch to light mode'}>

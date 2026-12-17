@@ -129,7 +129,7 @@ function GisAiMapSlide() {
     const observer = new MutationObserver(() => {
       setDark(document.documentElement.getAttribute('data-theme') === 'dark')
     })
-    observer.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] })
+    observer.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme', 'data-palette'] })
     return () => observer.disconnect()
   }, [])
 

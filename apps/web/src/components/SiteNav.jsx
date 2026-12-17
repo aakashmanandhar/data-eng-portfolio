@@ -6,6 +6,7 @@ import PlatformsMenu from './PlatformsMenu'
 import PlatformIcon from './PlatformIcon'
 import { PLATFORM_ICONS, usePlatforms } from './platformsData'
 import ViewToggle from './ViewToggle'
+import PalettePicker from './PalettePicker'
 import { useTheme, toggleTheme } from '../theme'
 
 // Width from which the links sit in the bar; below it they live in the drawer. Keep in step with nav.css.
@@ -114,6 +115,10 @@ function Drawer({ onClose, returnFocusTo }) {
             </ul>
           </section>
         )}
+        <section className="nav-drawer-group" aria-labelledby="nav-drawer-theme">
+          <h2 id="nav-drawer-theme" className="nav-drawer-label">Colour theme</h2>
+          <PalettePicker variant="row" />
+        </section>
         <div className="nav-drawer-foot">
           <ViewToggle variant="row" />
         </div>
@@ -146,6 +151,7 @@ export default function SiteNav() {
             aria-label={theme === 'light' ? 'Switch to dark mode' : 'Switch to light mode'} title={theme === 'light' ? 'Dark mode' : 'Light mode'}>
             {theme === 'light' ? <Moon size={18} /> : <Sun size={18} />}
           </button>
+          <PalettePicker />
           <ViewToggle />
           <button type="button" className="nav-icon nav-menu-btn" ref={menuBtn} onClick={() => setOpen(true)}
             aria-label="Open menu" aria-expanded={open} aria-controls="site-menu" aria-haspopup="dialog">

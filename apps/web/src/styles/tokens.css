@@ -147,6 +147,131 @@
   --shadow-3: 0 24px 56px -18px rgb(18 23 34 / 0.25);
 }
 
+/* Colour themes (palette picker). Indigo is the default above; each palette below swaps the surface and accent
+   tokens for both modes. The amber signal, status and category colours stay the same in every palette.
+   Every pair is AA: text and muted text on background, surface and raised cards; accent text on background;
+   button text on both ends of the accent gradient (lowest pair 4.6:1). */
+
+/* Slate */
+[data-palette="slate"] {
+  --color-bg: #06141B;
+  --color-surface: #0D1E29;
+  --color-raised: #172732;
+  --color-text: #E7EBEC;
+  --color-muted: #9BA8AB;
+  --color-line: #253745;
+  --color-primary: #5C8BA7;
+  --color-primary-2: #608596;
+  --color-on-primary: #06141B;
+}
+[data-theme="light"][data-palette="slate"] {
+  --color-bg: #F1F4F5;
+  --color-surface: #FFFFFF;
+  --color-raised: #E9ECED;
+  --color-text: #06141B;
+  --color-muted: #4A5C6A;
+  --color-line: #D5DBDE;
+  --color-primary: #3A5D75;
+  --color-primary-2: #587185;
+  --color-on-primary: #FFFFFF;
+}
+
+/* Classic */
+[data-palette="classic"] {
+  --color-bg: #0B1220;
+  --color-surface: #111A2C;
+  --color-raised: #1B2435;
+  --color-text: #EAF1FB;
+  --color-muted: #8B97AC;
+  --color-line: #223049;
+  --color-primary: #5B8DEF;
+  --color-primary-2: #22D3EE;
+  --color-on-primary: #0B1220;
+}
+[data-theme="light"][data-palette="classic"] {
+  --color-bg: #F7F9FC;
+  --color-surface: #FFFFFF;
+  --color-raised: #EFF1F5;
+  --color-text: #131A2B;
+  --color-muted: #505C6F;
+  --color-line: #E5EAF2;
+  --color-primary: #1C5CEA;
+  --color-primary-2: #047A8F;
+  --color-on-primary: #FFFFFF;
+}
+
+/* Ocean */
+[data-palette="ocean"] {
+  --color-bg: #021024;
+  --color-surface: #06214A;
+  --color-raised: #102A52;
+  --color-text: #E4F3FF;
+  --color-muted: #8FB1D8;
+  --color-line: #12386E;
+  --color-primary: #628EBC;
+  --color-primary-2: #4582B7;
+  --color-on-primary: #021024;
+}
+[data-theme="light"][data-palette="ocean"] {
+  --color-bg: #F2F8FE;
+  --color-surface: #FFFFFF;
+  --color-raised: #EAF0F6;
+  --color-text: #021024;
+  --color-muted: #3F5B80;
+  --color-line: #D3E5F5;
+  --color-primary: #1C5AAC;
+  --color-primary-2: #4073AA;
+  --color-on-primary: #FFFFFF;
+}
+
+/* Plum */
+[data-palette="plum"] {
+  --color-bg: #190019;
+  --color-surface: #240A33;
+  --color-raised: #2E143A;
+  --color-text: #FBE4D8;
+  --color-muted: #D1A8B4;
+  --color-line: #47225A;
+  --color-primary: #BA659A;
+  --color-primary-2: #AC6488;
+  --color-on-primary: #190019;
+}
+[data-theme="light"][data-palette="plum"] {
+  --color-bg: #FDF4EF;
+  --color-surface: #FFFFFF;
+  --color-raised: #F5EBE8;
+  --color-text: #190019;
+  --color-muted: #6A4A68;
+  --color-line: #EFD6D0;
+  --color-primary: #883895;
+  --color-primary-2: #9E597E;
+  --color-on-primary: #FFFFFF;
+}
+
+/* Blush */
+[data-palette="blush"] {
+  --color-bg: #162020;
+  --color-surface: #1F2D2D;
+  --color-raised: #283636;
+  --color-text: #F1F7F7;
+  --color-muted: #A9C2C2;
+  --color-line: #33474A;
+  --color-primary: #52A0A5;
+  --color-primary-2: #BA7478;
+  --color-on-primary: #162020;
+}
+[data-theme="light"][data-palette="blush"] {
+  --color-bg: #F1F7F7;
+  --color-surface: #FFFFFF;
+  --color-raised: #EAF0F0;
+  --color-text: #1F2B2B;
+  --color-muted: #566666;
+  --color-line: #D5E5E5;
+  --color-primary: #2A6266;
+  --color-primary-2: #AD5358;
+  --color-on-primary: #FFFFFF;
+}
+
 /* One place for reduced motion: every animation and transition becomes instant. */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {

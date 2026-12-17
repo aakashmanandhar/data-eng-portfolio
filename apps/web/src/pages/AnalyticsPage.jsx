@@ -8,6 +8,7 @@ import '../App.css'
 import '../analytics.css'
 import { useTheme, toggleTheme } from '../theme'
 import ViewToggle from '../components/ViewToggle'
+import PalettePicker from '../components/PalettePicker'
 import GlobeView from '../components/analytics/Globe'
 import { BarList, Donut, Heatmap, Sparkline, TrendChart, fmtDur, fmtInt } from '../components/analytics/charts'
 
@@ -168,6 +169,7 @@ export default function AnalyticsPage() {
           <Link to="/" className="cd-back"><ArrowLeft size={15} /> <span>Portfolio</span></Link>
           <span className="cd-bar-title">Visitor analytics</span>
           <div className="cd-bar-actions">
+            <PalettePicker variant="bar" />
             <ViewToggle variant="bar" />
             <button type="button" className="cd-icon" onClick={toggleTheme}
               aria-label={theme === 'light' ? 'Switch to dark mode' : 'Switch to light mode'}>

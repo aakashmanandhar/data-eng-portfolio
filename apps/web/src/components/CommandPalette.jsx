@@ -1,8 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
-import { toggleTheme } from '../theme'
+import { toggleTheme, PALETTES, setPalette } from '../theme'
 import { setView } from '../view'
-import { Maximize2, Rows3, Globe2 } from 'lucide-react'
+import { Maximize2, Rows3, Globe2, Palette } from 'lucide-react'
 import {
   Search, CornerDownLeft, Home, Layers, Briefcase, FolderGit2, FileText, User, Mail, Sparkles,
   FlaskConical, Sun, Moon, Github, Linkedin, BarChart3, ArrowUpRight,
@@ -31,6 +31,7 @@ const ITEMS = [
   { id: 'ask', group: 'Actions', label: 'Ask the AI assistant', hint: 'career, site or live data', icon: Sparkles, kind: 'action', run: 'ask' },
   { id: 'theme', group: 'Actions', label: 'Toggle light / dark theme', icon: Sun, kind: 'action', run: 'theme', kw: 'dark light mode appearance' },
   { id: 'view-focus', group: 'Appearance', label: 'View: Focus (one screen at a time)', hint: 'no page scrolling', icon: Maximize2, kind: 'action', run: 'view', view: 'focus', kw: 'view focus presentation fullscreen no scroll screens' },
+  ...PALETTES.map((p) => ({ id: `pal-${p.id}`, group: 'Appearance', label: `Theme: ${p.name}`, hint: p.note, icon: Palette, kind: 'action', run: 'palette', palette: p.id, kw: 'colour color theme palette appearance' })),
   { id: 'view-classic', group: 'Appearance', label: 'View: Classic (scrolling pages)', hint: 'the normal layout', icon: Rows3, kind: 'action', run: 'view', view: 'classic', kw: 'view classic scroll normal' },
   { id: 'gh', group: 'Links', label: 'GitHub', hint: 'aakashmanandhar', icon: Github, kind: 'external', url: 'https://github.com/aakashmanandhar' },
   { id: 'li', group: 'Links', label: 'LinkedIn', hint: 'aakashmanandhar', icon: Linkedin, kind: 'external', url: 'https://www.linkedin.com/in/aakashmanandhar/' },
@@ -134,6 +135,8 @@ export default function CommandPalette() {
       window.open(item.url, '_blank', 'noopener,noreferrer')
     } else if (item.run === 'theme') {
       toggleTheme()
+    } else if (item.run === 'palette') {
+      setPalette(item.palette)
     } else if (item.run === 'view') {
       setView(item.view)
     } else if (item.run === 'ask') {

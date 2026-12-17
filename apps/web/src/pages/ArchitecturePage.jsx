@@ -10,6 +10,7 @@ import {
 import '../App.css'
 import { useTheme, toggleTheme } from '../theme'
 import ViewToggle from '../components/ViewToggle'
+import PalettePicker from '../components/PalettePicker'
 
 const REPO_URL = 'https://github.com/aakashmanandhar/data-eng-portfolio'
 const reduced = () => typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -147,6 +148,7 @@ function ArchitecturePage() {
           <span className="cd-bar-title">How this site works</span>
           <div className="cd-bar-actions">
             <a className="cd-btn sm" href={REPO_URL} target="_blank" rel="noopener noreferrer"><Github size={14} /> <span>Source</span></a>
+            <PalettePicker variant="bar" />
             <ViewToggle variant="bar" />
             <button type="button" className="cd-icon" onClick={toggleTheme}
               aria-label={theme === 'light' ? 'Switch to dark mode' : 'Switch to light mode'}>

@@ -34,7 +34,7 @@ export default function GlobeView({ countries, spin = true, label }) {
     const io = new IntersectionObserver(([e]) => setVisible(e.isIntersecting), { threshold: 0.01 })
     io.observe(el)
     const mo = new MutationObserver(() => setTick((t) => t + 1))
-    mo.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] })
+    mo.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme', 'data-palette'] })
     return () => { ro.disconnect(); io.disconnect(); mo.disconnect() }
   }, [])
 

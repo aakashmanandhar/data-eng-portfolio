@@ -13,7 +13,7 @@
     <link rel="canonical" href="https://aakashmanandhar.tech/" />
     <meta name="theme-color" content="#0E121A" />
     <meta name="color-scheme" content="dark light" />
-    <script>try{var d=document.documentElement,m=localStorage.getItem("theme");if(m!=="light"&&m!=="dark"){m=window.matchMedia&&window.matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"}d.setAttribute("data-theme",m);if(localStorage.getItem("view")==="focus"){d.setAttribute("data-view","focus")}}catch(e){document.documentElement.setAttribute("data-theme","dark")}</script>
+    <script>try{var d=document.documentElement,m=localStorage.getItem("theme");if(m!=="light"&&m!=="dark"){m=window.matchMedia&&window.matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"}d.setAttribute("data-theme",m);var p=localStorage.getItem("palette");if(["slate","classic","ocean","plum","blush"].indexOf(p)>-1){d.setAttribute("data-palette",p)}if(localStorage.getItem("view")==="focus"){d.setAttribute("data-view","focus")}}catch(e){document.documentElement.setAttribute("data-theme","dark")}</script>
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Aakash Manandhar" />
     <meta property="og:title" content="Aakash Manandhar | Data Engineer" />
