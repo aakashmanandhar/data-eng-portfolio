@@ -121,3 +121,9 @@
 .contact-form button:hover { background: color-mix(in srgb, var(--color-primary) 88%, var(--color-text)); }
 .contact-form button:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
 .contact-form button:disabled { opacity: 0.6; cursor: progress; }
+
+/* Platforms dropdown: open directly under its trigger instead of at the far right of the bar */
+@media (min-width: 601px) {
+  .platforms-menu { position: relative; }
+  .platforms-panel { left: 0; right: auto; top: calc(100% + 12px); }
+}
