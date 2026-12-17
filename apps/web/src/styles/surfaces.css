@@ -166,3 +166,10 @@
   .cd-bar-in { gap: 8px; }
   .cd-bar-actions { gap: 2px; }
 }
+
+/* profile photo: always a circle (the width/height attributes made it an oval on phones), and larger */
+.hx-photo { width: clamp(132px, 13vw, 168px); height: auto; aspect-ratio: 1 / 1; }
+.hx-initials { font-size: 44px; }
+@media (max-width: 640px) {
+  .hx-photo { width: 148px; }
+}
