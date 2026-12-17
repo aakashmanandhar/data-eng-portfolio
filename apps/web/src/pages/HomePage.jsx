@@ -205,7 +205,7 @@ function HomePage() {
                 {[
                   ['/icons/python.svg', 'Python'], ['/icons/sql.svg', 'PostgreSQL'], ['/icons/azure.svg', 'Microsoft Azure'],
                   ['/icons/fabric.svg', 'Microsoft Fabric'], ['/icons/dbt.webp', 'dbt'], ['/icons/databricks.svg', 'Databricks'],
-                  ['/icons/gcp.svg', 'Google Cloud'], ['/icons/terraform.svg', 'Terraform'], ['/icons/docker.svg', 'Docker'],
+                  ['/icons/gcp.svg', 'Google Cloud'], ['/icons/terraform.svg', 'Terraform'], ['/icons/docker-logo.svg', 'Docker'],
                   ['/icons/airflow.svg', 'Apache Airflow'], ['/icons/snowflake.svg', 'Snowflake'], ['/icons/apachespark.svg', 'PySpark (Apache Spark)'],
                 ].map(([src, name]) => (
                   <span key={name} className="hx-chip" role="listitem" title={name} data-initial={name.slice(0, 2)}><img src={src} alt={name} width="22" height="22" loading="lazy" decoding="async" onError={(e) => e.currentTarget.parentElement.classList.add('is-broken')} /></span>
