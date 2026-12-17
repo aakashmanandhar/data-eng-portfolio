@@ -1,5 +1,5 @@
-// Light / dark theme and colour palette. Dark is the default design; a visitor's system setting picks light when it asks for it,
-// and an explicit toggle is remembered in localStorage. Without a saved choice the site follows the system live.
+// Light / dark theme and colour palette. New visitors get Slate in dark mode; the toggle and the palette picker
+// remember a visitor's own choice in localStorage.
 import { useSyncExternalStore } from 'react'
 
 const KEY = 'theme'
@@ -12,21 +12,15 @@ function saved() {
   } catch { return null }
 }
 
-function lightQuery() {
-  return window.matchMedia ? window.matchMedia('(prefers-color-scheme: light)') : null
-}
 
-function systemTheme() {
-  const q = lightQuery()
-  return q && q.matches ? 'light' : 'dark'
-}
-
-// Colour themes. Indigo is the default (no attribute); the others set data-palette on <html> and are remembered.
+// Colour themes. Slate is the default for new visitors. Indigo is the base set of tokens (no attribute);
+// every other palette, Slate included, sets data-palette on <html>. A choice is remembered in localStorage.
 // Values live in styles/tokens.css; swatch = [dark background, dark accent, light background] for the picker.
-export const DEFAULT_PALETTE = 'indigo'
+export const DEFAULT_PALETTE = 'slate'
+const BASE_PALETTE = 'indigo'
 export const PALETTES = [
-  { id: 'indigo', name: 'Indigo', note: 'Indigo & amber', swatch: ['#0E121A', '#8C9BFF', '#F7F8FA'] },
   { id: 'slate', name: 'Slate', note: 'Cool steel greys', swatch: ['#06141B', '#5C8BA7', '#F1F4F5'] },
+  { id: 'indigo', name: 'Indigo', note: 'Indigo & amber', swatch: ['#0E121A', '#8C9BFF', '#F7F8FA'] },
   { id: 'classic', name: 'Classic', note: 'Blue & cyan', swatch: ['#0B1220', '#5B8DEF', '#F7F9FC'] },
   { id: 'ocean', name: 'Ocean', note: 'Deep navy blues', swatch: ['#021024', '#628EBC', '#F2F8FE'] },
   { id: 'plum', name: 'Plum', note: 'Aubergine & rose', swatch: ['#190019', '#BA659A', '#FDF4EF'] },
@@ -45,12 +39,12 @@ function savedPalette() {
 
 export function getPalette() {
   const v = document.documentElement.getAttribute('data-palette')
-  return PALETTE_IDS.includes(v) ? v : DEFAULT_PALETTE
+  return PALETTE_IDS.includes(v) ? v : BASE_PALETTE
 }
 
 function applyPalette(id) {
   const root = document.documentElement
-  if (id === DEFAULT_PALETTE) root.removeAttribute('data-palette')
+  if (id === BASE_PALETTE) root.removeAttribute('data-palette')
   else root.setAttribute('data-palette', id)
   syncMeta()
   window.dispatchEvent(new Event(PALETTE_EVENT))
@@ -116,9 +110,5 @@ export function useTheme() {
 /** Run once before the first render (index.html has already set the attribute to avoid a flash). */
 export function initTheme() {
   applyPalette(savedPalette() || DEFAULT_PALETTE)
-  apply(saved() || systemTheme())
-  const q = lightQuery()
-  if (q && q.addEventListener) {
-    q.addEventListener('change', () => { if (!saved()) apply(systemTheme()) })
-  }
+  apply(saved() || 'dark') // dark by default; the toggle's choice is remembered
 }
